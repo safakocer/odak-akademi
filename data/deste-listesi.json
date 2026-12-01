@@ -1,0 +1,17 @@
+{
+  "surum": 1,
+  "aciklama": "Tekrar Kartları’ndaki hazır destelerin listesi ve sırası (S36g). Her ad bir deste dosyasıdır: data/decks/<ad>.json. Liste okunamazsa ya da hatalıysa kod içindeki liste (srs.js HAZIR_DESTELER) kullanılır. Yeni deste yönetim panelinin Desteler sekmesinden eklenir.",
+  "desteler": [
+    "fen-terimleri",
+    "sosyal-kavramlar",
+    "matematik-terimleri",
+    "ingilizce-kelimeler",
+    "sinif2-kelimeler",
+    "sinif3-kelimeler",
+    "sinif4-kelimeler",
+    "sinif5-kelimeler",
+    "sinif6-kelimeler",
+    "sinif7-kelimeler",
+    "sinif8-kelimeler"
+  ]
+}

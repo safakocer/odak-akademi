@@ -1,0 +1,161 @@
+{
+  "surum": 1,
+  "aciklama": "Hafıza oyunlarının ayarları (S36f). Her oyunda genel değerler (deneme sayısı, başlangıç düzeyi) ve basamak (seviye) ayarları: gösterim süreleri ve düzey sınırı. Süreler ms. Düzey merdivenle uyarlanır (1 doğruda +1, üst üste 2 yanlışta −1; kodda). Sınıfa göre farklar data/sinif-bantlari.json’daki bantlarla bu değerlerin üstüne yazılır. Dosya yoksa ya da hatalıysa oyunlar kod içindeki varsayılanlarla çalışır (js/engine/hafiza-ayarlari.js). Alanların açıklaması yönetim panelinde.",
+  "egzersizler": {
+    "rakam-dizisi": {
+      "deneme": 12,
+      "baslangicIleri": 3,
+      "baslangicGeri": 2,
+      "basamaklar": [
+        {
+          "gosterMs": 1000,
+          "araMs": 300,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        },
+        {
+          "gosterMs": 800,
+          "araMs": 250,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        },
+        {
+          "gosterMs": 600,
+          "araMs": 200,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        }
+      ]
+    },
+    "corsi-bloklari": {
+      "deneme": 12,
+      "baslangicIleri": 3,
+      "baslangicGeri": 2,
+      "basamaklar": [
+        {
+          "gosterMs": 900,
+          "araMs": 350,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        },
+        {
+          "gosterMs": 700,
+          "araMs": 300,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        },
+        {
+          "gosterMs": 500,
+          "araMs": 250,
+          "sinir": {
+            "en": 2,
+            "enCok": 9
+          }
+        }
+      ]
+    },
+    "n-geri": {
+      "deneme": 5,
+      "basamaklar": [
+        {
+          "gosterMs": 1000,
+          "araMs": 2000,
+          "sinir": {
+            "en": 1,
+            "enCok": 2
+          },
+          "blokOge": 12
+        },
+        {
+          "gosterMs": 800,
+          "araMs": 1700,
+          "sinir": {
+            "en": 1,
+            "enCok": 2
+          },
+          "blokOge": 12
+        },
+        {
+          "gosterMs": 600,
+          "araMs": 1400,
+          "sinir": {
+            "en": 1,
+            "enCok": 2
+          },
+          "blokOge": 12
+        }
+      ]
+    },
+    "kelime-listesi": {
+      "deneme": 8,
+      "baslangicSec": 4,
+      "baslangicYaz": 3,
+      "basamaklar": [
+        {
+          "gosterMs": 1500,
+          "araMs": 500,
+          "sinir": {
+            "en": 3,
+            "enCok": 10
+          }
+        },
+        {
+          "gosterMs": 1200,
+          "araMs": 400,
+          "sinir": {
+            "en": 3,
+            "enCok": 10
+          }
+        },
+        {
+          "gosterMs": 900,
+          "araMs": 300,
+          "sinir": {
+            "en": 3,
+            "enCok": 10
+          }
+        }
+      ]
+    },
+    "eslestirme": {
+      "deneme": 5,
+      "baslangic": 4,
+      "basamaklar": [
+        {
+          "celdirici": "kolay",
+          "acikMs": 1300,
+          "sinir": {
+            "en": 3,
+            "enCok": 6
+          }
+        },
+        {
+          "celdirici": "orta",
+          "acikMs": 1100,
+          "sinir": {
+            "en": 4,
+            "enCok": 8
+          }
+        },
+        {
+          "celdirici": "zor",
+          "acikMs": 1000,
+          "sinir": {
+            "en": 4,
+            "enCok": 10
+          }
+        }
+      ]
+    }
+  }
+}

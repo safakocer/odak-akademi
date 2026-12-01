@@ -1,0 +1,94 @@
+{
+  "surum": 1,
+  "aciklama": "Bulmaca Köşesi oyunlarının ayarları (S55a: Kelime Avı; S55b: Hece Yapbozu; S55c: Mini Çengel). Her oyunda basamak (seviye) ayarları. Kelime Avı: satır ve sütun (geniş ekranda; dar ekranda sütun azalır, satır artar), kelime sayısı, yönler (duz: → ↓, capraz: + ↘ ↗, ters: 8 yön; ters yalnız son basamakta, ilkokulda yalnız duz). Hece Yapbozu (S55b): hece (kelimelerin hece sayısı, 2-4), kelime (turdaki kelime, 3-6), celdirici (artık hece kartı, 0-2); turda en çok 24 kart; buradaki değerler 5-8. sınıf düzeyi, 2-4. sınıf bantlarla kolaylaşır (S55b-d). Mini Çengel (S55c): olcu (ızgara ölçüsü, 5 ya da 7); 1. basamak 5 × 5, 2. basamak 7 × 7; 2-3. sınıfta yalnız 5 × 5; bulmacaların kendisi data/bulmaca/cengel.json’da. Resimli Sudoku (S55d): olcu (4: 4 × 4, 2 × 2 bloklar, 4 simge; 6: 6 × 6, 2 × 3 bloklar, 6 simge), bos (öğrencinin dolduracağı hücre; 4 × 4’te 4-11, 6 × 6’da 8-24); bulmaca her turda üretilir ve tek çözümlüdür; buradaki değerler 5-8. sınıf düzeyi (6 × 6), 2-4. sınıf 4 × 4 bantlardan (4. sınıfın son basamağı 6 × 6); 2-3. sınıfta yalnız 4 × 4. Sınıfa göre farklar data/sinif-bantlari.json’daki bantlarla bu değerlerin üstüne yazılır. Dosya yoksa ya da hatalıysa oyun kod içindeki varsayılanlarla çalışır (js/engine/bulmaca-ayarlari.js). Panel sekmesi henüz yok.",
+  "egzersizler": {
+    "kelime-avi": {
+      "basamaklar": [
+        {
+          "satir": 6,
+          "sutun": 6,
+          "kelime": 4,
+          "yon": "duz"
+        },
+        {
+          "satir": 7,
+          "sutun": 7,
+          "kelime": 6,
+          "yon": "duz"
+        },
+        {
+          "satir": 8,
+          "sutun": 8,
+          "kelime": 7,
+          "yon": "capraz"
+        },
+        {
+          "satir": 9,
+          "sutun": 9,
+          "kelime": 9,
+          "yon": "capraz"
+        },
+        {
+          "satir": 10,
+          "sutun": 10,
+          "kelime": 10,
+          "yon": "ters"
+        }
+      ]
+    },
+    "hece-yapbozu": {
+      "basamaklar": [
+        {
+          "hece": 2,
+          "kelime": 5,
+          "celdirici": 1
+        },
+        {
+          "hece": 3,
+          "kelime": 5,
+          "celdirici": 1
+        },
+        {
+          "hece": 3,
+          "kelime": 5,
+          "celdirici": 2
+        },
+        {
+          "hece": 4,
+          "kelime": 5,
+          "celdirici": 2
+        }
+      ]
+    },
+    "mini-cengel": {
+      "basamaklar": [
+        {
+          "olcu": 5
+        },
+        {
+          "olcu": 7
+        }
+      ]
+    },
+    "resimli-sudoku": {
+      "basamaklar": [
+        {
+          "olcu": 6,
+          "bos": 12
+        },
+        {
+          "olcu": 6,
+          "bos": 16
+        },
+        {
+          "olcu": 6,
+          "bos": 20
+        },
+        {
+          "olcu": 6,
+          "bos": 24
+        }
+      ]
+    }
+  }
+}

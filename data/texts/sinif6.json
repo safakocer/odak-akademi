@@ -1,0 +1,2947 @@
+{
+  "sinif": 6,
+  "metinler": [
+    {
+      "kimlik": "arilarin-dansi",
+      "ad": "Arıların Dansı",
+      "sinif": 6,
+      "tur": "fen",
+      "zorluk": 3,
+      "etiketler": [
+        "arılar",
+        "hayvanlarda iletişim",
+        "iş birliği",
+        "bilim"
+      ],
+      "metin": "Bal arıları kovandan çıkıp çiçek ararken bazen birkaç kilometre uzağa gider. Zengin bir çiçek tarlası bulan arı bunu arkadaşlarına nasıl anlatır? Bu sorunun cevabı tek bir bakışla bulunmadı. Avusturyalı bilim insanı Karl von Frisch, yıllar süren gözlem ve deneylerle arıların bir tür dansla haberleştiğini gösterdi ve bu çalışmaları nedeniyle 1973’te Nobel Ödülü aldı.\n\nVon Frisch önce kovanın bir yüzünü camla kapattı; böylece içeride olanları izleyebiliyordu. Sonra kovandan biraz uzağa şekerli su dolu bir kap koydu. Kaba gelen arıları küçük boya lekeleriyle işaretledi. Böylece yiyecek bulan arının kovana dönünce ne yaptığını tek tek izleyebildi. Ardından kabı adım adım uzaklaştırdı ve her seferinde dansın nasıl değiştiğini kaydetti.\n\nKap kovana yakınken işaretli arılar kısa, daire biçiminde bir dans yapıyordu. Kap uzaklaşınca dans değişti: Arı petek üzerinde sekiz rakamına benzeyen bir yol çiziyor, ortadaki düz bölümde gövdesini sağa sola sallıyordu. Kap uzaklaştıkça bu sallanma da uzuyordu. Kabın yönü değiştirildiğinde düz bölümün yönü de değişti. Von Frisch buradan, düz bölümün yönünün çiçeklerin Güneş’e göre konumunu, sallanmanın süresinin de yaklaşık uzaklığı anlattığı sonucuna vardı.\n\nBir gözlemi tek kez görmek yetmezdi. Von Frisch deneylerini farklı kovanlarla ve farklı günlerde tekrarladı; sonuçlar aynı çıkınca bulgusuna güvendi. Sonraki yıllarda başka araştırmacılar da dansı inceledi ve bazı ayrıntıları tartıştı. Bugün dansın, kovandaki işçilerin yiyeceği tek tek aramak yerine birlikte ve daha az yorularak bulmasını sağladığı biliniyor. Arıların dansı, küçük bir canlının nasıl düzenli bir iletişim kurabildiğini ve sabırlı bir gözlemin nelere yol açabildiğini gösteren güzel bir örnek olarak kalıyor.",
+      "sorular": [
+        {
+          "kimlik": "sekiz",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Von Frisch kaba gelen arıları neden küçük boya lekeleriyle işaretledi?",
+          "secenekler": [
+            "Yiyecek bulan arıyı kovanda tek tek izleyebilmek için",
+            "Kovandaki bütün arıları kolayca sayabilmek için",
+            "Arıları başka kovanların arılarından korumak için",
+            "Boyanın kokusuyla arıları kaba çekebilmek için"
+          ],
+          "dogru": 0,
+          "aciklama": "İkinci paragrafta işaretleme sayesinde yiyecek bulan arının kovana dönünce ne yaptığının tek tek izlenebildiği anlatılıyor."
+        },
+        {
+          "kimlik": "sallanma-yonu",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Dansın sallanma bölümünün yönü neyi gösterir?",
+          "secenekler": [
+            "Çiçeklerin kovandan ne kadar uzakta olduğunu",
+            "Çiçeklerin hangi renkte ve kokuda olduğunu",
+            "Kovandan kaç arının birlikte uçması gerektiğini",
+            "Çiçeklerin Güneş’e göre hangi yönde olduğunu"
+          ],
+          "dogru": 3,
+          "aciklama": "Kabın yönü değiştirildiğinde düz bölümün yönü de değişti. Von Frisch bu bölümün yönünün çiçeklerin Güneş’e göre konumunu gösterdiği sonucuna vardı; uzaklığı ise sallanmanın süresi anlatır."
+        },
+        {
+          "kimlik": "sallanma-suresi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Von Frisch kabı adım adım uzaklaştırarak hangi soruya cevap aradı?",
+          "secenekler": [
+            "Arıların ne kadar hızlı uçabildiğine",
+            "Şekerli suyun ne zaman tükeneceğine",
+            "Uzaklık değişince dansın nasıl değiştiğine",
+            "Arıların kaç gün yaşayabildiğine"
+          ],
+          "dogru": 2,
+          "aciklama": "Metinde kap her uzaklaştırıldığında dansın nasıl değiştiğinin kaydedildiği yazıyor. Böylece uzaklığın dansa etkisi görüldü."
+        },
+        {
+          "kimlik": "yakin-yiyecek",
+          "tip": "dogru-yanlis",
+          "katman": "cikarim",
+          "soru": "Yiyecek kovanın hemen yanında olsaydı arı yine de uzun bir sekiz dansı yapardı.",
+          "dogru": false,
+          "aciklama": "Deneyde kap kovana yakınken arılar uzun bir sekiz çizmedi; kısa, daire biçiminde bir dans yaptı."
+        },
+        {
+          "kimlik": "dansin-yarari",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Dans, kovandaki arılara en çok hangi yararı sağlar?",
+          "secenekler": [
+            "Arıların kovanda daha uzun süre dinlenebilmesini",
+            "Yiyeceği birlikte ve daha az yorularak bulmalarını",
+            "Kovanın içindeki sıcaklığın dengede kalmasını",
+            "Arıların en hızlı uçanı belirlemek için yarışmasını"
+          ],
+          "dogru": 1,
+          "aciklama": "Son paragrafta dansın, işçilerin yiyeceği tek tek aramak yerine birlikte ve daha az yorularak bulmasını sağladığı söyleniyor. Bu, zaman ve enerji kazandırır."
+        },
+        {
+          "kimlik": "yol-tarifi",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yazar, bulgunun tekrarlanan deneylerle sınandığını göstererek bilimin sabır istediğini vurgulamıştır.",
+            "Yazar, arıların dansıyla ilgili her ayrıntının artık kesin olarak çözüldüğünü söyler.",
+            "Metin, von Frisch’in tek bir gözlemle hemen sonuca vardığını anlatır.",
+            "Yazar, arıların yol tarifini insanlar gibi seslerle yaptığını ileri sürer."
+          ],
+          "dogru": 0,
+          "aciklama": "Von Frisch deneylerini farklı kovanlarla ve günlerde tekrarladı; yazar başka araştırmacıların bazı ayrıntıları tartıştığını da belirtiyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "kagidin-yolculugu",
+      "ad": "Kâğıdın Yolculuğu",
+      "sinif": 6,
+      "tur": "bilgilendirici",
+      "zorluk": 4,
+      "etiketler": [
+        "kâğıt",
+        "yazının tarihi",
+        "geri dönüşüm",
+        "üretim"
+      ],
+      "metin": "Bugün defterlerimizden kitaplarımıza, paketlerden biletlere kadar her yerde kâğıt kullanıyoruz. Oysa kâğıt yokken insanlar yazılarını çok farklı malzemelere kaydediyordu. Mezopotamya’da yaşayanlar, yumuşak kil tabletlere sivri bir çubukla işaretler çizer, sonra tabletleri kuruturdu. Eski Mısır’da papirüs adı verilen bir bitkinin gövdesinden ince yapraklar hazırlanırdı. Bazı yerlerde ise hayvan derisinden yapılan parşömen kullanılırdı. Bu malzemelerin kimi ağır, kimi pahalı, kimi de hazırlaması zahmetliydi.\n\nKâğıt ilk kez yaklaşık iki bin yıl önce bugünkü Çin topraklarında geliştirildi. Bitki lifleri suyla ezilip hamur hâline getiriliyor, bu hamur ince bir elek üzerine yayılıp kurutuluyordu. Ortaya çıkan yaprak hem hafif hem de ucuzdu. Kâğıt yapımı, yüzyıllar içinde İpek Yolu üzerinden batıya doğru yayıldı. Orta Asya’daki Semerkant, kâğıdıyla ün kazanan şehirlerden biri oldu. Kâğıt yaygınlaştıkça kitaplar çoğaldı ve bilgi daha çok insana ulaşmaya başladı.\n\nGünümüzde kâğıdın büyük bölümü ağaçlardan elde edilir. Ağaçlar önce küçük parçalara ayrılır. Bu parçalar suyla ve çeşitli maddelerle karıştırılıp lif hamuru yapılır. Hamur, makinelerde ince bir tabaka hâlinde yayılır ve preslenerek suyu alınır. Son olarak tabaka kurutulur ve büyük rulolar hâline getirilir.\n\nKullanılmış kâğıt geri dönüştürülerek yeniden kâğıt yapılabilir. Bu sayede daha az ağaç kesilir, üretimde daha az su ve enerji harcanır. Ancak kâğıt sonsuza kadar geri dönüştürülemez; her seferinde lifleri biraz daha kısalır ve birkaç dönüşümden sonra kullanılamaz hâle gelir. Bu yüzden kâğıdı geri dönüşüme göndermek kadar, onu gereksiz yere harcamamak da önemlidir.",
+      "sorular": [
+        {
+          "kimlik": "eski-malzeme",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre kâğıttan önce yazı için hangisi kullanılmadı?",
+          "secenekler": [
+            "Kil tablet",
+            "Papirüs",
+            "Parşömen",
+            "Cam levha"
+          ],
+          "dogru": 3,
+          "aciklama": "Metinde kil tablet, papirüs ve parşömenden söz ediliyor; cam levhadan söz edilmiyor."
+        },
+        {
+          "kimlik": "ilk-kagit",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Kâğıt ilk kez yaklaşık iki bin yıl önce bugünkü ___ topraklarında geliştirildi.",
+          "cevaplar": [
+            "Çin",
+            "cin"
+          ],
+          "aciklama": "Metnin ikinci paragrafında kâğıdın ilk kez bugünkü Çin topraklarında geliştirildiği yazıyor."
+        },
+        {
+          "kimlik": "uretim-sirasi",
+          "tip": "siralama",
+          "katman": "bilgi",
+          "soru": "Günümüzde kâğıt üretiminin aşamalarını sıraya diz.",
+          "ogeler": [
+            "Ağaçlar küçük parçalara ayrılır.",
+            "Parçalar suyla karıştırılıp lif hamuru yapılır.",
+            "Hamur ince bir tabaka hâlinde yayılıp preslenir.",
+            "Tabaka kurutulup rulo hâline getirilir."
+          ],
+          "aciklama": "Üçüncü paragraf üretimi bu sırayla anlatıyor: parçalama, hamur, presleme, kurutma."
+        },
+        {
+          "kimlik": "bilgi-yayilmasi",
+          "tip": "dogru-yanlis",
+          "katman": "cikarim",
+          "soru": "Kâğıdın yaygınlaşması, bilginin daha çok insana ulaşmasını kolaylaştırdı.",
+          "dogru": true,
+          "aciklama": "Kâğıt hafif ve ucuz olduğu için kitaplar çoğaldı; bu da bilginin daha çok insana ulaşmasını sağladı."
+        },
+        {
+          "kimlik": "lif-kisalmasi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Yazar, kâğıdın sonsuza kadar geri dönüştürülemeyeceğini söyledikten sonra hangi sonuca varıyor?",
+          "secenekler": [
+            "Geri dönüşüm artık hiçbir işe yaramamaktadır.",
+            "Kâğıdı gereksiz yere harcamamak da önemlidir.",
+            "Kâğıt yerine yeniden kil tablet kullanılmalıdır.",
+            "Ağaç kesmek çevre için hiçbir sorun yaratmaz."
+          ],
+          "dogru": 1,
+          "aciklama": "Lifler her dönüşümde kısaldığı için yazar, geri dönüşüm kadar az ve özenli kullanmanın da önemli olduğu sonucuna varıyor."
+        },
+        {
+          "kimlik": "okul-onerisi",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Yazarın son paragraftaki uyarısına en uygun davranış hangisidir?",
+          "secenekler": [
+            "Kullanılmış kâğıtları ayırmadan hemen çöpe atmak",
+            "Kâğıdı geri dönüşüme göndermenin tek başına yeterli olduğunu düşünmek",
+            "Müsvedde kâğıtların boş arka yüzünü de not almak için kullanmak",
+            "Kâğıdın sonsuza dek dönüştürülebileceğini düşünüp rahatça harcamak"
+          ],
+          "dogru": 2,
+          "aciklama": "Yazar kâğıdın sonsuza kadar geri dönüştürülemeyeceğini söyleyip gereksiz harcamamanın da önemli olduğunu vurguluyor. Arka yüzü kullanmak aynı kâğıttan iki kat yararlanmaktır."
+        }
+      ]
+    },
+    {
+      "kimlik": "henuz-degil",
+      "ad": "Henüz Değil",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 2,
+      "etiketler": [
+        "azim",
+        "müzik",
+        "düzenli çalışma",
+        "öz değerlendirme"
+      ],
+      "metin": "Defne, yaz tatilinde dedesinin bağlamasını ilk kez eline aldığında çok heyecanlanmıştı. Eylülde okulun müzik kulübüne yazıldı. Ancak birkaç hafta sonra heyecanının yerini hayal kırıklığı aldı. Parmakları teli doğru perdeye basamıyor, çıkan ses bir türlü istediği gibi olmuyordu. Kulüpteki bazı arkadaşları ise kısa ezgileri rahatça çalıyordu. Defne onları izledikçe kendini daha da yetersiz hissediyordu.\n\nBir akşam bağlamayı kılıfına koyarken annesine “Ben bu işi beceremiyorum, bırakacağım,” dedi. Ertesi gün kulüp öğretmeni Murat Bey’e de aynı şeyi söyledi. Murat Bey onu dinledikten sonra gülümsedi: “Beceremiyorum demek yerine ‘henüz beceremiyorum’ demeyi dene. Arkadaşların senden çok daha önce başladı. Sen onların ilk haftalarını görmedin.”\n\nMurat Bey ona bir öneride de bulundu: Defne her gün uzun ve yorucu çalışmalar yerine yalnızca on beş dakika çalışacak, her hafta sonu da çaldığı ezgiyi telefonla kaydedecekti. Defne önce bu fikri pek sevmedi; kendi çalışını dinlemekten utanıyordu. İlk kaydında sesler kesik kesik, ritim düzensizdi.\n\nDört hafta sonra dördüncü kaydını ilkinin hemen ardından dinledi ve şaşırdı. Ezgi artık tanınabiliyordu; duraklamalar azalmış, parmakları perdeleri daha rahat bulmaya başlamıştı. Hâlâ hataları vardı ama ilerlediğini kendi kulağıyla duyabiliyordu. Kaydı dinleyen Murat Bey de “İşte emeğinin sesi bu,” dedi.\n\nDönem sonundaki okul konserinde Defne kısa bir türküyü arkadaşlarıyla birlikte çaldı. Seyircilerin arasındaki dedesi alkışlarken gözleri dolmuştu. Defne o akşam defterine şöyle yazdı: “Bir şeyi yapamamak ile henüz yapamamak arasında büyük fark var. Aradaki farkı küçük ama düzenli adımlar kapatıyor.”",
+      "sorular": [
+        {
+          "kimlik": "oneri",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Murat Bey, Defne’ye nasıl çalışmasını önerdi?",
+          "secenekler": [
+            "Her gün on beş dakika çalışıp her hafta sonu kayıt yapmasını",
+            "Her hafta sonu saatlerce durmadan çalışmasını",
+            "Bağlama yerine daha kolay bir çalgı seçmesini",
+            "Arkadaşlarının çalışını izleyip onları taklit etmesini"
+          ],
+          "dogru": 0,
+          "aciklama": "Üçüncü paragrafta Murat Bey’in her gün yalnızca on beş dakika çalışmayı ve her hafta sonu kayıt yapmayı önerdiği yazıyor."
+        },
+        {
+          "kimlik": "konser",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Dönem sonundaki konserde Defne ne yaptı?",
+          "secenekler": [
+            "Sahneye çıkmayıp seyircilerin arasında oturdu.",
+            "Kısa bir türküyü arkadaşlarıyla birlikte çaldı.",
+            "Uzun bir ezgiyi tek başına çaldı.",
+            "Dedesiyle birlikte bağlama çalıp türkü söyledi."
+          ],
+          "dogru": 1,
+          "aciklama": "Son paragrafta Defne’nin konserde kısa bir türküyü arkadaşlarıyla birlikte çaldığı anlatılıyor."
+        },
+        {
+          "kimlik": "ilk-haftalar",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Murat Bey’in “Sen onların ilk haftalarını görmedin.” sözüyle anlatmak istediği nedir?",
+          "secenekler": [
+            "Arkadaşlarının hiç çalışmadan bağlama çalmayı öğrendiğini",
+            "Defne’nin kulübe çok geç kaldığı için yetişemeyeceğini",
+            "Arkadaşlarının da başta zorlandığını, Defne’nin kendini haksız yere kıyasladığını",
+            "Kulübe ilk haftalarda kimsenin gelmediğini"
+          ],
+          "dogru": 2,
+          "aciklama": "Murat Bey, arkadaşlarının da ilk haftalarda zorlandığını ama Defne’nin bunu görmediğini anlatıyor. Defne, kendi başlangıcını onların bugünüyle kıyaslıyordu."
+        },
+        {
+          "kimlik": "kayit-yarari",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Haftalık kayıt yapmanın Defne’ye en önemli yararı ne oldu?",
+          "secenekler": [
+            "Kayıtları arkadaşlarına dinletip övgü aldı.",
+            "Hatalarını hiç yapmadan çalmayı öğrendi.",
+            "Kayıtlar sayesinde her gün daha uzun çalıştı.",
+            "İlerlemesini kendi kulağıyla fark etmesini sağladı."
+          ],
+          "dogru": 3,
+          "aciklama": "Dördüncü kaydı ilkiyle karşılaştıran Defne, gelişimini somut olarak duydu. Hataları sürse de ilerlediğini görmek onu cesaretlendirdi."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu hikâyenin ana fikri hangisidir?",
+          "secenekler": [
+            "Bir beceri, küçük ama düzenli çalışmayla zamanla gelişir.",
+            "Zorlanılan bir işi en kısa sürede bırakmak gerekir.",
+            "Müzik yeteneği doğuştan gelir, sonradan kazanılmaz.",
+            "Başkalarından daha geç başlayan hiçbir zaman yetişemez."
+          ],
+          "dogru": 0,
+          "aciklama": "Defne’nin son cümlesi, yapamamak ile henüz yapamamak arasındaki farkı küçük ve düzenli adımların kapattığını söylüyor. Hikâyenin ana fikri budur."
+        },
+        {
+          "kimlik": "henuz",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Murat Bey, “Beceremiyorum demek yerine ‘___ beceremiyorum’ demeyi dene.” dedi.",
+          "cevaplar": [
+            "henüz",
+            "henuz"
+          ],
+          "aciklama": "İkinci paragrafta Murat Bey, Defne’ye “henüz beceremiyorum” demeyi öneriyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "sinif-grubundaki-mesaj",
+      "ad": "Sınıf Grubundaki Mesaj",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 3,
+      "etiketler": [
+        "medya okuryazarlığı",
+        "doğrulama",
+        "sorumluluk",
+        "dijital yaşam"
+      ],
+      "metin": "Ocak ayının soğuk bir akşamı Kerem’in telefonu art arda titredi. Sınıf grubunda biri bir ekran görüntüsü paylaşmıştı: “Kar nedeniyle yarın okullar tatil!” Mesajda ne bir kaynak ne de bir açıklama vardı. Kerem hiç düşünmeden mesajı futbol takımının grubuna da gönderdi. Birkaç dakika içinde haber onlarca kişiye ulaşmıştı.\n\nKerem’in ablası Selin mesajı görünce kaşlarını çattı. “Bunu nereden öğrendin?” diye sordu. Kerem omuz silkti: “Herkes paylaşıyor.” Selin bilgisayarı açıp valiliğin resmî internet sitesine baktı. Sitede tatille ilgili hiçbir duyuru yoktu. Sonra ekran görüntüsünü dikkatle inceledi. Görüntünün köşesindeki tarih bir yıl öncesine aitti!\n\nKerem’in yüzü kızardı. Mesajı gönderdiği arkadaşlarından biri, ödevini bırakıp yatmaya hazırlandığını yazmıştı bile. Bir başkası da sabah erkenden kızağa gideceğini yazıp sevinç simgeleri göndermişti. Kerem hemen iki gruba da yeni bir mesaj yazdı: “Az önce paylaştığım haber eski. Valiliğin sitesinde tatil duyurusu yok. Yanlış bilgi verdiğim için özür dilerim.”\n\nErtesi sabah okullar açıktı. Sınıf öğretmeni Aslı Hanım, Kerem’in düzeltme mesajını gördüğünü söyledi ve ona teşekkür etti. Sonra sınıfa bir soru sordu: “Bir haberi paylaşmadan önce kendimize hangi soruları sorabiliriz?” Öğrenciler tahtaya birlikte bir liste yazdı: Haberin kaynağı kim? Ne zaman yazılmış? Resmî bir kurum bunu doğruluyor mu? Bir öğrenci de “Emin değilsek hiç paylaşmamak da bir seçenek,” diye ekledi.\n\nKerem listeyi defterine geçirdi. Artık biliyordu: Bir mesajı göndermek bir saniye sürüyordu ama yanlış bir bilgiyi düzeltmek çok daha uzun zaman alıyordu.",
+      "sorular": [
+        {
+          "kimlik": "dogrulama-yeri",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Selin, haberin doğru olup olmadığını anlamak için nereye baktı?",
+          "secenekler": [
+            "Sınıf grubundaki diğer mesajlara",
+            "Valiliğin resmî internet sitesine",
+            "Televizyondaki hava durumu haberine",
+            "Okulun giriş kapısındaki panoya"
+          ],
+          "dogru": 1,
+          "aciklama": "İkinci paragrafta Selin’in bilgisayarı açıp valiliğin resmî internet sitesine baktığı yazıyor."
+        },
+        {
+          "kimlik": "goruntu-sorunu",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Paylaşılan ekran görüntüsündeki sorun neydi?",
+          "secenekler": [
+            "Başka bir şehrin okullarıyla ilgiliydi.",
+            "Görüntü bulanık olduğu için okunmuyordu.",
+            "Üzerindeki tarih bir yıl öncesine aitti.",
+            "Mesajı yazan kişinin adı yanlıştı."
+          ],
+          "dogru": 2,
+          "aciklama": "Selin görüntüyü inceleyince köşesindeki tarihin bir yıl öncesine ait olduğunu fark etti; yani haber eskiydi."
+        },
+        {
+          "kimlik": "herkes-paylasiyor",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kerem’in “Herkes paylaşıyor.” cevabı neyi gösterir?",
+          "secenekler": [
+            "Haberin doğru olduğunu önceden araştırıp öğrendiğini",
+            "Mesajı ablasından öğrendiğini söylemek istediğini",
+            "Grubun yöneticisi olduğu için paylaşmak zorunda olduğunu",
+            "Haberi kaynağını sorgulamadan, başkalarına güvenerek yaydığını"
+          ],
+          "dogru": 3,
+          "aciklama": "Kerem haberin nereden geldiğini bilmiyor; yalnızca çok kişinin paylaştığına bakarak doğru sanıyor. Bu, kaynağı sorgulamadığını gösterir."
+        },
+        {
+          "kimlik": "tesekkur",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Aslı Hanım neden Kerem’e teşekkür etti?",
+          "secenekler": [
+            "Hatasını fark edip arkadaşlarına düzeltme mesajı gönderdiği için",
+            "Haberi sınıfta herkesten önce paylaştığı için",
+            "Kar nedeniyle okula erken geldiği için",
+            "Ödevini herkesten önce teslim ettiği için"
+          ],
+          "dogru": 0,
+          "aciklama": "Kerem yanlış bilgiyi yaydığını anlayınca iki gruba da düzeltme yazıp özür diledi. Öğretmen, bu sorumlu davranış için teşekkür ediyor."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu hikâyenin ana fikri hangisidir?",
+          "secenekler": [
+            "Sınıf gruplarında hiçbir zaman mesaj paylaşmamalıyız.",
+            "Bir bilgiyi paylaşmadan önce kaynağını ve tarihini doğrulamalıyız.",
+            "Kar yağdığında okulların tatil olup olmadığını öğretmene sormalıyız.",
+            "Yanlış bir mesaj gönderen kişi gruptan çıkarılmalıdır."
+          ],
+          "dogru": 1,
+          "aciklama": "Hikâye, kaynağı belirsiz bir mesajın nasıl hızla yayıldığını ve sınıfın oluşturduğu doğrulama sorularını anlatıyor. Ana fikir, paylaşmadan önce doğrulamaktır."
+        },
+        {
+          "kimlik": "okul-acik",
+          "tip": "dogru-yanlis",
+          "katman": "bilgi",
+          "soru": "Ertesi sabah kar nedeniyle okullar tatil edildi.",
+          "dogru": false,
+          "aciklama": "Dördüncü paragrafın ilk cümlesine göre ertesi sabah okullar açıktı."
+        }
+      ]
+    },
+    {
+      "kimlik": "sesin-yolculugu",
+      "ad": "Sesin Yolculuğu",
+      "sinif": 6,
+      "tur": "fen",
+      "zorluk": 3,
+      "etiketler": [
+        "ses",
+        "titreşim",
+        "yankı",
+        "maddenin hâlleri"
+      ],
+      "metin": "Bir gitarın teline dokunduğumuzda tel hızla ileri geri hareket eder. Bu hızlı ileri geri harekete titreşim denir. Sesin kaynağı her zaman titreşen bir cisimdir. Konuşurken gırtlağımızdaki ses telleri, davul çalarken davulun derisi titreşir. Titreşim durunca ses de kesilir; çalan bir zile elimizi değdirdiğimizde sesin hemen azalması bundandır.\n\nTitreşen cisim, çevresindeki maddenin taneciklerini iter. Bu tanecikler yanındaki tanecikleri, onlar da diğerlerini iter. Böylece titreşim tanecikten taneciğe aktarılarak yayılır. Bu yüzden ses yayılmak için bir maddeye, yani bir ortama ihtiyaç duyar. Hava, su, tahta ya da metal sesi iletebilir. Uzay boşluğunda ise sesi taşıyacak tanecik yok denecek kadar azdır. Bu nedenle orada ses yayılmaz.\n\nSes her ortamda aynı hızla ilerlemez. Katılarda tanecikler birbirine çok yakın olduğu için titreşim daha hızlı aktarılır. Ses havada saniyede yaklaşık 340 metre yol alırken suda bunun dört katından fazla, çelik gibi katılarda ise daha da hızlı yayılır. Kulağını bir masaya dayadığında, arkadaşının masanın öbür ucuna hafifçe vurduğu sesi havadan geldiğinden daha net duyarsın.\n\nSes bir engele çarptığında geri dönebilir. Geniş bir vadide ya da boş bir salonda bağırdığımızda sesimizi kısa bir süre sonra yeniden duyarız. Bu olaya yankı denir. Yarasalar ve yunuslar, çıkardıkları seslerin yankısını dinleyerek çevrelerindeki nesnelerin yerini bulur.\n\nSes, yumuşak ve pürüzlü yüzeylere çarpınca daha çok soğurulur, yani yüzey tarafından tutulur. Konser salonlarının duvarlarında özel kaplamalar kullanılmasının nedeni budur. Böylece sesler birbirine karışmaz, müzik daha net duyulur.",
+      "sorular": [
+        {
+          "kimlik": "ses-kaynagi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre sesin kaynağı nedir?",
+          "secenekler": [
+            "Isınan hava",
+            "Parlayan bir ışık",
+            "Titreşen bir cisim",
+            "Esen rüzgâr"
+          ],
+          "dogru": 2,
+          "aciklama": "İlk paragrafta sesin kaynağının her zaman titreşen bir cisim olduğu yazıyor."
+        },
+        {
+          "kimlik": "kaplama",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Konser salonlarının duvarlarında neden özel kaplamalar kullanılır?",
+          "secenekler": [
+            "Salonun kışın daha sıcak kalması için",
+            "Sesin dışarıya daha uzağa yayılması için",
+            "Duvarların daha parlak görünmesi için",
+            "Seslerin birbirine karışmadan net duyulması için"
+          ],
+          "dogru": 3,
+          "aciklama": "Son paragrafa göre özel kaplamalar sesi soğurur; böylece sesler karışmaz ve müzik net duyulur."
+        },
+        {
+          "kimlik": "astronotlar",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Uzay boşluğunda yan yana duran iki astronotun kaskları birbirine değmiyorsa, biri bağırınca ne olur?",
+          "secenekler": [
+            "Diğeri onu duyamaz, çünkü aralarında sesi taşıyacak ortam yoktur.",
+            "Diğeri onu daha yüksek sesle duyar, çünkü uzayda engel yoktur.",
+            "Diğeri sesi yalnızca yankı olarak, biraz gecikmeyle duyar.",
+            "Diğeri onu duyar ama ses Dünya’dakinden daha yavaş ulaşır."
+          ],
+          "dogru": 0,
+          "aciklama": "Ses yayılmak için tanecikli bir ortama ihtiyaç duyar. Uzay boşluğunda bu tanecikler yok denecek kadar az olduğu için ses bir astronottan ötekine ulaşamaz."
+        },
+        {
+          "kimlik": "masa-deneyi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Masaya kulağını dayayan birinin vuruş sesini daha net duymasının nedeni nedir?",
+          "secenekler": [
+            "Masa sesi soğurarak daha yumuşak hâle getirir.",
+            "Ses katılarda havadakinden daha iyi ve hızlı iletilir.",
+            "Kulak masaya değince daha çok titreşim üretir.",
+            "Masanın üzerindeki hava daha sıcaktır."
+          ],
+          "dogru": 1,
+          "aciklama": "Metne göre katılarda tanecikler birbirine çok yakındır ve titreşim daha hızlı aktarılır. Bu yüzden ses tahta masadan havadakinden daha iyi ulaşır."
+        },
+        {
+          "kimlik": "yarasa-ornegi",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Yazarın yarasa ve yunus örneğini vermesinin amacı hangisidir?",
+          "secenekler": [
+            "Yarasaların ve yunusların aynı ortamda yaşadığını anlatmak",
+            "Hayvanların insanlardan daha iyi duyduğunu kanıtlamak",
+            "Yankının doğada canlılar tarafından da kullanıldığını göstermek",
+            "Yankının yalnızca suyun içinde oluştuğunu belirtmek"
+          ],
+          "dogru": 2,
+          "aciklama": "Yazar yankıyı anlattıktan sonra bu iki hayvanı örnek veriyor. Böylece yankının yalnızca vadide duyulan bir olay değil, canlıların yön bulmak için kullandığı bir yol olduğunu gösteriyor."
+        },
+        {
+          "kimlik": "yanki",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Sesin bir engele çarpıp geri dönmesiyle oluşan olaya ___ denir.",
+          "cevaplar": [
+            "yankı",
+            "yanki"
+          ],
+          "aciklama": "Dördüncü paragrafta sesin engele çarpıp geri dönmesine yankı dendiği açıklanıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "hic-durmayan-pompa",
+      "ad": "Hiç Durmayan Pompa",
+      "sinif": 6,
+      "tur": "fen",
+      "zorluk": 4,
+      "etiketler": [
+        "dolaşım sistemi",
+        "kalp",
+        "damarlar",
+        "vücudumuz"
+      ],
+      "metin": "Elini göğsünün ortasına, biraz soluna koy ve bekle. Hissettiğin düzenli vuruşlar kalbinin çalıştığını gösterir. Kalbimiz, yaklaşık kendi yumruğumuz büyüklüğünde, güçlü kaslardan oluşan bir organdır. Ömrümüz boyunca hiç durmadan kasılıp gevşeyerek kanı vücudumuza pompalar. Bir yetişkinin kalbi dinlenirken dakikada ortalama 60 ile 100 kez atar; çocuklarda bu sayı genellikle biraz daha yüksektir.\n\nKalbin içinde dört oda bulunur. Üstteki iki odaya kulakçık, alttaki iki odaya karıncık denir. Kulakçıklar kalbe gelen kanı toplar, karıncıklar ise kanı güçlü bir şekilde kalpten dışarı pompalar. Odalar arasındaki kapakçıklar kanın geri kaçmasını önler ve hep aynı yönde akmasını sağlar.\n\nKan, vücudumuzda damarlar içinde dolaşır. Kalpten çıkan kanı organlara taşıyan damarlara atardamar, organlardan kalbe geri getiren damarlara toplardamar denir. Bu ikisinin arasında, saç telinden bile ince kılcal damarlar bulunur. Bu damarlar o kadar incedir ki kan hücreleri içlerinden neredeyse tek sıra hâlinde geçer. Besinler ve oksijen kılcal damarlardan hücrelere geçer; hücrelerde oluşan karbondioksit de kana karışır.\n\nKanımız iki yol izler. Küçük kan dolaşımında kan kalpten akciğerlere gider, orada karbondioksiti bırakıp oksijen alır ve kalbe döner. Büyük kan dolaşımında ise kalpten çıkan kan bütün vücuda gönderilir, hücrelere oksijen bırakır ve karbondioksitle yüklenerek kalbe geri gelir.\n\nKoşup oynadığında kalbinin daha hızlı attığını fark etmişsindir. Çalışan kaslar daha çok oksijene ihtiyaç duyar; kalp de daha hızlı atarak onlara daha çok kan gönderir. Dinlenince kalp atışı yavaş yavaş eski hızına döner. Düzenli hareket, dengeli beslenme ve yeterli uyku, kalbin sağlığını destekleyen alışkanlıklardır.",
+      "sorular": [
+        {
+          "kimlik": "kapakcik",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre kalpte kanın geri kaçmasını ne önler?",
+          "secenekler": [
+            "Kılcal damarlar",
+            "Kulakçıklar",
+            "Akciğerler",
+            "Kapakçıklar"
+          ],
+          "dogru": 3,
+          "aciklama": "İkinci paragrafta odalar arasındaki kapakçıkların kanın geri kaçmasını önlediği yazıyor."
+        },
+        {
+          "kimlik": "kucuk-dolasim",
+          "tip": "siralama",
+          "katman": "bilgi",
+          "soru": "Küçük kan dolaşımının aşamalarını metindeki sıraya göre diz.",
+          "ogeler": [
+            "Kan kalpten çıkar.",
+            "Kan akciğerlere gider.",
+            "Karbondioksit bırakılır, oksijen alınır.",
+            "Kan kalbe geri döner."
+          ],
+          "aciklama": "Dördüncü paragrafa göre küçük kan dolaşımında kan kalpten akciğerlere gider, gaz alışverişi yapar ve kalbe döner."
+        },
+        {
+          "kimlik": "kapakcik-bozuk",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kapakçıklar görevini yapamasaydı ne olurdu?",
+          "secenekler": [
+            "Kan geri kaçabilir, her zaman aynı yönde akmazdı.",
+            "Kan akciğerlere hiç uğramadan dolaşırdı.",
+            "Kalp kasılmayı tamamen bırakırdı.",
+            "Kılcal damarlar kalınlaşıp atardamara dönüşürdü."
+          ],
+          "dogru": 0,
+          "aciklama": "Kapakçıkların görevi kanın geri kaçmasını önlemek ve tek yönde akmasını sağlamaktır. Çalışmasalardı kan geri kaçabilirdi."
+        },
+        {
+          "kimlik": "akcigerden-donen",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Akciğerlerden kalbe dönen kan için hangisi söylenebilir?",
+          "secenekler": [
+            "Karbondioksitle doludur.",
+            "Oksijence zengindir.",
+            "Besinlerin tümünü taşır.",
+            "Hücrelere hiç uğramamıştır ve boştur."
+          ],
+          "dogru": 1,
+          "aciklama": "Kan akciğerlerde karbondioksiti bırakıp oksijen alır. Bu yüzden akciğerlerden kalbe dönen kan oksijence zengindir."
+        },
+        {
+          "kimlik": "giris-amaci",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Yazarın metne “Elini göğsünün ortasına, biraz soluna koy ve bekle.” diye başlamasının amacı ne olabilir?",
+          "secenekler": [
+            "Okura kalp hastalıklarını nasıl anlayacağını öğretmek",
+            "Okurun nabzını ölçüp deftere yazmasını istemek",
+            "Okuru konuya kendi bedeni üzerinden yaklaştırmak",
+            "Kalbin vücudun tam ortasında olduğunu kanıtlamak"
+          ],
+          "dogru": 2,
+          "aciklama": "Yazar, okurun kendi kalp atışını hissetmesini isteyerek konuyu onun deneyimine bağlıyor. Bu, okurun ilgisini çekmek ve konuyu somutlaştırmak içindir."
+        },
+        {
+          "kimlik": "toplardamar",
+          "tip": "dogru-yanlis",
+          "katman": "bilgi",
+          "soru": "Kalpten çıkan kanı organlara taşıyan damarlara toplardamar denir.",
+          "dogru": false,
+          "aciklama": "Üçüncü paragrafa göre kalpten çıkan kanı organlara taşıyan damarlar atardamardır. Toplardamarlar kanı kalbe geri getirir."
+        }
+      ]
+    },
+    {
+      "kimlik": "suyun-ustundeki-resim",
+      "ad": "Hem Süsleyen Hem Koruyan Kâğıt: Ebru",
+      "sinif": 6,
+      "tur": "tarih",
+      "zorluk": 4,
+      "etiketler": [
+        "ebru",
+        "geleneksel sanatlar",
+        "kültürel miras",
+        "UNESCO"
+      ],
+      "metin": "Eski bir belgenin kenarlarındaki renkli, dalgalı desenler yalnızca süs için mi konmuştu? Ebrulu kâğıtlar hem göze güzel görünür hem de eskiden önemli belgeleri korumaya yarardı. Bu kâğıtları değerli kılan, desenlerin suyun üzerinde yapılıp kâğıda aktarıldığı ebru sanatıdır.\n\nEbru yapmak için önce özel bir su hazırlanır. Tekne adı verilen yayvan bir kaba konan su, kitre denen bitkisel bir zamkla koyulaştırılır. Böylece boyalar dibe çökmeden suyun yüzeyinde kalabilir. Ebruda çoğunlukla topraktan elde edilen doğal boyalar kullanılır. Boyaların suyun üstünde açılıp yayılması için içlerine az miktarda öd katılır. Öd, hayvanların safra kesesinden elde edilen acı bir sıvıdır.\n\nSanatçı, at kılından yapılmış fırçalarla boyaları suyun üzerine serper. Ardından ince bir uçla boyaları çekip kıvırarak desenler oluşturur. Bu yolla dalgalar, şal desenleri, hatta lale ve karanfil gibi çiçekler yapılabilir. Resim tamamlanınca kâğıt dikkatlice suyun üzerine bırakılır ve birkaç saniye sonra kaldırılır. Boyalar kâğıda geçer, su teknede kalır.\n\nEbrunun en ilgi çekici yanı, iki ebrunun hiçbir zaman tıpatıp aynı olmamasıdır. Su ve boya her seferinde biraz farklı davranır. Bu yüzden her ebru eşsizdir. Ustalar bile beğendikleri bir deseni yeniden yapmaya çalıştıklarında ortaya biraz farklı bir ebru çıkar.\n\nEskiden ebrulu kâğıtlar kitap kaplarında ve önemli belgelerde kullanılırdı. Ebrulu kâğıdın üzerindeki bir yazıyı kazıyıp değiştirmeye çalışmak, desende hemen iz bırakırdı. Bu nedenle ebru, belgelerin değiştirilmesini zorlaştırmaya da yarardı.\n\nGeleneksel Türk ebru sanatı, 2014 yılında UNESCO’nun Somut Olmayan Kültürel Miras listesine alındı. Bugün pek çok usta ve öğrenci, bu sanatı öğrenip yaşatmak için çalışıyor.",
+      "sorular": [
+        {
+          "kimlik": "kitre",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Ebruda teknedeki suyu koyulaştırmak için ne kullanılır?",
+          "secenekler": [
+            "Öd",
+            "Toprak boya",
+            "At kılı",
+            "Kitre"
+          ],
+          "dogru": 3,
+          "aciklama": "İkinci paragrafta suyun kitre denen bitkisel bir zamkla koyulaştırıldığı yazıyor. Öd ise boyaların yayılması için boyaya katılır."
+        },
+        {
+          "kimlik": "yapim-sirasi",
+          "tip": "siralama",
+          "katman": "bilgi",
+          "soru": "Bir ebrunun yapılış aşamalarını metindeki sıraya göre diz.",
+          "ogeler": [
+            "Teknedeki su kitreyle koyulaştırılır.",
+            "Boyalar fırçayla suyun üzerine serpilir.",
+            "Boyalar ince bir uçla çekilerek desen yapılır.",
+            "Kâğıt suya bırakılıp birkaç saniye sonra kaldırılır."
+          ],
+          "aciklama": "Metin önce suyun hazırlanmasını, sonra boyaların serpilmesini, desen yapılmasını ve en son kâğıda aktarmayı anlatıyor."
+        },
+        {
+          "kimlik": "koyulastirmasaydi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Teknedeki su koyulaştırılmasaydı ne olurdu?",
+          "secenekler": [
+            "Boyalar dibe çöker, yüzeyde desen yapılamazdı.",
+            "Boyalar kâğıda daha canlı renklerle geçerdi.",
+            "Fırçalar suyun içinde kolayca kırılırdı.",
+            "Kâğıt suya bırakılınca hemen batardı."
+          ],
+          "dogru": 0,
+          "aciklama": "Metne göre su koyulaştırıldığı için boyalar dibe çökmeden yüzeyde kalır. Koyulaştırılmasaydı boyalar dibe çöker ve desen yapılamazdı."
+        },
+        {
+          "kimlik": "belgeler",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Ebrulu kâğıdın önemli belgelerde kullanılması o dönemle ilgili ne gösterir?",
+          "secenekler": [
+            "O dönemde düz kâğıt hiç bulunmadığını",
+            "Belgelerin değiştirilmesine karşı önlem alındığını",
+            "Belgelerin yalnızca süs için saklandığını",
+            "Ebru ustalarının belge yazdığını"
+          ],
+          "dogru": 1,
+          "aciklama": "Ebrulu kâğıtta kazıma hemen iz bıraktığı için belge üzerinde oynamak zorlaşıyordu. Bu, belgelerin güvenliğine önem verildiğini gösterir."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metnin ana fikri hangisidir?",
+          "secenekler": [
+            "Ebru yapmak için gereken malzemeleri bulmak bugün artık imkânsızdır.",
+            "Ebru sanatında en önemli malzeme, at kılından yapılan fırçalardır.",
+            "Ebru, hem sanat hem de gündelik işlerde değeri olan ve yaşatılan geleneksel bir sanattır.",
+            "Ebru, yalnızca kitap kaplarını süslemek için ortaya çıkmış bir sanattır."
+          ],
+          "dogru": 2,
+          "aciklama": "Metin ebrunun yapılışını, eşsizliğini, belgelerdeki işlevini ve bugün yaşatılmasını anlatıyor. Ana fikir, ebrunun hem sanatsal hem işlevsel değeri olan bir miras olmasıdır."
+        },
+        {
+          "kimlik": "unesco-yili",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Geleneksel Türk ebru sanatı, ___ yılında UNESCO’nun Somut Olmayan Kültürel Miras listesine alındı.",
+          "cevaplar": [
+            "2014"
+          ],
+          "aciklama": "Son paragrafta ebrunun 2014 yılında bu listeye alındığı yazıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "piri-reis",
+      "ad": "Denizlerin Haritacısı: Piri Reis",
+      "sinif": 6,
+      "tur": "biyografi",
+      "zorluk": 4,
+      "etiketler": [
+        "Piri Reis",
+        "haritacılık",
+        "denizcilik",
+        "Osmanlı",
+        "biyografi"
+      ],
+      "metin": "Piri Reis, yaklaşık 1465-1470 yılları arasında Gelibolu’da doğdu. Gelibolu o dönemde önemli bir denizcilik merkeziydi; çocukluğu limanda gemileri izleyerek geçti. Gençliğinde amcası Kemal Reis’in yanında denize açıldı. Onunla birlikte yıllarca Akdeniz’de dolaştı; kıyıları, adaları, rüzgârları ve akıntıları yakından tanıdı.\n\nPiri Reis, gördüklerini yalnızca aklında tutmakla yetinmedi. Her yolculukta notlar aldı, kıyıların çizimlerini yaptı. Denizcilikte küçük bir hata bile bir geminin kayalara çarpmasına yol açabilirdi. Bu yüzden doğru ve ayrıntılı haritalar büyük önem taşıyordu. Piri Reis, denizde öğrendiklerini kâğıda dökerken her kıyıyı, her kayalığı ve her limanı olabildiğince doğru göstermeye çalıştı.\n\n1513 yılında, bugün onun adıyla anılan ünlü dünya haritasını ceylan derisi üzerine çizdi. Haritayı hazırlarken farklı dillerdeki yaklaşık yirmi kaynaktan yararlandı. Bunlar arasında Kristof Kolomb’un çizdiği bir harita da vardı. Haritada Avrupa ve Afrika kıyılarının yanı sıra, o yıllarda yeni tanınmaya başlayan Amerika kıyıları da yer alıyordu. Haritanın günümüze yalnızca bir parçası ulaştı. Bu parça 1929 yılında Topkapı Sarayı’nda bulundu ve dünyanın dikkatini çekti.\n\nPiri Reis’in bir diğer önemli eseri Kitab-ı Bahriye’dir. Bu kitapta Akdeniz’deki limanları, koyları, sığ yerleri ve gemilerin güvenle sığınabileceği noktaları anlattı; anlattığı yerlerin çizimlerini de ekledi. Kitap uzun süre denizcilere yol gösterdi. Bugün kitabın farklı kütüphanelerde saklanan pek çok el yazması kopyası bulunuyor.\n\nPiri Reis 1553 yılında öldü. Bugün haritası ve kitabı, bilgiyi gözlemle toplayıp özenle kaydetmenin ne kadar değerli olduğunu gösteren eserler olarak inceleniyor.",
+      "sorular": [
+        {
+          "kimlik": "harita-malzemesi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Piri Reis 1513’teki dünya haritasını neyin üzerine çizdi?",
+          "secenekler": [
+            "Kil tabletin",
+            "İpek kumaşın",
+            "Ahşap levhanın",
+            "Ceylan derisinin"
+          ],
+          "dogru": 3,
+          "aciklama": "Üçüncü paragrafta haritanın ceylan derisi üzerine çizildiği yazıyor."
+        },
+        {
+          "kimlik": "kitab-i-bahriye",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Kitab-ı Bahriye’de neler anlatılır?",
+          "secenekler": [
+            "Akdeniz’deki limanlar, koylar ve sığ yerler",
+            "Osmanlı padişahlarının hayat öyküleri",
+            "Gemi yapımında kullanılan ağaç türleri",
+            "Amerika kıyılarındaki şehirlerin tarihi"
+          ],
+          "dogru": 0,
+          "aciklama": "Dördüncü paragrafa göre kitapta Akdeniz’deki limanlar, koylar, sığ yerler ve sığınılacak noktalar çizimleriyle anlatılır."
+        },
+        {
+          "kimlik": "kemal-reis",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kemal Reis’le yaptığı yolculuklar Piri Reis’in haritacılığına nasıl katkı sağlamış olabilir?",
+          "secenekler": [
+            "Haritacılığı bırakıp yalnızca gemi kaptanlığına yönelmesine yol açmıştır.",
+            "Kıyıları yakından gözlemleyerek doğru çizimler yapmasını sağlamıştır.",
+            "Haritalarını hiç kaynak kullanmadan hayal gücüyle çizmesine neden olmuştur.",
+            "Akdeniz yerine yalnızca okyanuslarla ilgilenmesine yol açmıştır."
+          ],
+          "dogru": 1,
+          "aciklama": "Piri Reis, amcasıyla yıllarca dolaşarak kıyıları, rüzgârları ve akıntıları yakından tanıdı ve notlar aldı. Bu gözlemler haritalarının doğruluğuna katkı sağlamıştır."
+        },
+        {
+          "kimlik": "yirmi-kaynak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Piri Reis’in haritasını hazırlarken yaklaşık yirmi kaynaktan yararlanması onun hakkında ne gösterir?",
+          "secenekler": [
+            "Farklı dillerdeki kaynakları okuyamadığını",
+            "Haritayı aceleyle, kısa sürede bitirmek istediğini",
+            "Bilgiyi tek kaynağa bağlı kalmadan, karşılaştırarak topladığını",
+            "Kendi gözlemlerine hiç güvenmediğini"
+          ],
+          "dogru": 2,
+          "aciklama": "Farklı dillerdeki birçok kaynağı bir araya getirmek, bilgiyi karşılaştırarak ve özenle topladığını gösterir. Metinde kendi gözlemlerini de not ettiği anlatılıyor."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metnin okura vermek istediği ana düşünce hangisidir?",
+          "secenekler": [
+            "İyi bir denizci olmak için mutlaka Gelibolu’da doğmak gerekir.",
+            "Eski haritalar bugün hiçbir işe yaramayan süs eşyalarıdır.",
+            "Bir haritanın değeri, çizildiği malzemenin pahalı olmasından gelir.",
+            "Gözlemle toplanıp özenle kaydedilen bilgi kalıcı ve değerli eserlere dönüşür."
+          ],
+          "dogru": 3,
+          "aciklama": "Son paragraf, Piri Reis’in eserlerinin bilgiyi gözlemle toplayıp özenle kaydetmenin değerini gösterdiğini söylüyor. Metnin ana düşüncesi budur."
+        },
+        {
+          "kimlik": "bulunma-yili",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Piri Reis haritasının günümüze ulaşan parçası ___ yılında Topkapı Sarayı’nda bulundu.",
+          "cevaplar": [
+            "1929"
+          ],
+          "aciklama": "Üçüncü paragrafın sonunda haritanın parçasının 1929 yılında Topkapı Sarayı’nda bulunduğu yazıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "kibirli-dere",
+      "ad": "Kibirli Dere",
+      "sinif": 6,
+      "tur": "masal",
+      "zorluk": 2,
+      "etiketler": [
+        "kibir",
+        "doğadaki denge",
+        "su döngüsü",
+        "fabl"
+      ],
+      "metin": "Bir zamanlar yeşil bir vadide gürül gürül akan bir dere varmış. Bahar yağmurlarıyla beslenen dere, her geçen gün biraz daha coşarmış. Kıyısındaki söğütler, otlar ve çiçekler onun suyuyla yeşerir; kurbağalar, kuşlar ve kelebekler onun çevresinde yaşarmış. Yorgun yolcular da onun serin suyundan içip kıyısında dinlenirmiş.\n\nDere bir gün kendini beğenmeye başlamış. Taşlara çarpa çarpa bağırmış: “Bu vadide en güçlü benim! Herkes bana muhtaç, benim ise kimseye ihtiyacım yok!” Yanından geçen bir bulut gülümsemiş: “Ya ben sana yağmur getirmesem?” Dere köpürerek karşılık vermiş: “Sana mı kaldım? Benim suyum hiç bitmez!”\n\nDağın yamacındaki yaşlı çınar bu konuşmayı sessizce dinlemiş. “Hiçbir su, kaynağını unutarak uzun süre akamaz,” demiş ama dere onu duymamış bile.\n\nO yıl yaz erken ve sıcak gelmiş. Bulutlar vadiye uğramaz olmuş. Dağlardaki karlar çabucak erimiş, kaynaklar incelmiş. Derenin sesi önce kısılmış, sonra fısıltıya dönmüş. Bir sabah dere, yatağında yalnızca küçük birikintiler kaldığını görmüş. Kıyıdaki otlar sararmış, kurbağalar başka sular aramaya gitmiş.\n\nDere ilk kez korkmuş. Övündüğü gücünün kendisine ait olmadığını o gün anlamış. Gökyüzüne bakıp sessizce beklemiş. Sonbahar gelince uzaktan gri bir bulut belirmiş. Bulut vadinin üstünde durup yağmurunu bırakmış. Dere yeniden akmaya başlamış ama bu kez bağırmamış. Buluta teşekkür etmiş, çınara da hak vermiş.\n\nO günden sonra dere, kıyısındaki her canlıya suyundan verirken şunu hiç unutmamış: Bu vadide herkes birbirine bağlıdır; kimse tek başına güçlü değildir.",
+      "sorular": [
+        {
+          "kimlik": "besin",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Masalın başında dere neyle beslenip coşuyordu?",
+          "secenekler": [
+            "Bahar yağmurlarıyla",
+            "Deniz suyuyla",
+            "Göl suyuyla",
+            "Kuyu suyuyla"
+          ],
+          "dogru": 0,
+          "aciklama": "İlk paragrafta derenin bahar yağmurlarıyla beslendiği yazıyor."
+        },
+        {
+          "kimlik": "olay-sirasi",
+          "tip": "siralama",
+          "katman": "bilgi",
+          "soru": "Olayları masaldaki sıraya göre diz.",
+          "ogeler": [
+            "Dere kendini beğenip bulutla alay etti.",
+            "Yaşlı çınar dereyi uyardı.",
+            "Yaz sıcağında dere kurumaya başladı.",
+            "Bulut yağmur getirdi ve dere yeniden aktı."
+          ],
+          "aciklama": "Masal; derenin kibirlenmesi, çınarın uyarısı, kuraklık ve yağmurla gelen kurtuluş sırasıyla ilerliyor."
+        },
+        {
+          "kimlik": "cinar-sozu",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Yaşlı çınar “Hiçbir su, kaynağını unutarak uzun süre akamaz.” derken ne demek istiyor?",
+          "secenekler": [
+            "Derenin daha hızlı akarsa hiç kurumayacağını",
+            "Derenin suyunun yağmura ve kara bağlı olduğunu unutmaması gerektiğini",
+            "Bulutların dereye hiçbir zaman yağmur getirmeyeceğini",
+            "Dağdaki kaynakların derenin suyunu çaldığını"
+          ],
+          "dogru": 1,
+          "aciklama": "Derenin suyu yağmurdan ve dağdaki karlardan gelir. Çınar, derenin bu kaynakları küçümsememesi gerektiğini anlatıyor; yaz gelince bu uyarının haklı olduğu görülüyor."
+        },
+        {
+          "kimlik": "bagirmamasi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Derenin yeniden akmaya başladığında bağırmaması ve buluta teşekkür etmesi neyi gösterir?",
+          "secenekler": [
+            "Bulutun yağmurunu az bulduğunu",
+            "Sesinin kuraklıkta tamamen kaybolduğunu",
+            "Kibrinden vazgeçip ders aldığını",
+            "Çınara hâlâ kızgın olduğunu"
+          ],
+          "dogru": 2,
+          "aciklama": "Dere başta herkese bağırıp övünüyordu. Kuraklıktan sonra sessizce teşekkür etmesi, başkalarına ihtiyaç duyduğunu anladığını gösterir."
+        },
+        {
+          "kimlik": "hayat-ornegi",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu masalın dersine en uygun gerçek hayat örneği hangisidir?",
+          "secenekler": [
+            "Yağmurlu bir günde şemsiyesini evde unutan bir öğrencinin ıslanması",
+            "Bir öğrencinin sınava çalışırken her gün aynı saatte ders çalışması",
+            "Bir ailenin yaz tatilinde deniz kenarına gitmeyi planlaması",
+            "Takımın kazandığı maçı yalnızca kendi başarısı sanan oyuncunun, arkadaşlarının katkısını fark etmesi"
+          ],
+          "dogru": 3,
+          "aciklama": "Masal, kimsenin tek başına güçlü olmadığını, herkesin birbirine bağlı olduğunu anlatıyor. Başarıyı yalnız kendine mal eden oyuncunun arkadaşlarının katkısını fark etmesi bu derse en uygun örnektir."
+        },
+        {
+          "kimlik": "kurbagalar",
+          "tip": "dogru-yanlis",
+          "katman": "bilgi",
+          "soru": "Dere kuruyunca kurbağalar başka sular aramaya gitti.",
+          "dogru": true,
+          "aciklama": "Dördüncü paragrafın sonunda kurbağaların başka sular aramaya gittiği yazıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "okuma-molasi",
+      "ad": "Okulda Her Gün Yirmi Dakika Okuma Molası",
+      "sinif": 6,
+      "tur": "haber",
+      "zorluk": 3,
+      "etiketler": [
+        "haber",
+        "okuma alışkanlığı",
+        "anket",
+        "öğrenci meclisi"
+      ],
+      "metin": "Yeşiltepe Ortaokulunda bu dönem başlayan “Okuma Molası” uygulaması ilk ayını tamamladı. Uygulamada her gün üçüncü dersin başında yirmi dakika boyunca öğrenciler, öğretmenler ve okul çalışanları ellerindeki işi bırakıp kitap okuyor.\n\nUygulama, okulun öğrenci meclisinin önerisiyle başladı. Meclis, dönem başında okulda bir anket yaptı. Ankete katılan 420 öğrencinin yarıdan fazlası okumayı sevdiğini ama gün içinde kitap okumaya zaman bulamadığını söyledi. Öğrenci meclisi başkanı Arda Demir, “Okumak istiyorduk ama hep ertesi güne kalıyordu. Bunun için gün içinde ayrı bir zaman istedik,” dedi.\n\nOkuma molasında öğrenciler istedikleri kitabı seçebiliyor. Bu sürede ders kitabı ve telefon kullanılmıyor. Romanlar, hikâye kitapları, bilim dergileri ve çizgi romanlar en çok tercih edilenler arasında yer alıyor. Kitabı olmayan öğrenciler için her sınıfa okul kütüphanesinden küçük bir kitap kutusu konuldu. Okul müdürü Sevgi Arslan, molada öğretmenlerin de kitap okumasını önemsediklerini belirtti. Arslan, “Öğrenciler öğretmenlerini kitap okurken gördüklerinde okuma doğal bir alışkanlığa dönüşüyor,” diye konuştu.\n\nİlk ayın sonunda yapılan kısa değerlendirmede öğrencilerin çoğu molayı sevdiklerini ve daha önce yarım bıraktıkları kitapları bitirdiklerini söyledi. Bazı öğrenciler ise yirmi dakikanın kısa geldiğini, kitabı en heyecanlı yerinde bırakmak zorunda kaldıklarını anlattı. Okul kütüphanesinden ödünç alınan kitap sayısının da geçen yılın aynı ayına göre arttığı bildirildi.\n\nÖğrenci meclisi, dönem sonunda yeni bir anket yaparak uygulamayı yeniden değerlendirecek. Meclis, molanın süresiyle ilgili önerilerin de bu ankette sorulacağını açıkladı.",
+      "sorular": [
+        {
+          "kimlik": "zaman",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Okuma molası ne zaman yapılıyor ve ne kadar sürüyor?",
+          "secenekler": [
+            "Her gün üçüncü dersin başında, yirmi dakika",
+            "Her cuma son derste, kırk dakika",
+            "Her sabah ilk dersten önce, on dakika",
+            "Haftada bir öğle arasında, otuz dakika"
+          ],
+          "dogru": 0,
+          "aciklama": "Haberin ilk paragrafında molanın her gün üçüncü dersin başında yirmi dakika sürdüğü yazıyor."
+        },
+        {
+          "kimlik": "oneren",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Okuma molası uygulaması kimin önerisiyle başladı?",
+          "secenekler": [
+            "Okul müdürü Sevgi Arslan’ın",
+            "Okulun öğrenci meclisinin",
+            "Okul kütüphanecisinin",
+            "Öğrenci velilerinin"
+          ],
+          "dogru": 1,
+          "aciklama": "İkinci paragrafın ilk cümlesinde uygulamanın öğrenci meclisinin önerisiyle başladığı yazıyor."
+        },
+        {
+          "kimlik": "odunc-artisi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kütüphaneden ödünç alınan kitap sayısının artması neyi düşündürür?",
+          "secenekler": [
+            "Öğrencilerin kendi kitaplarını kaybettiğini",
+            "Kütüphanenin geçen yıl kapalı olduğunu",
+            "Uygulamanın öğrencileri kitap okumaya daha çok yönelttiğini",
+            "Öğrencilerin ders kitabı bulamadığını"
+          ],
+          "dogru": 2,
+          "aciklama": "Mola başladıktan sonra ödünç kitap sayısının artması, öğrencilerin okumaya daha çok ilgi duymaya başladığını düşündürür."
+        },
+        {
+          "kimlik": "ogretmen-okumasi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Müdürün sözlerine göre öğretmenlerin de molada kitap okumasının amacı nedir?",
+          "secenekler": [
+            "Öğretmenlerin ders anlatmaktan dinlenmesini sağlamak",
+            "Öğrencilerin hangi kitabı okuduğunu denetlemek",
+            "Kütüphanedeki kitapları önce öğretmenlerin seçmesi",
+            "Öğrencilere örnek olarak okumayı alışkanlık hâline getirmek"
+          ],
+          "dogru": 3,
+          "aciklama": "Müdür, öğrencilerin öğretmenlerini okurken görünce okumanın doğal bir alışkanlığa dönüştüğünü söylüyor. Yani öğretmenler örnek olmak için okuyor."
+        },
+        {
+          "kimlik": "farkli-gorusler",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Haberde, uygulamayı sevenlerin yanında yirmi dakikayı kısa bulan öğrencilerin görüşlerine de yer verilmesi okura ne sağlar?",
+          "secenekler": [
+            "Uygulamayı farklı yönleriyle değerlendirebilmesini",
+            "Uygulamanın kesinlikle kaldırılması gerektiğine inanmasını",
+            "Haberin bir reklam yazısı olduğunu anlamasını",
+            "Öğrencilerin okumayı sevmediği sonucuna varmasını"
+          ],
+          "dogru": 0,
+          "aciklama": "İyi bir haber, farklı görüşlere yer vererek okurun konuyu kendisinin değerlendirmesine olanak tanır. Burada hem olumlu görüşler hem de bir sorun aktarılıyor."
+        },
+        {
+          "kimlik": "anket-sayisi",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Öğrenci meclisinin dönem başında yaptığı ankete ___ öğrenci katıldı.",
+          "cevaplar": [
+            "420",
+            "dört yüz yirmi"
+          ],
+          "aciklama": "İkinci paragrafta ankete 420 öğrencinin katıldığı yazıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "topragin-altindaki-sayfalar",
+      "ad": "Toprağın Altındaki Sayfalar",
+      "sinif": 6,
+      "tur": "diyalog",
+      "zorluk": 3,
+      "etiketler": [
+        "arkeoloji",
+        "kazı",
+        "meslekler",
+        "röportaj",
+        "tarih"
+      ],
+      "metin": "Okulumuzun Tarih Kulübü, yaz tatilinde bir arkeolojik kazıda çalışan arkeolog Sinan Öztürk ile görüntülü bir söyleşi yaptı. Soruları kulüp üyesi Ela sordu.\n\nEla: Arkeoloji nedir, bir arkeolog ne iş yapar?\n\nSinan Öztürk: Arkeoloji, geçmişte yaşamış insanların bıraktığı izleri inceleyerek onların nasıl yaşadığını anlamaya çalışan bir bilim dalıdır. Bu izleri çoğu zaman toprağın altında buluruz: duvar kalıntıları, çanak çömlek parçaları, aletler, tohumlar…\n\nEla: Kazı yaparken nasıl çalışıyorsunuz? Filmlerdeki gibi büyük kürekler kullanıyor musunuz?\n\nSinan Öztürk: Çok az. Toprağı genellikle küçük malalarla ve fırçalarla, ince katmanlar hâlinde kaldırırız. Bir buluntuyu yerinden oynatmadan önce nerede ve hangi derinlikte durduğunu ölçer, fotoğraflar ve kaydederiz. Çünkü bir nesnenin bulunduğu yer, en az nesnenin kendisi kadar bilgi verir.\n\nEla: Bunu biraz açar mısınız?\n\nSinan Öztürk: Toprak katmanları, üst üste konmuş kitap sayfaları gibidir. Genellikle derindeki katman daha eskidir. Bir çömlek parçasını hangi katmanda bulduğumuzu bilirsek onun yaklaşık hangi dönemden kaldığını tahmin edebiliriz. Parçayı kayıt tutmadan alırsak o sayfayı yırtmış oluruz; bir daha geri getiremeyiz.\n\nEla: Bulduğunuz eserler ne oluyor?\n\nSinan Öztürk: Temizlenir, incelenir ve müzelere teslim edilir. Bu eserler hepimizin ortak mirasıdır. Bu yüzden izinsiz kazı yapmak ya da bulunan bir eseri saklamak yasaktır.\n\nEla: Arkeolog olmak isteyen bir öğrenciye ne önerirsiniz?\n\nSinan Öztürk: Merakını kaybetmesin, bol okusun ve sabırlı olmayı öğrensin. Bazen günlerce kazarız ve küçücük bir parça buluruz. Ama o küçük parça, binlerce yıl önceki bir hayatın kapısını aralayabilir.",
+      "sorular": [
+        {
+          "kimlik": "araclar",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Söyleşiye göre arkeologlar toprağı genellikle neyle kaldırır?",
+          "secenekler": [
+            "Büyük kürekler ve kazmalarla",
+            "Küçük malalar ve fırçalarla",
+            "İş makineleri ve kepçelerle",
+            "Su püskürten hortumlarla"
+          ],
+          "dogru": 1,
+          "aciklama": "Sinan Öztürk, toprağı genellikle küçük malalarla ve fırçalarla, ince katmanlar hâlinde kaldırdıklarını söylüyor."
+        },
+        {
+          "kimlik": "eserler-nereye",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Kazıda bulunan eserler incelendikten sonra nereye teslim edilir?",
+          "secenekler": [
+            "Kazıyı yapan arkeologlara",
+            "Okul kütüphanelerine",
+            "Müzelere",
+            "Toprağın sahibine"
+          ],
+          "dogru": 2,
+          "aciklama": "Sinan Öztürk, eserlerin temizlenip incelendikten sonra müzelere teslim edildiğini söylüyor."
+        },
+        {
+          "kimlik": "katman-cikarimi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Bir kazıda üstteki katmanda bir sikke, daha derindeki katmanda bir taş alet bulunursa hangisi söylenebilir?",
+          "secenekler": [
+            "Sikke kesinlikle taş aletten daha eskidir.",
+            "İkisi de aynı gün toprağa düşmüştür.",
+            "Katmanlar buluntuların yaşı hakkında bilgi vermez.",
+            "Taş alet büyük olasılıkla sikkeden daha eskidir."
+          ],
+          "dogru": 3,
+          "aciklama": "Arkeologa göre genellikle derindeki katman daha eskidir. Bu yüzden derinde bulunan taş aletin büyük olasılıkla daha eski olduğu söylenebilir."
+        },
+        {
+          "kimlik": "sayfayi-yirtmak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "“O sayfayı yırtmış oluruz” benzetmesiyle anlatılmak istenen nedir?",
+          "secenekler": [
+            "Kayıt tutmadan alınan bir buluntunun yer bilgisinin sonsuza dek kaybolacağı",
+            "Kazıda bulunan kâğıt belgelerin çok kolay yırtıldığı",
+            "Arkeologların kazı sırasında kitap okumaması gerektiği",
+            "Toprak katmanlarının kâğıttan yapıldığı"
+          ],
+          "dogru": 0,
+          "aciklama": "Katmanlar kitap sayfalarına benzetiliyor. Bir buluntu kaydedilmeden alınırsa nerede durduğu bilgisi kaybolur; yırtılan bir sayfa gibi geri getirilemez."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu söyleşiden çıkarılabilecek en önemli düşünce hangisidir?",
+          "secenekler": [
+            "Arkeologlar en değerli eserleri kendi evlerinde saklamalıdır.",
+            "Geçmişi anlamak için buluntular kadar onların yerini özenle kaydetmek de önemlidir.",
+            "Bir kazıda yalnızca büyük ve gösterişli eserler önemlidir.",
+            "Arkeoloji, filmlerde anlatıldığı gibi hızlı ve heyecanlı bir iştir."
+          ],
+          "dogru": 1,
+          "aciklama": "Söyleşide buluntunun yerinin de bilgi taşıdığı, kayıt tutmadan alınan parçanın bilgisinin kaybolacağı vurgulanıyor. Bu, arkeolojideki özenin önemini gösterir."
+        },
+        {
+          "kimlik": "kurek",
+          "tip": "dogru-yanlis",
+          "katman": "bilgi",
+          "soru": "Sinan Öztürk’e göre arkeologlar toprağı çoğunlukla büyük küreklerle kaldırır.",
+          "dogru": false,
+          "aciklama": "Sinan Öztürk, büyük kürekleri çok az kullandıklarını; toprağı genellikle küçük malalar ve fırçalarla kaldırdıklarını söylüyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "odanin-ortasindaki-cizgi",
+      "ad": "Odanın Ortasındaki Çizgi",
+      "sinif": 6,
+      "tur": "gunluk",
+      "zorluk": 2,
+      "etiketler": [
+        "kardeş ilişkisi",
+        "uzlaşma",
+        "iletişim",
+        "günlük hayat"
+      ],
+      "metin": "Kardeşim Can’la aynı odayı paylaşıyoruz. Ben on iki, o dokuz yaşında. Geçen ay bir akşam masamın üstünde onun boya kalemlerini, yatağımın üstünde de oyuncak arabalarını bulunca sinirlendim. Bir rulo kâğıt bant aldım ve odanın tam ortasına bir çizgi çektim. “Bu taraf benim, o taraf senin. Çizgiyi geçmek yasak!” dedim.\n\nİlk gün kendimi kazanmış gibi hissettim. Ama ertesi gün sorun çıktı: Kapı benim tarafımdaydı, pencere ise Can’ın. Can odadan çıkmak için benim tarafımdan geçmek zorundaydı. Ben de pencereyi açmak istediğimde ondan izin almam gerekiyordu. Akşama kadar üç kez tartıştık. Her tartışmada ikimiz de yüksek sesle konuşuyor, kimse kimseyi dinlemiyordu.\n\nAnnem sesimizi duyunca ikimizi mutfak masasına oturttu. “Sırayla konuşun. Biri konuşurken diğeri sözünü kesmeyecek,” dedi. Önce ben anlattım: Ders çalışırken masamın düzeninin bozulmasından rahatsız oluyordum. Sonra Can konuştu. Onun derdi bambaşkaydı: Oyuncaklarını koyacak yeri yoktu, dolabın tamamını ben kullanıyordum. Bunu hiç düşünmemiştim. Masamdaki boya kalemlerinin de aslında başka koyacak yer bulamadığı için orada olduğunu anladım.\n\nBirlikte bir liste yaptık. Masam yalnızca benim olacaktı; Can resim yaparken mutfak masasını kullanacaktı. Dolabın alt iki rafı Can’a verilecekti. Akşam sekizden sonra odada yüksek sesle müzik açılmayacaktı. Bir kuralda anlaşamazsak yeniden mutfak masasında oturup konuşacaktık.\n\nSonra bandı birlikte söktük. Can, bandı top yapıp çöpe atarken gülüyordu. O gece şunu düşündüm: Çizgi odayı ikiye bölmüştü ama sorunlarımızı çözmemişti. Sorunu çözen, birbirimizi gerçekten dinlemek olmuştu.",
+      "sorular": [
+        {
+          "kimlik": "cizgi-araci",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Anlatıcı odanın ortasındaki çizgiyi neyle çekti?",
+          "secenekler": [
+            "Tebeşirle",
+            "Boya kalemiyle",
+            "Kâğıt bantla",
+            "İple"
+          ],
+          "dogru": 2,
+          "aciklama": "İlk paragrafta anlatıcının bir rulo kâğıt bantla odanın ortasına çizgi çektiği yazıyor."
+        },
+        {
+          "kimlik": "can-derdi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Can’ın asıl sorunu neydi?",
+          "secenekler": [
+            "Ders çalışacak bir masası olmaması",
+            "Odada yüksek sesle müzik açılması",
+            "Pencerenin hep kapalı tutulması",
+            "Oyuncaklarını koyacak yeri olmaması"
+          ],
+          "dogru": 3,
+          "aciklama": "Üçüncü paragrafta Can’ın, dolabın tamamı ablasında olduğu için oyuncaklarını koyacak yeri olmadığını anlattığı yazıyor."
+        },
+        {
+          "kimlik": "cizgi-neden",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Odanın ortasındaki çizgi neden sorunu çözmedi?",
+          "secenekler": [
+            "Kapı ve pencere gibi ortak kullanılan yerleri ikiye bölemediği için",
+            "Kâğıt bant kısa sürede koptuğu için",
+            "Annesi çizgiyi hemen söktüğü için",
+            "Can çizginin ne anlama geldiğini anlamadığı için"
+          ],
+          "dogru": 0,
+          "aciklama": "Kapı bir tarafta, pencere öbür taraftaydı. İkisinin de diğerinin tarafına geçmesi gerekiyordu; bu yüzden çizgi yeni tartışmalara yol açtı."
+        },
+        {
+          "kimlik": "soz-kesmeme",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Annenin “Biri konuşurken diğeri sözünü kesmeyecek” kuralının amacı nedir?",
+          "secenekler": [
+            "Kardeşlerin daha az konuşup erken yatması",
+            "İki kardeşin de birbirini gerçekten dinleyebilmesi",
+            "Annenin kimin haklı olduğuna tek başına karar vermesi",
+            "Konuşmanın olabildiğince kısa sürmesi"
+          ],
+          "dogru": 1,
+          "aciklama": "Sırayla ve sözü kesilmeden konuşunca anlatıcı, Can’ın hiç düşünmediği derdini öğrendi. Kuralın amacı birbirini dinlemeyi sağlamaktır."
+        },
+        {
+          "kimlik": "ana-fikir",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu metnin ana fikri hangisidir?",
+          "secenekler": [
+            "Büyük kardeşin odadaki her şeye karar vermesi gerekir.",
+            "Kardeşlerin aynı odada kalması her zaman kavgaya yol açar.",
+            "Sorunlar sınır çizerek değil, birbirini dinleyip uzlaşarak çözülür.",
+            "Odanın düzenini korumanın tek yolu kurallar koymamaktır."
+          ],
+          "dogru": 2,
+          "aciklama": "Metnin sonunda anlatıcı, çizginin sorunu çözmediğini, sorunu birbirlerini dinlemenin çözdüğünü söylüyor."
+        },
+        {
+          "kimlik": "raflar",
+          "tip": "bosluk",
+          "katman": "bilgi",
+          "soru": "Yapılan listeye göre dolabın alt iki rafı ___ verilecekti.",
+          "cevaplar": [
+            "Can’a",
+            "Cana",
+            "Can"
+          ],
+          "aciklama": "Dördüncü paragrafta dolabın alt iki rafının Can’a verileceği yazıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "dereyi-temizleyen-ekip",
+      "ad": "Dereyi Temizleyen Ekip",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 2,
+      "etiketler": [
+        "gönüllülük",
+        "çevre",
+        "problem çözme",
+        "iş birliği"
+      ],
+      "metin": "Hira’nın evinin arkasından küçük bir dere geçerdi. Erzincan’da yaz akşamları serin olur, mahallenin çocukları derenin kenarındaki çınarın altında buluşurdu. Bir pazar sabahı Hira dereye indiğinde gördüklerine inanamadı. Suyun kenarına plastik şişeler, poşetler ve kâğıt bardaklar birikmişti. Taşların arasına sıkışan bir poşet, suyun akışını bile değiştirmişti.\n\nHira o gün eve dönünce bir kâğıda üç soru yazdı: Çöpler nereden geliyor? Kim temizleyecek? Bir daha birikmemesi için ne yapılabilir? Akşam arkadaşları Yusuf, Nehir ve Selin’le çınarın altında konuştular. Tekerlekli sandalye kullanan Selin, ekibin defterini tutmayı üstlendi. Bir hafta boyunca dereyi gözlediler. Çöplerin çoğunun, dere kenarındaki oturma yerinde mola verenlerden kaldığını fark ettiler. Orada hiç çöp kutusu yoktu.\n\nCumartesi günü aileleriyle birlikte eldiven giyip dereyi temizlediler. Yusuf’un dedesi Rıza Amca da gelmişti. Yıllardır dere kenarında bahçe işleyen Rıza Amca, çocuklara kaygan taşlara basmamalarını, çöpleri suyun içinden değil kıyıdan toplamalarını söyledi. Topladıkları çöpleri ayırdılar; şişeleri ve kâğıtları geri dönüşüm kutusuna götürdüler. Ama Hira, temizliğin tek başına yetmeyeceğini biliyordu. Sorunun kaynağı ortadan kalkmazsa çöpler yeniden birikecekti.\n\nEkip, belediyeye bir mektup yazmaya karar verdi. Nehir, mektubu kime göndermeleri gerektiğini öğrenmek için öğretmenlerine danıştı. Önce bir taslak hazırladılar, sonra birbirlerinin cümlelerini okuyup düzelttiler. Mektupta gözlemlerini anlattılar, Selin’in defterindeki notları eklediler. Oturma yerine iki çöp kutusu ile bir bilgilendirme levhası konmasını önerdiler. Mektubun sonuna da bütün ekibin adını yazdılar.\n\nÜç hafta sonra belediyeden bir görevli geldi ve önerilen yere iki çöp kutusu kondu. Levhayı ise çocuklar kendileri hazırladı: “Bu dere hepimizin. Çöpünü kutuya at, suyu temiz bırak.”\n\nSonbaharda Hira dereye her indiğinde suyun berrak aktığını görüyordu. Bir sorunu fark etmek, onu çözmenin ilk adımıydı. Asıl farkı ise birlikte düşünmek ve doğru kişilere ulaşmak yaratmıştı.",
+      "sorular": [
+        {
+          "kimlik": "cop-kaynagi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Ekip bir haftalık gözlemden sonra çöplerin çoğunun nereden geldiğini fark etti?",
+          "secenekler": [
+            "Dere kenarındaki oturma yerinde mola verenlerden",
+            "Yukarıdaki köylerden suyla sürüklenip gelenlerden",
+            "Rüzgârın yakındaki pazar yerinden taşıdıklarından",
+            "Mahalledeki evlerin pencerelerinden atılanlardan"
+          ],
+          "dogru": 0,
+          "aciklama": "Çocuklar bir hafta dereyi gözleyince çöplerin çoğunun oturma yerinde mola verenlerden kaldığını ve orada çöp kutusu olmadığını fark etti."
+        },
+        {
+          "kimlik": "kaynak-anlami",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Sorunun kaynağı ortadan kalkmazsa çöpler yeniden birikecekti.” cümlesinde “kaynak” kelimesi hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Derenin suyunun çıktığı yer",
+            "Bilgi edinilen kitap ya da belge",
+            "Bir iş için ayrılan para",
+            "Bir sorunun asıl nedeni"
+          ],
+          "dogru": 3,
+          "aciklama": "Cümlede söz konusu olan, çöplerin neden biriktiğidir. “Kaynak” burada sorunun asıl nedeni anlamındadır: oturma yerinde çöp kutusu olmaması."
+        },
+        {
+          "kimlik": "ana-karakter",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyenin ana karakteri kimdir ve en çok hangi özelliğiyle öne çıkar?",
+          "secenekler": [
+            "Selin; ekibin defterini düzenli tutmasıyla",
+            "Yusuf; belediye görevlisiyle konuşmasıyla",
+            "Hira; sorunu fark edip çözüm için harekete geçmesiyle",
+            "Nehir; levhanın yazısını tek başına bulmasıyla"
+          ],
+          "dogru": 2,
+          "aciklama": "Olaylar Hira’nın dereyi görmesiyle başlar; soruları yazan, arkadaşlarını toplayan ve sorunun kaynağını düşünen odur. Selin de ekibe katkı verir ama hikâye Hira’nın çevresinde gelişir."
+        },
+        {
+          "kimlik": "temizlik-yetmez",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Hira neden temizliğin tek başına yetmeyeceğini düşündü?",
+          "secenekler": [
+            "Ailelerin temizliğe yardım etmek istemeyeceğini düşündüğü için",
+            "Oturma yerinde çöp kutusu olmadığı için çöplerin yeniden birikeceğini anladığı için",
+            "Dere çok uzun olduğu için temizliğin bir günde bitmeyeceğini bildiği için",
+            "Belediyenin dereye girilmesine izin vermeyeceğini öğrendiği için"
+          ],
+          "dogru": 1,
+          "aciklama": "Çöplerin çoğu, çöp kutusu olmayan oturma yerinden geliyordu. Bu neden ortadan kalkmadıkça temizlenen dere yeniden kirlenecekti."
+        },
+        {
+          "kimlik": "mektubun-gucu",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Ekibin belediyeye yazdığı mektubun dikkate alınmasında en çok ne etkili olmuş olabilir?",
+          "secenekler": [
+            "Mektubu çok uzun ve süslü cümlelerle yazmaları",
+            "Mektubu yalnız Hira’nın adıyla göndermeleri",
+            "Önerilerini bir haftalık gözlem notlarına dayandırmaları",
+            "Belediyeden aynı gün içinde cevap istemeleri"
+          ],
+          "dogru": 2,
+          "aciklama": "Ekip mektuba gözlemlerini ve Selin’in defterindeki notları ekledi; öneri de bu gözleme dayanıyordu. Somut bilgiye dayanan bir öneri, dikkate alınmayı kolaylaştırır."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bu hikâye için metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Çevre sorunlarını yalnız belediyeler çözebilir, çocukların yapacağı bir şey yoktur.",
+            "Bir dereyi bir kez temizlemek, sorunun bir daha çıkmaması için yeterlidir.",
+            "Çocuklar büyüklerden yardım almadan her işi kendi başlarına yapmalıdır.",
+            "Kalıcı çözüm, sorunun nedenini bulup ilgili kişilerle birlikte çalışmaktan geçer."
+          ],
+          "dogru": 3,
+          "aciklama": "Ekip önce nedeni gözlemle buldu, sonra temizledi ve belediyeye öneri götürdü; aileler ve görevli de işe katıldı. Hikâyenin son cümlesi de farkı birlikte düşünmenin ve doğru kişilere ulaşmanın yarattığını söylüyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "sozumu-kesme",
+      "ad": "Sözümü Kesme!",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 2,
+      "etiketler": [
+        "iletişim",
+        "dinleme",
+        "grup çalışması",
+        "okul hayatı"
+      ],
+      "metin": "Sosyal bilgiler dersinde öğretmen Gülsüm Hanım sınıfı dörder kişilik gruplara ayırdı. Her grup, yaşadığı şehrin bir değerini tanıtan küçük bir pano hazırlayacaktı. Deniz’in grubunda Ozan, Melek ve Tarık vardı. Van’da yaşadıkları için konu bulmak zor değildi: Van Gölü, kahvaltı sofraları, Van kedisi…\n\nGülsüm Hanım her gruba bir büyük karton, renkli kalemler ve iki ders saati süre verdi. Ancak çalışma başlar başlamaz bir sorun ortaya çıktı. Herkes aynı anda konuşuyordu. Ozan göl için fikirlerini anlatırken Melek araya girip kedilerden söz ediyor, Tarık ikisinin sesini bastırmak için daha yüksek sesle konuşuyordu. Deniz birkaç kez söze girmeyi denedi ama cümlesini bir türlü bitiremedi. Sonunda sustu ve önündeki kâğıda çizgiler çizmeye başladı. Ders bittiğinde panoya tek bir kelime bile yazılmamıştı.\n\nErtesi gün Deniz, babaannesinin verdiği düz, beyaz bir çakıl taşını okula getirdi. “Bir önerim var,” dedi. “Taş kimin elindeyse yalnız o konuşsun. Konuşan bitirince taşı yanındakine versin.” Tarık önce güldü: “Taş mı konuşacak?” Ozan da kollarını kavuşturup “Bence boşuna,” dedi. Ama Melek fikri denemek istedi: “Bir tur deneyelim, olmazsa bırakırız.”\n\nİlk turda taşı eline alan herkes kısaca fikrini söyledi. Taş elden ele geçerken kimse kimsenin sözünü kesmedi. Sıra kendisine gelince Deniz de düşündüğünü sonunda anlatabildi: Göl, kahvaltı ve kedi panoda ayrı ayrı değil, “Gölün Çevresinde Bir Gün” başlığıyla birlikte anlatılabilirdi. Grup bu fikri çok beğendi. Ozan gölü, Melek kedileri, Tarık kahvaltıyı yazdı; Deniz de hepsini bir haritada birleştirdi.\n\nPano bittiğinde Gülsüm Hanım gruba nasıl anlaştıklarını sordu. Tarık taşı cebinden çıkarıp gösterdi. “Taş konuşmadı ama bizi susturup birbirimizi dinletti,” dedi. Herkes güldü. O günden sonra sınıftaki başka gruplar da kendi konuşma taşlarını bulmaya başladı. Deniz ise bir şeyi öğrenmişti: İyi bir fikir, ancak söylenebileceği bir sessizlik bulunca ortaya çıkabiliyordu.",
+      "sorular": [
+        {
+          "kimlik": "tas-kurali",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Deniz grubuna nasıl bir kural önerdi?",
+          "secenekler": [
+            "Taşı elinde tutanın konuşması, bitirince taşı yanındakine vermesi",
+            "Herkesin fikrini konuşmadan kâğıda yazıp öğretmene vermesi",
+            "En yüksek sesle konuşan kişinin son kararı vermesi",
+            "Öğretmenin gruptakilere sırayla söz hakkı vermesi"
+          ],
+          "dogru": 0,
+          "aciklama": "Deniz, babaannesinin verdiği çakıl taşını getirip taş kimin elindeyse yalnız onun konuşmasını, bitirince taşı yanındakine vermesini önerdi."
+        },
+        {
+          "kimlik": "sesini-bastirmak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Tarık ikisinin sesini bastırmak için daha yüksek sesle konuşuyordu.” cümlesinde “sesini bastırmak” ne anlama gelir?",
+          "secenekler": [
+            "Onların sesini kaydedip saklamak",
+            "Onlardan kibarca sessiz olmalarını istemek",
+            "Onların sesinin duyulmasını engellemek",
+            "Onların söylediklerini aynen tekrar etmek"
+          ],
+          "dogru": 2,
+          "aciklama": "Tarık daha yüksek sesle konuşarak öbürlerinin sesinin duyulmasını engelliyordu. “Sesini bastırmak” bu anlamda kullanılmıştır."
+        },
+        {
+          "kimlik": "asil-sorun",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyedeki asıl sorun hangisidir?",
+          "secenekler": [
+            "Grup üyelerinin birbirini dinlemeden aynı anda konuşması",
+            "Grubun panoya koyacak bir konu bulamaması",
+            "Öğretmenin grupları yanlış kişilerden oluşturması",
+            "Deniz’in grup çalışmasına katılmak istememesi"
+          ],
+          "dogru": 0,
+          "aciklama": "Metinde konu bulmanın zor olmadığı açıkça söyleniyor. Sorun, herkesin aynı anda konuşması ve kimsenin dinlenmemesidir; bu yüzden ilk gün panoya hiçbir şey yazılamadı."
+        },
+        {
+          "kimlik": "cizgiler",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Deniz’in susup kâğıda çizgiler çizmeye başlaması onun hakkında neyi gösterir?",
+          "secenekler": [
+            "Çizim yapmayı konuşmaktan daha çok sevdiğini",
+            "Panonun resmini önceden tasarladığını",
+            "Arkadaşlarının fikirlerini çok beğendiğini",
+            "Dinlenmediği için hevesinin kaçtığını"
+          ],
+          "dogru": 3,
+          "aciklama": "Deniz birkaç kez konuşmayı denemiş ama cümlesini bitirememişti. Susup kâğıda çizgi çizmesi, söz alamadığı için hevesinin kaçtığını gösterir."
+        },
+        {
+          "kimlik": "tasin-isi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Tarık’ın “Taş konuşmadı ama bizi susturup birbirimizi dinletti.” sözüyle anlatmak istediği nedir?",
+          "secenekler": [
+            "Taşın aslında sihirli bir güç taşıdığını",
+            "Konuşma taşının grupta tartışmayı artırdığını",
+            "Kuralın herkesi sırayla konuşmaya ve dinlemeye yönelttiğini",
+            "Grup çalışmasında konuşmanın gereksiz olduğunu"
+          ],
+          "dogru": 2,
+          "aciklama": "Taş kendi başına bir şey yapmadı; ama taş kuralı, konuşanın sözünün kesilmemesini ve öbürlerinin dinlemesini sağladı. Tarık bunu şakayla anlatıyor."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Grup çalışmasında en yüksek sesle konuşanın fikri her zaman en iyisidir.",
+            "Konuşma kuralları arkadaşlar arasında her zaman soğukluğa yol açar.",
+            "Grup çalışması yerine herkesin tek başına çalışması daha iyi sonuç verir.",
+            "Herkesin söz alabildiği bir düzen, sessiz kalan fikirlerin de ortaya çıkmasını sağlar."
+          ],
+          "dogru": 3,
+          "aciklama": "Taş kuralı gelince ilk gün hiç konuşamayan Deniz fikrini anlatabildi ve grup en çok onun fikrini beğendi. Hikâyenin sonu da iyi fikrin söylenebileceği bir sessizlik bulunca ortaya çıktığını söylüyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "turkcenin-sesleri",
+      "ad": "Türkçenin Sesleri",
+      "sinif": 6,
+      "tur": "bilgilendirici",
+      "zorluk": 2,
+      "etiketler": [
+        "Türkçe",
+        "deneme",
+        "kelime seçimi",
+        "yöresel söyleyiş"
+      ],
+      "metin": "Bir kelimenin yalnızca bir anlam taşıdığını düşünürüz. Oysa kelimeler, tıpkı müzik notaları gibi, söylendikleri yere ve zamana göre farklı tınılar kazanır. Türkçenin güzelliğini en iyi, onu dikkatle dinlediğimizde fark ederiz.\n\nSabah kahvaltısında annemizin “Afiyet olsun” demesi ile bir lokantada garsonun aynı sözü söylemesi arasında küçük ama önemli bir fark vardır. Kelimeler aynıdır; ama birinde sıcak bir sevgi, ötekinde nazik bir saygı saklıdır. Aynı şekilde bir arkadaşımıza gülerek “Çok akıllısın!” demek ile kaşlarımızı kaldırarak aynı sözü söylemek, bambaşka iki anlam taşır. Demek ki kelimeyi seçmek kadar onu nasıl söylediğimiz de önemlidir.\n\nTürkçede bir duyguyu anlatmanın çoğu zaman birden fazla yolu vardır. Üzgün bir arkadaşımız için “canı sıkkın”, “morali bozuk” ya da “keyfi kaçmış” diyebiliriz. Bu sözlerin her biri duygunun başka bir rengini yansıtır. Yerinde seçilmiş bir kelime, uzun bir açıklamanın yapamadığını yapar ve dinleyenin kalbine kısa yoldan ulaşır.\n\nDilimizin zenginliği yalnız sözlüklerde değil, Anadolu’nun dört bir yanındaki söyleyişlerde de saklıdır. Kimi yörelerde “geliyorum” yerine “gelirem”, kimilerinde “geliyom” denir. Bazıları bu farkları yanlış sanır. Oysa bu söyleyişler, dilimizin yüzyıllar boyunca farklı vadilerde, ovalarda ve kıyılarda yaşayarak çoğaldığını gösterir. Yazarken herkesin anlayabileceği ortak dili, yani yazı dilini kullanırız. Ama ninelerimizin, dedelerimizin söyleyişlerini de bir hazine gibi korumalıyız.\n\nBir de kelimelerin kendi sesleri vardır. “Şırıl şırıl” dediğimizde suyun akışını, “hışır hışır” dediğimizde kuru yaprakları duyar gibi oluruz. Dilimiz, doğanın seslerini bile kendi kelimelerine dönüştürmüştür.\n\nKelimeler de insanlar gibidir: Kullanıldıkça canlanır, unutuldukça yorulur ve sessizce aramızdan ayrılır. Bir kelimeyi kaybetmek, bir duyguyu ya da bir eşyayı anlatmanın bir yolunu kaybetmektir. Bu yüzden okuduğumuz kitaplarda ve büyüklerimizin sohbetlerinde karşılaştığımız yeni kelimeleri not etmek, dilimizi yaşatmanın en kolay yollarından biridir.\n\nTürkçenin sesleri her gün çevremizde yankılanıyor. Onları dikkatle dinlemek, hem dilimizi hem de birbirimizi daha iyi anlamamızı sağlar.",
+      "sorular": [
+        {
+          "kimlik": "afiyet-olsun",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Yazara göre aynı “Afiyet olsun” sözünü iki durumda farklı kılan nedir?",
+          "secenekler": [
+            "Sözü kimin, nasıl bir duyguyla söylediği",
+            "Sözün yazı dilinde farklı yazılması",
+            "Sözün yalnız yemekten sonra söylenmesi",
+            "Sözü oluşturan kelimelerin sayısı"
+          ],
+          "dogru": 0,
+          "aciklama": "Yazar kelimelerin aynı olduğunu, ama annenin sözünde sevgi, garsonun sözünde saygı bulunduğunu söylüyor. Farkı yaratan, sözü kimin ve nasıl söylediğidir."
+        },
+        {
+          "kimlik": "renk-anlami",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Bu sözlerin her biri duygunun başka bir rengini yansıtır.” cümlesinde “renk” kelimesi hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Gözle görülen boya özelliği",
+            "Bir şeyin ince farkı, değişik yönü",
+            "Yüzün sağlıklı görünümü",
+            "Bir takımı simgeleyen renkler"
+          ],
+          "dogru": 1,
+          "aciklama": "Yazar “canı sıkkın”, “morali bozuk” ve “keyfi kaçmış” sözlerinin aynı duygunun küçük farklarını anlattığını söylüyor. “Renk” burada ince fark, değişik yön anlamındadır."
+        },
+        {
+          "kimlik": "gelistirme-yolu",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Yazar, bir duyguyu anlatmanın birden fazla yolu olduğu düşüncesini nasıl açıklamıştır?",
+          "secenekler": [
+            "Bir araştırmanın sonuçlarını sayılarla aktararak",
+            "Ünlü bir yazarın sözünü tanık olarak göstererek",
+            "İki şehrin dilini maddeler hâlinde sıralayarak",
+            "Aynı duyguyu anlatan farklı sözlerden örnekler vererek"
+          ],
+          "dogru": 3,
+          "aciklama": "Yazar üzgün bir arkadaş için kullanılabilecek “canı sıkkın”, “morali bozuk”, “keyfi kaçmış” sözlerini örnek veriyor. Düşünceyi örnekleme yoluyla geliştirmiştir."
+        },
+        {
+          "kimlik": "kisilestirme",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "“Kelimeler de insanlar gibidir: Kullanıldıkça canlanır, unutuldukça yorulur…” cümlesinde yazar ne yapmıştır?",
+          "secenekler": [
+            "Kelimeleri sayılarla ölçüp birbiriyle karşılaştırmıştır.",
+            "Kelimelerin sözlükteki ilk anlamlarını sıralamıştır.",
+            "Kelimelere insana ait özellikler vererek onları kişileştirmiştir.",
+            "Kelimelerin yazımıyla ilgili bir kural açıklamıştır."
+          ],
+          "dogru": 2,
+          "aciklama": "Canlanmak, yorulmak ve aramızdan ayrılmak insana ait özelliklerdir. Yazar bunları kelimelere vererek kişileştirme sanatı yapmış, “insanlar gibidir” diyerek de benzetme kurmuştur."
+        },
+        {
+          "kimlik": "hazine",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Yazar yöresel söyleyişler için neden “hazine” benzetmesini kullanmış olabilir?",
+          "secenekler": [
+            "Bu söyleyişlerin yalnız eski kitaplarda bulunduğunu göstermek için",
+            "Bu söyleyişlerin değerli olduğunu ve korunması gerektiğini vurgulamak için",
+            "Yazı dilinde de bu söyleyişlerin kullanılmasını istemek için",
+            "Bu söyleyişlerin yanlış olduğunu kibarca anlatmak için"
+          ],
+          "dogru": 1,
+          "aciklama": "Hazine değerli olduğu için saklanır ve korunur. Yazar, farkları yanlış sananlara karşı bu söyleyişlerin dilin zenginliğini gösterdiğini ve korunması gerektiğini anlatıyor."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yöresel söyleyişler dili bozduğu için hiçbir zaman kullanılmamalıdır.",
+            "Her duyguyu anlatmak için Türkçede yalnız tek bir doğru kelime bulunur.",
+            "Dilimizi yaşatmak için kelimeleri özenle seçmeli, farklı söyleyişlere de değer vermeliyiz.",
+            "Yeni kelime öğrenmek ancak sözlüğü baştan sona okuyarak mümkündür."
+          ],
+          "dogru": 2,
+          "aciklama": "Yazar hem yerinde kelime seçmenin gücünü hem de yöresel söyleyişlerin korunması gerektiğini anlatıyor. Öbür seçenekler metindeki düşüncelerle çelişiyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "buyuk-dedemin-bayrami",
+      "ad": "Büyük Dedemin Bayramı",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 2,
+      "etiketler": [
+        "Cumhuriyet Bayramı",
+        "aile",
+        "anı",
+        "kuşaklar"
+      ],
+      "metin": "Cumhuriyet Bayramı’na iki gün kala Aylin, salonun ortasına renkli kâğıtlar, makas ve yapıştırıcı yaymıştı. Okulda sınıf panosunu o süsleyecekti. Öğretmeni her öğrenciden, panoya bayramla ilgili küçük bir yazı da getirmesini istemişti; ama Aylin ne yazacağını henüz bulamamıştı. Kırmızı ve beyaz kâğıtlardan uzun bir süs zinciri yaparken koltukta oturan büyük dedesi Hüsnü Dede onu gülümseyerek izliyordu. Hüsnü Dede doksan yaşını geçmişti ve bir süredir Çorum’da onlarla birlikte yaşıyordu.\n\n“Benim ilk bayramımda böyle yapıştırıcı yoktu,” dedi. “Biz kâğıtları un ile sudan yaptığımız hamurla yapıştırırdık.”\n\nAylin elindeki zinciri bırakıp dedesinin yanına oturdu. “Anlat dede, nasıldı?”\n\nHüsnü Dede gözlerini kısıp uzaklara bakar gibi oldu. Çorum’a bağlı küçük bir köyde büyümüştü. Yedi yaşındayken köylerinde ilk kez bir okul açılmıştı. Bayramdan bir hafta önce öğretmenleri, çocuklara kâğıttan küçük bayraklar yapmayı öğretmişti. Kâğıt azdı; her çocuk ancak bir bayrak yapabilmişti. Hüsnü, bayrağının yıldızını üç kez kesip yeniden yapmıştı, çünkü ilk denemelerde yıldız hep yamuk olmuştu.\n\nBayram sabahı bütün köy okulun bahçesinde toplanmıştı. Ne radyo vardı ne hoparlör. Öğretmen yüksek sesle Cumhuriyet’in ne demek olduğunu anlatmış, çocuklar sırayla şiir okumuştu. Sonra köylüler evlerinden getirdikleri yufkaları, cevizleri, kurutulmuş meyveleri bir masaya koymuş, hep birlikte yemişlerdi.\n\n“O gün elimdeki kâğıt bayrağı hiç bırakmadım,” dedi Hüsnü Dede. “Akşam da yastığımın altına koydum, buruşmasın diye.”\n\nAylin, dedesinin anlattıklarını gözünün önüne getirmeye çalıştı: toprak bir bahçe, ellerinde kâğıt bayraklar tutan çocuklar ve onları dinleyen bütün bir köy. Bir süre sessiz kaldı. Sonra kalkıp kırmızı kâğıtlardan birini aldı ve özenle bir bayrak kesti. Yıldızı biraz yamuk olmuştu. Bayrağı dedesine uzattı: “Bu da senin bu yılki bayrağın.”\n\nHüsnü Dede bayrağı iki eliyle aldı. Dudaklarında titrek bir gülümseme vardı. Aylin o akşam süs zincirini bitirdi; dedesinin anlattıklarını da panonun bir köşesine küçük bir yazıyla ekledi.",
+      "sorular": [
+        {
+          "kimlik": "dedenin-anisi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Aylin bayram süsü hazırlarken Hüsnü Dede ona ne anlattı?",
+          "secenekler": [
+            "Çocukken katıldığı ilk bayram kutlamasını",
+            "Gençliğinde öğretmenlik yaptığı yılları",
+            "Köyünden şehre ilk kez gelişini",
+            "Okulda katıldığı bir resim yarışmasını"
+          ],
+          "dogru": 0,
+          "aciklama": "Hüsnü Dede, köylerinde ilk okulun açıldığı yıl bütün köyün okul bahçesinde kutladığı ilk bayramını anlatıyor."
+        },
+        {
+          "kimlik": "uzaklara-bakmak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Hüsnü Dede gözlerini kısıp uzaklara bakar gibi oldu.” cümlesi dedenin hangi durumunu anlatır?",
+          "secenekler": [
+            "Uzaktaki bir şeyi görmekte zorlandığını",
+            "Geçmişteki anılarını hatırlamaya çalıştığını",
+            "Aylin’in sorusuna kırıldığını",
+            "Uykusunun gelmeye başladığını"
+          ],
+          "dogru": 1,
+          "aciklama": "Bu cümleden hemen sonra dede çocukluğunu anlatmaya başlıyor. Uzaklara bakar gibi olması, gözlerinin değil zihninin geçmişe gittiğini, anılarını hatırladığını gösterir."
+        },
+        {
+          "kimlik": "zaman-duzeni",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyede geçmiş ile bugün nasıl bir araya getirilmiştir?",
+          "secenekler": [
+            "Olaylar baştan sona yalnız dedenin ağzından anlatılmıştır.",
+            "Hikâye geçmişte başlamış ve hiç bugüne dönmeden bitmiştir.",
+            "Aylin’in günlüğünden alınan bölümler sırayla verilmiştir.",
+            "Bugün geçen olayın içine dedenin anlattığı bir anı yerleştirilmiştir."
+          ],
+          "dogru": 3,
+          "aciklama": "Hikâye bayramdan iki gün önce salonda başlar, dede konuşunca geçmişe döner, sonra yeniden bugüne, Aylin’in bayrak kesmesine gelir. Bugünkü olayın içine bir anı yerleştirilmiştir."
+        },
+        {
+          "kimlik": "yastik-alti",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Hüsnü Dede’nin çocukken kâğıt bayrağı yastığının altına koyması neyi gösterir?",
+          "secenekler": [
+            "Bayrağa ve o güne çok değer verdiğini",
+            "Evde bayrağı koyacak başka yer olmadığını",
+            "Bayrağı öğretmenine geri vermek istemediğini",
+            "Kâğıt bayrağı ertesi gün satmak istediğini"
+          ],
+          "dogru": 0,
+          "aciklama": "Dede, yıldızını üç kez kesip yaptığı bayrağı gün boyu elinden bırakmamış, buruşmasın diye de yastığının altına koymuştu. Bu, bayrağa ve o güne verdiği değeri gösterir."
+        },
+        {
+          "kimlik": "bu-yilki-bayrak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Aylin’in dedesine “Bu da senin bu yılki bayrağın.” demesinin nedeni ne olabilir?",
+          "secenekler": [
+            "Dedesinin bayrak yapmayı unuttuğunu düşünmesi",
+            "Dedesinin anısını bugüne taşıyıp onu sevindirmek istemesi",
+            "Okul panosu için fazladan bayrak yapmış olması",
+            "Dedesinden süsleri bitirmesi için yardım istemesi"
+          ],
+          "dogru": 1,
+          "aciklama": "Aylin, dedesinin çocukken yaptığı kâğıt bayrağı dinledikten sonra ona yeni bir bayrak kesiyor. Böylece dedesinin anısını bugüne bağlıyor ve onu sevindiriyor; dedenin titrek gülümsemesi de bunu gösteriyor."
+        },
+        {
+          "kimlik": "yorum",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun yorum hangisidir?",
+          "secenekler": [
+            "Eskiden bayramlar bugünkülerden her bakımdan daha eğlenceliydi.",
+            "Bayram süsleri ancak pahalı malzemelerle güzel görünür.",
+            "Çocuklar bayram hazırlığını yalnız okulda yapmalıdır.",
+            "Büyüklerimizin anıları, bayramların anlamını kuşaktan kuşağa taşır."
+          ],
+          "dogru": 3,
+          "aciklama": "Aylin dedesinin anısını dinler, bir bayrak keserek o anıyı yaşatır ve panoya da ekler. Hikâye, anıların bayramın anlamını yeni kuşaklara aktardığını gösteriyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "japonyadan-mektup",
+      "ad": "Japonya’dan Mektup",
+      "sinif": 6,
+      "tur": "gunluk",
+      "zorluk": 2,
+      "etiketler": [
+        "mektup",
+        "Japonya",
+        "okul hayatı",
+        "kültürler"
+      ],
+      "metin": "Bolu, 12 Kasım\n\nSevgili Haruka,\n\nJaponya’dan gönderdiğin mektup dün elime ulaştı. Zarfın üzerindeki pulları sınıfta herkese gösterdim. İngilizce öğretmenimiz de mektubunu sınıfta yüksek sesle okumama izin verdi. Arkadaşlarım en çok, mektubun sonuna çizdiğin küçük okul resmini beğendi. Okulunuzu anlatman beni çok şaşırttı, çünkü sizin okulunuz ile bizimki bazı yönlerden çok benziyor, bazı yönlerden ise birbirinden oldukça farklı.\n\nÖnce benzerliklerden başlayayım. Sizde olduğu gibi bizde de sabahları derse başlamadan önce öğretmenimizi selamlıyoruz. Bizim okulda da sınıf başkanı var ve her hafta iki öğrenci nöbetçi oluyor. Nöbetçiler tahtayı siliyor, teneffüste pencereleri açıp sınıfı havalandırıyor.\n\nFarklılıklara gelince… Bana en ilginç gelen, sizin okulda her gün dersler bittikten sonra öğrencilerin sınıfı, koridorları ve hatta merdivenleri kendilerinin temizlemesi oldu. Bizim okulda bu işi okul çalışanları yapıyor. Biz yalnızca sıramızın çevresini toplayıp çöplerimizi kutuya atıyoruz. Sen temizlik saatinin bir oyun gibi geçtiğini, herkesin kendi bölümünü üstlendiğini yazmıştın. Bunu öğretmenimize anlattım. O da “Kendi temizlediğimiz yeri kirletmeye kıyamayız,” dedi.\n\nÖğle yemeği de çok farklı. Sizde yemeği okul hazırlıyor, öğrenciler önlük ve bone takıp yemeği sınıfa getiriyor, arkadaşlarına dağıtıyor. Sonra herkes sınıfta birlikte yiyor. Bizim okulda ise çoğumuz yemeği evden getiriyoruz ya da okulun yemekhanesinde yiyoruz. Yemekhanede tabağımızı kendimiz alıyor, yemekten sonra yine kendimiz bırakıyoruz. Arkadaşlarına yemek dağıtmak bana hem zor hem de eğlenceli göründü.\n\nSana bizim okulumuzdan da bir şey anlatmak istiyorum. Her cuma son derste okuma saati yapıyoruz; herkes sevdiği bir kitabı getirip okuyor. O saatte okul çok sessiz olur, yalnızca sayfaların hışırtısı duyulur. Ben şu sıralar bir deniz yolculuğunu anlatan bir roman okuyorum. Belki sizde de böyle bir saat vardır; varsa sen hangi kitabı okuyorsun?\n\nBir sonraki mektubunda sınıfınızın bir fotoğrafını gönderir misin? Ben de sana Bolu’nun karlı dağlarının fotoğrafını göndereceğim.\n\nSevgilerimle, Elif",
+      "sorular": [
+        {
+          "kimlik": "temizlik-kimde",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Haruka’nın okulunda dersler bittikten sonra okulu kim temizliyor?",
+          "secenekler": [
+            "Okulda çalışan temizlik görevlileri",
+            "Öğretmenler ile öğrencilerin velileri",
+            "Okulun öğrencileri, herkes bir bölümü üstlenerek",
+            "Yalnız o hafta nöbetçi olan iki öğrenci"
+          ],
+          "dogru": 2,
+          "aciklama": "Elif, Haruka’nın okulunda dersler bittikten sonra öğrencilerin sınıfı, koridorları ve merdivenleri kendilerinin temizlediğini, herkesin bir bölümü üstlendiğini yazıyor."
+        },
+        {
+          "kimlik": "kiyamamak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Kendi temizlediğimiz yeri kirletmeye kıyamayız.” cümlesinde “kıyamamak” ne anlama gelir?",
+          "secenekler": [
+            "Değer verdiği bir şeye zarar vermeye gönlü razı olmamak",
+            "Bir işi yapmak için gereken gücü bulamamak",
+            "Yapılması gereken bir işi unutmak",
+            "Bir işi başkasının yapmasını beklemek"
+          ],
+          "dogru": 0,
+          "aciklama": "Öğretmen, emek verip temizlediğimiz yere değer verdiğimizi, bu yüzden onu kirletmeye gönlümüzün razı olmayacağını anlatıyor."
+        },
+        {
+          "kimlik": "mektup-duzeni",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Elif mektubunun gövdesini nasıl düzenlemiştir?",
+          "secenekler": [
+            "Yalnız kendi okulunun sorunlarını tek tek sıralamıştır.",
+            "Önce iki okulun benzerliklerini, sonra farklılıklarını anlatmıştır.",
+            "Olayları bir günün saatlerine göre sırayla anlatmıştır.",
+            "Her paragrafta Haruka’ya yeni bir soru sorarak ilerlemiştir."
+          ],
+          "dogru": 1,
+          "aciklama": "Elif “Önce benzerliklerden başlayayım” diyerek selamlaşma ve nöbetçiliği, ardından “Farklılıklara gelince” diyerek temizlik ve öğle yemeğini anlatıyor. Bu, karşılaştırma yapısıdır."
+        },
+        {
+          "kimlik": "temizligin-yarari",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Öğretmenin sözüne göre öğrencilerin okulu kendilerinin temizlemesinin bir yararı ne olabilir?",
+          "secenekler": [
+            "Ders saatlerinin daha kısa olmasını sağlaması",
+            "Okuldaki çalışanların sayısını artırması",
+            "Okullarına daha özenli davranmalarını sağlaması",
+            "Öğrencilerin daha çok ödev yapmasını sağlaması"
+          ],
+          "dogru": 2,
+          "aciklama": "Öğretmen, kendi temizlediğimiz yeri kirletmeye kıyamayacağımızı söylüyor. Yani temizliği üstlenen öğrenciler okullarına daha özenli davranır."
+        },
+        {
+          "kimlik": "zor-ve-eglenceli",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Elif’in, arkadaşlarına yemek dağıtmanın “hem zor hem de eğlenceli” göründüğünü söylemesinden ne anlaşılır?",
+          "secenekler": [
+            "Japonya’daki okul yemeklerini hiç beğenmediği",
+            "Kendi okulunda da her gün yemek dağıttığı",
+            "Haruka’ya yemek göndermeyi planladığı",
+            "Bu alışkanlığı merak edip farklı yönlerini düşündüğü"
+          ],
+          "dogru": 3,
+          "aciklama": "Elif bu alışkanlığı ne küçümsüyor ne de abartıyor; hem zorluğunu hem de eğlenceli yanını düşünüyor. Bu, farklı bir alışkanlığı merakla değerlendirdiğini gösterir."
+        },
+        {
+          "kimlik": "yorum",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun yorum hangisidir?",
+          "secenekler": [
+            "Bir ülkenin okul düzeni her zaman öteki ülkelerinkinden daha doğrudur.",
+            "Farklı ülkelerin alışkanlıklarını tanımak, kendi alışkanlıklarımızı yeniden düşünmemizi sağlar.",
+            "Mektup arkadaşlığında yalnız iki ülkenin benzerliklerinden söz edilmelidir.",
+            "Okul alışkanlıkları ülkeden ülkeye hemen hemen hiç değişmez."
+          ],
+          "dogru": 1,
+          "aciklama": "Elif, Haruka’nın okulunu anlatırken kendi okulunu da gözden geçiriyor, öğretmeniyle konuşuyor ve kendi okuma saatini paylaşıyor. Mektup, farklılıkları tanımanın kendi alışkanlıklarımızı düşündürdüğünü gösteriyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "uydular-ne-ise-yarar",
+      "ad": "Uydular Ne İşe Yarar?",
+      "sinif": 6,
+      "tur": "bilgilendirici",
+      "zorluk": 3,
+      "etiketler": [
+        "uydu",
+        "uzay",
+        "teknoloji",
+        "iletişim"
+      ],
+      "metin": "Telefonundaki harita uygulaması bulunduğun sokağı nasıl gösteriyor? Televizyondaki hava durumu sunucusu yarın yağmur yağacağını nereden biliyor? Bu soruların cevabında başımızın çok üstünde, uzayda dolaşan yardımcılarımız var: yapay uydular.\n\nUydu, bir gök cisminin çevresinde dolanan cisimdir. Ay, Dünya’nın doğal uydusudur. İnsanların yaptığı ve roketlerle uzaya gönderilen araçlara ise yapay uydu denir. İlk yapay uydu 1957’de uzaya gönderildi. Bugün Dünya’nın çevresinde binlerce yapay uydu dolanıyor. Bunların bir kısmı bir buzdolabı kadar büyükken, bir kısmı ancak bir ayakkabı kutusu büyüklüğündedir.\n\nBir uydunun Dünya’nın çevresinde izlediği yola yörünge denir. Peki, uydu neden aşağı düşmez? Çünkü çok hızlı ilerler. Dünya onu kendine doğru çeker; ama uydu ileri doğru öyle hızlı gider ki düşerken bile Dünya’nın yuvarlak yüzeyini izleyerek onun çevresinde dönmeye devam eder. İpe bağlı bir topu başının üstünde çevirdiğini düşün: İp topu merkeze doğru çeker, hız ise onu yolunda tutar.\n\nUydular yaptıkları işe göre farklı gruplara ayrılır. Hava durumu uyduları bulutların ve fırtınaların görüntülerini çeker, kara ve denizlerin sıcaklığını ölçer. Meteoroloji uzmanları bu bilgileri inceleyerek tahmin yapar. İletişim uyduları bir yerden gelen sinyali alıp çok uzaktaki başka bir yere iletir. Bu sayede başka bir kıtadaki maçı canlı izleyebilir, okyanusun ortasındaki bir gemiyle konuşabiliriz. Gözlem uyduları ise ormanları, buzulları ve tarlaları uzaydan izler. Bu görüntüler sayesinde bir orman yangınının ne kadar alana yayıldığı ya da bir göldeki suyun yıllar içinde nasıl azaldığı görülebilir. Konum uyduları da sürekli sinyal gönderir. Telefonumuz, birkaç uydudan gelen sinyallerin kendisine ne kadar sürede ulaştığını hesaplayarak nerede olduğumuzu bulur.\n\nBazı uydular Dünya’ya yakın yörüngelerde dolanır ve gezegenin çevresini bir buçuk saat kadar sürede tamamlar. Bazıları ise yaklaşık 36 bin kilometre yukarıdadır. Bu uydular Dünya ile aynı sürede döndükleri için yerden bakınca gökyüzünde hep aynı noktada duruyormuş gibi görünür. Evlerin çatısındaki çanak antenlerin hep aynı yöne çevrilmesinin nedeni budur.\n\nUydular güç ihtiyaçlarını çoğunlukla Güneş’ten karşılar. Gövdelerine bağlı geniş güneş panelleri, Güneş ışığını elektriğe çevirir. Görevini tamamlayan uydular uzay çöpüne dönüşebilir. Bilim insanları bu çöpleri izlemek ve azaltmak için çalışıyor. Kısacası uydular, gözümüzle görmesek de her gün hayatımızı kolaylaştıran sessiz yardımcılarımızdır.",
+      "sorular": [
+        {
+          "kimlik": "ay-ve-uydu",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre Ay ile yapay uydular arasındaki temel fark nedir?",
+          "secenekler": [
+            "Yapay uydular insan yapımıdır, Ay ise doğal bir uydudur.",
+            "Ay Dünya’nın çevresinde dolanmaz, yapay uydular dolanır.",
+            "Yapay uydular Ay’dan çok daha yavaş hareket eder.",
+            "Ay yalnız geceleri, yapay uydular yalnız gündüz dolanır."
+          ],
+          "dogru": 0,
+          "aciklama": "Metinde Ay’ın Dünya’nın doğal uydusu olduğu, insanların yapıp roketlerle uzaya gönderdiği araçlara ise yapay uydu dendiği açıklanıyor."
+        },
+        {
+          "kimlik": "anahtar-kelimeler",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metnin anahtar kelimelerini en iyi veren seçenek hangisidir?",
+          "secenekler": [
+            "roket, astronot, uzay istasyonu, Ay yüzeyi",
+            "uydu, yörünge, hava durumu, iletişim, konum",
+            "telefon, televizyon, maç, gemi yolculuğu",
+            "bulut, fırtına, sıcaklık, yağmur tahmini"
+          ],
+          "dogru": 1,
+          "aciklama": "Metin uyduyu tanımlıyor, yörüngeyi açıklıyor ve uyduları hava durumu, iletişim ve konum görevlerine göre anlatıyor. Öbür seçenekler metinde ya hiç geçmeyen ya da yalnız örnek olarak geçen kelimelerden oluşuyor."
+        },
+        {
+          "kimlik": "uydu-turleri",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metinde uyduların türleri nasıl anlatılmıştır?",
+          "secenekler": [
+            "Uzaya gönderildikleri yıla göre eskiden yeniye sıralanmıştır.",
+            "Büyüklüklerine göre birbirleriyle karşılaştırılmıştır.",
+            "Yaptıkları işe göre gruplara ayrılmış, her grubun görevi açıklanmıştır.",
+            "Bir uydunun yapılışı aşama aşama anlatılmıştır."
+          ],
+          "dogru": 2,
+          "aciklama": "Metin “Uydular yaptıkları işe göre farklı gruplara ayrılır.” cümlesiyle hava durumu, iletişim ve konum uydularını sırayla tanıtıyor. Bu, sınıflama yoluyla tanıtmadır."
+        },
+        {
+          "kimlik": "canak-anten",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Evlerin çatısındaki çanak antenler neden hep aynı yöne çevrili durur?",
+          "secenekler": [
+            "Uydular sinyallerini yalnız gündüz saatlerinde gönderir.",
+            "Bağlı oldukları uydu, gökyüzünde hep aynı noktada görünür.",
+            "Antenlerin Güneş ışığından korunması gerekir.",
+            "Uydular her gün düzenli olarak yön değiştirir."
+          ],
+          "dogru": 1,
+          "aciklama": "Yaklaşık 36 bin kilometre yukarıdaki uydular Dünya ile aynı sürede döndüğü için yerden bakınca hep aynı noktada görünür. Bu yüzden onlara bakan antenin de yönü değişmez."
+        },
+        {
+          "kimlik": "ozet",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Metnin en uygun özeti hangisidir?",
+          "secenekler": [
+            "İlk yapay uydu 1957’de uzaya gönderilmiş, bugün ise uzay çöpü uyduların tek konusu olmuştur.",
+            "Uydular Dünya’ya düşmemek için çok yavaş ve dikkatli hareket eden küçük araçlardır.",
+            "Telefonlar ve televizyonlar, uydulara ihtiyaç duymadan bütün bilgileri kendileri bulur.",
+            "Yörüngede dolanan yapay uydular hava durumu, iletişim ve konum bulma gibi işlerle günlük hayatımızı kolaylaştırır."
+          ],
+          "dogru": 3,
+          "aciklama": "Metin uyduyu ve yörüngeyi tanımlıyor, uyduların görevlerini anlatıyor ve onları hayatımızı kolaylaştıran yardımcılar olarak bağlıyor. İlk seçenek bunların hepsini kısaca topluyor; öbürleri ya tek bir ayrıntıyı öne çıkarıyor ya da metinle çelişiyor."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yazar, günlük örnekler ve benzetmelerle bilimsel bir konuyu anlaşılır kılmıştır.",
+            "Yazar, uyduların zararlarını öne çıkarıp okuru uyarmayı amaçlamıştır.",
+            "Yazar, konuyu yalnız sayılar ve tablolarla anlatmayı seçmiştir.",
+            "Yazar, uydular hakkındaki kendi kişisel anılarını anlatmıştır."
+          ],
+          "dogru": 0,
+          "aciklama": "Metin harita uygulaması ve hava durumu gibi günlük sorularla başlıyor, yörüngeyi ipe bağlı top benzetmesiyle açıklıyor. Bu yollar, bilimsel konuyu okur için anlaşılır kılıyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "dedemin-yoresel-kelimeleri",
+      "ad": "Dedemin Yöresel Kelimeleri",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 2,
+      "etiketler": [
+        "anı",
+        "yöresel kelimeler",
+        "Rize",
+        "söz varlığı"
+      ],
+      "metin": "Geçen yaz, okulların kapanmasının ertesi günü annemle birlikte Rize’ye, dedemin köyüne gittik. Dedemin evi yeşil bir yamacın üstündeydi. Evin hemen yanında, ayaklar üstünde duran ahşap bir yapı vardı. Ne olduğunu sorduğumda dedem gülerek “Serender o, uşağım,” dedi. Serenderin, mısırı ve fındığı nemden ve fareden korumak için yerden yüksekte yapılan bir ambar olduğunu o gün öğrendim. “Uşak” ise çocuk demekti; dedem bana her seslenişinde böyle diyordu.\n\nİlk günler dedemin konuşmasını anlamakta biraz zorlandım. Kahvaltıda “Kuymak yiyecek misin?” diye sorduğunda ne diyeceğimi bilemedim. Önüme gelen tabakta mısır unu, tereyağı ve peynirle yapılmış, kaşığı kaldırınca uzayıp giden sıcacık bir yemek vardı. Ankara’da böyle bir yemeğin adını hiç duymamıştım.\n\nAsıl şaşkınlığı akşam yemeğinde yaşadım. Dedem “Bu akşam pancar çorbası var,” deyince kırmızı bir çorba bekledim. Bizim evde pancar denince aklıma salatadaki kırmızı pancar gelirdi. Oysa gelen çorba koyu yeşildi. Meğer burada “pancar”, karalahanaya deniyormuş. Aynı kelime, iki farklı yerde iki farklı sebzeyi anlatıyordu.\n\nO akşamdan sonra yanımdan bir defter ayırmadım. Dedemin söylediği her yeni kelimeyi yazdım, yanına da anlamını ekledim. “Horanta” aile, ev halkı demekti; dedem akşamları “Horanta toplandı mı?” diye sorardı. Bir sabah da dedem “Hadi, yaylaya çıkıyoruz,” dedi. Yolda gördüğümüz her ağacın, her otun yöresel adını sordum. Defterim kısa sürede doldu. Dedem de deftere ilgiyle bakıyor, bazı kelimelerin yanına kendi el yazısıyla örnek cümleler yazıyordu.\n\nTatilin son günü dedem defterimi eline alıp uzun uzun sayfalarını çevirdi. “Bu kelimeleri bir zamanlar benim dedem de söylerdi,” dedi. “Sen yazmasan belki bir gün unutulup gideceklerdi.”\n\nAnkara’ya döndüğümde defteri sınıfa götürdüm. Arkadaşlarım da kendi büyüklerinden duydukları kelimeleri getirdi. Sınıf panosunda “Anadolu’nun Kelimeleri” adında bir köşe açtık. Şimdi panoya her baktığımda dilimizin ne kadar geniş bir ev olduğunu düşünüyorum.",
+      "sorular": [
+        {
+          "kimlik": "aksam-sasirmasi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Anlatıcı akşam yemeğinde neden şaşırdı?",
+          "secenekler": [
+            "Pancar çorbası beklerken karalahana çorbası geldiği için",
+            "Çorba beklediğinden çok daha acı olduğu için",
+            "Hayatında ilk kez kuymak yediği için",
+            "Dedesi çorbayı kendisinin pişirdiğini söylediği için"
+          ],
+          "dogru": 0,
+          "aciklama": "Anlatıcı “pancar” denince kırmızı pancarı düşünmüş, ama gelen çorba koyu yeşil çıkmıştır; çünkü orada pancar karalahanaya deniyordu. Kuymak ise kahvaltıda yenmişti."
+        },
+        {
+          "kimlik": "horanta",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre “horanta” kelimesi hangi cümlede doğru kullanılmıştır?",
+          "secenekler": [
+            "Horantanın içine mısırları yerleştirip kapağını kapattık.",
+            "Yağmur başlayınca horantayı alıp yaylaya çıktık.",
+            "Bayram sabahı bütün horanta kahvaltı sofrasında buluştu.",
+            "Sabah horantadan sıcak bir kâse çorba içtik."
+          ],
+          "dogru": 2,
+          "aciklama": "Metinde “horanta”nın aile, ev halkı anlamına geldiği söyleniyor. Bütün ailenin sofrada buluşmasını anlatan cümle bu anlama uyuyor; öbürlerinde kelime ambar, eşya ya da yemek gibi kullanılmış."
+        },
+        {
+          "kimlik": "yer-ve-zaman",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Bu anıda olayların büyük bölümü nerede ve ne zaman geçer?",
+          "secenekler": [
+            "Geçen yaz tatilinde, Rize’deki köyde",
+            "Geçen kış, Ankara’daki okulda",
+            "Bayram tatilinde, dedenin yayla evinde",
+            "Bu sonbaharda, Rize’nin şehir merkezinde"
+          ],
+          "dogru": 0,
+          "aciklama": "Anlatıcı geçen yaz okullar kapanınca dedesinin Rize’deki köyüne gittiğini ve olayların orada geçtiğini anlatıyor; yalnız son paragraf Ankara’daki sınıfta geçer."
+        },
+        {
+          "kimlik": "pancar-ornegi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "“Pancar” örneği kelimelerle ilgili hangi durumu gösterir?",
+          "secenekler": [
+            "Sebze adlarının her yörede aynı biçimde söylendiğini",
+            "Yöresel kelimelerin yalnız yemekleri anlattığını",
+            "Aynı kelimenin farklı yörelerde farklı şeyleri anlatabileceğini",
+            "Karadeniz’de kırmızı pancarın hiç yetişmediğini"
+          ],
+          "dogru": 2,
+          "aciklama": "Ankara’daki evde pancar kırmızı pancardır, Rize’de ise karalahanadır. Anlatıcının da dediği gibi aynı kelime iki farklı yerde iki farklı sebzeyi anlatır."
+        },
+        {
+          "kimlik": "unutulmak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Dedenin “Sen yazmasan belki bir gün unutulup gideceklerdi.” sözünden ne anlaşılır?",
+          "secenekler": [
+            "Dedenin bu kelimeleri artık hiç hatırlamadığı",
+            "Defterdeki kelimelerin yanlış yazıldığı",
+            "Yöresel kelimelerin ancak okulda öğrenilebileceği",
+            "Kayda geçirilmeyen yöresel kelimelerin zamanla kaybolabileceği"
+          ],
+          "dogru": 3,
+          "aciklama": "Dede bu kelimeleri kendi dedesinden duyduğunu söylüyor; yani kelimeler kuşaktan kuşağa sözle aktarılmış. Yazılmazsa kullanılmadıkça unutulabileceklerini anlatıyor."
+        },
+        {
+          "kimlik": "genis-ev",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Anlatıcının sondaki “dilimizin ne kadar geniş bir ev olduğunu” sözüne en uygun yorum hangisidir?",
+          "secenekler": [
+            "Türkçedeki kelimelerin çoğu ev eşyalarının adlarından oluşur.",
+            "Türkçe, farklı yörelerin kelimelerini bir arada barındıran zengin bir dildir.",
+            "Yöresel kelimeler yalnız köy evlerinde kullanılmalıdır.",
+            "Her evde ayrı bir dil konuşulduğu için anlaşmak zordur."
+          ],
+          "dogru": 1,
+          "aciklama": "Anlatıcı, sınıf arkadaşlarının da farklı yerlerden kelimeler getirdiği panoya bakarak bu sözü söylüyor. Dil, içinde her yörenin kelimesine yer olan geniş bir eve benzetilmiştir."
+        }
+      ]
+    },
+    {
+      "kimlik": "koy-okulunun-ilk-gunu",
+      "ad": "Köy Okulunun İlk Günü",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 3,
+      "etiketler": [
+        "Cumhuriyet",
+        "öğretmen",
+        "okuma yazma",
+        "köy okulu"
+      ],
+      "metin": "Yeni Türk harflerinin kabul edilmesinin üzerinden bir yıl geçmişti. Öğretmen okulundan yeni mezun olan Saniye Hanım, Kırşehir’e bağlı küçük bir köyün okuluna atanmıştı. Köye at arabasıyla, toz toprak içinde, iki günlük bir yolculuktan sonra vardı. Elinde bir bavul, bavulunda da birkaç kitap, bir kutu tebeşir ve kendi eliyle hazırladığı harf kartları vardı.\n\nOkul, köyün ortasında tek odalı, kerpiç bir yapıydı. Penceresinin camlarından biri kırıktı, köşedeki sobanın borusu ise yerinden çıkmıştı. Saniye Hanım bavulunu bırakır bırakmaz sınıfı süpürdü. Saniye Hanım’ı köyün muhtarı karşıladı. “Hoş geldin kızım,” dedi. “Çocuklar yarın gelir ama çoğu tarlada çalışır. Kaç tanesi gelir, bilmem.”\n\nErtesi sabah sınıfa yalnızca dokuz çocuk geldi. Kimi yalınayaktı, kimi küçük kardeşini kucağında getirmişti. Sıra yoktu; çocuklar yere serilen bir kilimin üstüne oturdu. Saniye Hanım tahtanın önünde durunca bir an ne diyeceğini bilemedi. Okulda öğrendiği hiçbir ders, bu sessiz ve meraklı gözlere nasıl başlanacağını anlatmamıştı.\n\nSonra bavulundan harf kartlarını çıkardı. İlk kartta büyük bir “A” vardı, yanına da bir arı resmi çizilmişti. “Bunun adı ne?” diye sordu. En öndeki küçük kız, Fatma, çekinerek “Arı,” dedi. Saniye Hanım gülümsedi ve tahtaya kocaman bir A yazdı. “İşte arının ilk sesi bu. Bugün bu sesi yazmayı öğreneceğiz.”\n\nO gün çocuklar kendi adlarının ilk harfini yazmayı öğrendi. Hasan, adının ilk harfini tebeşirle tahtaya yazınca öyle sevindi ki ders biter bitmez koşa koşa eve gidip babasına göstermek istedi. Akşamüstü okul kapısında birkaç anne baba belirdi. Çocuklarının neler öğrendiğini merak ediyorlardı.\n\nHafta sonunda sınıfta on dokuz çocuk vardı. Bazı akşamlar, gün boyu tarlada çalışan büyükler de okulun kapısını çalıyordu. Saniye Hanım onlar için akşam dersleri başlattı. Muhtar da her akşam okulun sobası için evinden odun getirmeye başladı. Gaz lambasının ışığında, çocuklarıyla aynı harf kartlarına bakan anneler ve babalar yavaş yavaş heceleri birleştirmeye başladı.\n\nKış geldiğinde köyde mektup yazabilen, gazete okuyabilen kişilerin sayısı artmaya başlamıştı. Saniye Hanım bir akşam defterine şöyle yazdı: “Bir harfle başlayan yolculuk, bir köyün bütün kapılarını açabilir.”",
+      "sorular": [
+        {
+          "kimlik": "ilk-ders",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Saniye Hanım ilk derse nasıl başladı?",
+          "secenekler": [
+            "Çocuklara köyün tarihini anlatan bir kitap okuyarak",
+            "Herkesten adını ve soyadını deftere yazmasını isteyerek",
+            "Çocukları kilimin üstünde iki gruba ayırarak",
+            "Arı resmi olan bir harf kartını gösterip çocuklara sorarak"
+          ],
+          "dogru": 3,
+          "aciklama": "Saniye Hanım bavulundan harf kartlarını çıkarıp “A” harfi ve arı resmi olan kartı gösterdi, “Bunun adı ne?” diye sordu ve derse böyle başladı."
+        },
+        {
+          "kimlik": "belirmek",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Akşamüstü okul kapısında birkaç anne baba belirdi.” cümlesinde “belirmek” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Bir şeyi açıkça söylemek",
+            "Bir yeri işaretlemek",
+            "Ortaya çıkmak, görünmek",
+            "Bir kararı kesinleştirmek"
+          ],
+          "dogru": 2,
+          "aciklama": "Cümlede anne babaların okul kapısına gelip görünmesi anlatılıyor. “Belirmek” burada ortaya çıkmak, görünmek anlamındadır."
+        },
+        {
+          "kimlik": "hikaye-zamani",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyenin zamanı ile ilgili hangisi söylenebilir?",
+          "secenekler": [
+            "Günümüzde, kapanan bir köy okulunun yeniden açıldığı yıl geçer.",
+            "Cumhuriyet’in ilk yıllarında, yeni harflerin kabulünden kısa süre sonra geçer.",
+            "Bir yaz tatili boyunca, tarlalarda hasat yapılırken geçer.",
+            "Öğretmen okulunun ilk kez açıldığı gün başlar ve biter."
+          ],
+          "dogru": 1,
+          "aciklama": "Hikâye “Yeni Türk harflerinin kabul edilmesinin üzerinden bir yıl geçmişti.” cümlesiyle başlar ve kış gelene kadar sürer. Bu, Cumhuriyet’in ilk yıllarını gösterir."
+        },
+        {
+          "kimlik": "ne-diyecegini",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Saniye Hanım’ın ilk anda ne diyeceğini bilememesinin nedeni ne olabilir?",
+          "secenekler": [
+            "Köyde konuşulan dili hiç anlayamaması",
+            "Harf kartlarını yolda kaybetmiş olması",
+            "Karşılaştığı durumun okulda öğrendiklerinden çok farklı olması",
+            "Muhtarın derse girmesine izin vermemesi"
+          ],
+          "dogru": 2,
+          "aciklama": "Metinde okulda öğrendiği hiçbir dersin bu sessiz ve meraklı gözlere nasıl başlanacağını anlatmadığı söyleniyor. Sırasız, kilimli sınıf ve yalınayak çocuklar ona yeni bir durumdu."
+        },
+        {
+          "kimlik": "sayi-artisi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Hafta sonunda sınıftaki çocuk sayısının artması en çok neye bağlanabilir?",
+          "secenekler": [
+            "Muhtarın bütün çocukları okula gelmeye zorlamasına",
+            "Tarlalardaki işlerin o hafta tamamen bitmesine",
+            "Okula yeni sıralar ve kitaplar gönderilmesine",
+            "Çocukların öğrendiklerini evde gösterip ailelerini meraklandırmasına"
+          ],
+          "dogru": 3,
+          "aciklama": "Hasan öğrendiği harfi babasına göstermek için eve koştu; akşamüstü de anne babalar çocuklarının ne öğrendiğini merak edip okula geldi. Ailelerin merakı, çocuk sayısının artmasını açıklar."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Okuma yazma öğrenmek, yalnız çocukların değil bütün köyün hayatını değiştirmiştir.",
+            "Köy okulu yalnız çocukların eğitimi için açılmış, büyüklere kapalı kalmıştır.",
+            "Saniye Hanım’ın en büyük zorluğu, köye yaptığı uzun yolculuk olmuştur.",
+            "Çocuklar harfleri hiç zorlanmadan öğrendiği için okul kısa sürede kapanmıştır."
+          ],
+          "dogru": 0,
+          "aciklama": "Akşam derslerine büyükler de gelmiş, kış geldiğinde köyde mektup yazıp gazete okuyabilenler çoğalmıştır. Saniye Hanım’ın son cümlesi de bir harfin bütün köyün kapılarını açabileceğini söylüyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "deyimler-nereden-gelir",
+      "ad": "Deyimler Nereden Gelir?",
+      "sinif": 6,
+      "tur": "bilgilendirici",
+      "zorluk": 3,
+      "etiketler": [
+        "deyimler",
+        "Türkçe",
+        "söz varlığı",
+        "kalıplaşmış söz"
+      ],
+      "metin": "“Tatil haberini duyunca Ece’nin etekleri zil çaldı.” Bu cümleyi okuyan hiç kimse, Ece’nin eteğinde gerçekten zil olduğunu düşünmez. Herkes onun çok sevindiğini anlar. Çünkü “etekleri zil çalmak”, Türkçede çok sevinmek anlamına gelen bir deyimdir.\n\nDeyim, genellikle birden fazla kelimeden oluşan ve kelimelerin tek tek anlamından farklı, kalıplaşmış bir anlam taşıyan sözdür. Deyimlerin kelimeleri değiştirilemez, sıraları da bozulamaz. “Etekleri zil çalmak” yerine “etekleri çan çalmak” dersek söz anlamını yitirir.\n\nPeki, deyimler nereden gelir? Pek çoğu insanların gündelik hayatından, yani evden, tarladan, çarşıdan ve yoldan doğmuştur. İnsanlar her gün gördükleri şeyleri, duygularını anlatmak için birer resim gibi kullanmıştır. Örneğin “ağzı kulaklarına varmak” deyimi, çok sevinen birinin geniş gülümsemesini abartarak anlatır. Göz önüne getirdiğimizde, dudakların neredeyse kulaklara uzandığı bir yüz görürüz. “Etekleri zil çalmak” deyiminin de sevinçten yerinde duramayan birinin üzerindeki süslerin şıngırdadığı bir görüntüden doğduğu düşünülüyor.\n\nBazı deyimler eski mesleklerden kalmıştır. “Nabzına göre şerbet vermek”, birini kızdırmayacak, hoşuna gidecek biçimde davranmak demektir. Eskiden hekimlerin hastanın nabzını tuttuktan sonra ona uygun bir şerbet, yani ilaç olarak hazırlanan tatlı bir içecek verdiği anlatılır. Zamanla bu söz, karşısındakinin isteğine göre konuşmak anlamını kazanmıştır.\n\nBazı deyimlerin kaynağı ise doğa ve kırsal hayattır. “Dut yemiş bülbüle dönmek”, her zaman konuşan birinin birden susup hiç ses çıkarmaması demektir; şakıyan bülbülün sustuğu bir görüntüyü anlatır. “Dereden su getirmek”, bir işi yapmamak için türlü bahaneler bulmak anlamına gelir. Dere uzaktaysa su getirmek uzun süren bir iştir; deyim de bu oyalanmayı akla getirir.\n\nDeyimlerin bir kısmının nasıl doğduğu kesin olarak bilinmiyor. Dil bilginleri eski yazılara ve halk arasındaki anlatımlara bakarak tahminler yürütüyor. Ama kesin olan bir şey var: Deyimler anlatımımızı canlı ve renkli kılar. Uzun bir açıklama yerine kısa bir deyimle karşımızdakinin zihninde bir resim çizebiliriz.\n\nBir dilin deyimlerini öğrenmek, o dili konuşan insanların nasıl yaşadığını ve dünyaya nasıl baktığını da öğrenmektir. Bu yüzden bir deyimle karşılaştığımızda yalnız anlamını değil, hangi görüntüden doğmuş olabileceğini de düşünmek ilginç bir yolculuğa dönüşebilir.",
+      "sorular": [
+        {
+          "kimlik": "deyimin-kaynagi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre deyimlerin pek çoğu nereden doğmuştur?",
+          "secenekler": [
+            "Yabancı dillerdeki kitaplardan",
+            "Dil bilginlerinin hazırladığı sözlüklerden",
+            "Okullarda yazılan kompozisyonlardan",
+            "İnsanların gündelik hayatından"
+          ],
+          "dogru": 3,
+          "aciklama": "Metinde deyimlerin pek çoğunun gündelik hayattan, yani evden, tarladan, çarşıdan ve yoldan doğduğu söyleniyor."
+        },
+        {
+          "kimlik": "yitirmek",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Söz anlamını yitirir.” cümlesinde “yitirmek” kelimesi hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Kaybetmek",
+            "Kazanmak",
+            "Genişletmek",
+            "Güçlendirmek"
+          ],
+          "dogru": 0,
+          "aciklama": "Deyimin kelimesi değiştirilince söz artık “çok sevinmek” anlamını taşımaz. “Yitirmek” burada kaybetmek anlamındadır."
+        },
+        {
+          "kimlik": "anahtar-kelimeler",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metnin anahtar kelimelerini en iyi veren seçenek hangisidir?",
+          "secenekler": [
+            "etek, zil, tatil, sevinç",
+            "deyim, kalıplaşmış anlam, gündelik hayat, kaynak",
+            "hekim, nabız, hastane, ilaç",
+            "dere, su, tarla, çarşı"
+          ],
+          "dogru": 1,
+          "aciklama": "Metin deyimi tanımlıyor, kalıplaşmış anlamını açıklıyor ve deyimlerin kaynağını gündelik hayat, meslekler ve doğa üzerinden anlatıyor. Öbür seçenekler yalnız tek bir örneğe ait kelimelerden oluşuyor."
+        },
+        {
+          "kimlik": "dogru-kullanim",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Hangi cümlede bir deyim metindeki anlamıyla doğru kullanılmıştır?",
+          "secenekler": [
+            "Bahçeyi sulamak için dereden su getirip fidanlara döktük.",
+            "Kaybettiği kalemini bulamayınca Can’ın ağzı kulaklarına vardı.",
+            "Ödevini yapmamak için dereden su getiren Arda, sonunda masaya oturdu.",
+            "Herkese aynı açıklıkla davranan Ayla, nabzına göre şerbet verir."
+          ],
+          "dogru": 2,
+          "aciklama": "“Dereden su getirmek” bir işi yapmamak için bahane bulmak demektir; Arda’nın ödevini ertelemesi bu anlama uyar. İkinci cümlede söz gerçek anlamıyla kullanılmış; öbür ikisinde deyimler anlamına ters düşen durumlarda kullanılmış."
+        },
+        {
+          "kimlik": "can-ornegi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Yazarın “etekleri çan çalmak” örneğini vermesinin amacı nedir?",
+          "secenekler": [
+            "Çan ile zil arasındaki farkı ayrıntılı açıklamak",
+            "Okurlara yeni bir deyim kullanmayı önermek",
+            "Deyimlerin her zaman sevinci anlattığını göstermek",
+            "Deyimin bir kelimesi değişince anlamın bozulduğunu göstermek"
+          ],
+          "dogru": 3,
+          "aciklama": "Yazar bu örneği, deyimlerin kelimelerinin değiştirilemeyeceğini söyledikten hemen sonra veriyor. “Zil” yerine “çan” denince söz anlamını kaybeder; örnek bu kuralı somutlaştırır."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yazar, kesin bilgi ile tahmini ayırarak deyimlerin kaynağını ölçülü bir dille anlatmıştır.",
+            "Yazar, bütün deyimlerin nasıl doğduğunun kesin olarak bilindiğini savunmuştur.",
+            "Yazar, deyimlerin anlatımı karmaşık hâle getirdiğini öne sürmüştür.",
+            "Yazar, deyimlerin artık yalnız eski kitaplarda kullanıldığını belirtmiştir."
+          ],
+          "dogru": 0,
+          "aciklama": "Yazar bazı açıklamalar için “düşünülüyor”, “anlatılır” gibi ölçülü ifadeler kullanıyor ve bir kısım deyimin kaynağının kesin bilinmediğini açıkça söylüyor. Deyimlerin anlatımı canlandırdığını da vurguluyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "ozur-dilemenin-yolu",
+      "ad": "Özür Dilemenin Yolu",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 3,
+      "etiketler": [
+        "özür",
+        "arkadaşlık",
+        "empati",
+        "sorumluluk"
+      ],
+      "metin": "Batu, Malatya’daki okulunda sosyal bilgiler dersinin proje haftası için arkadaşı Eren’le birlikte eski bir köy evinin maketini hazırlıyordu. Eren, evin çatısını kibrit çöplerini tek tek yapıştırarak iki akşamda bitirmişti. Sergiden bir gün önce maketi sınıfa getirdiler. Çatı bir yana hafifçe eğilmişti. Batu bunu görünce arkadaşlarının önünde gülerek “Bu çatı mı, kayak pisti mi?” dedi. Birkaç kişi güldü. Eren hiçbir şey söylemedi; yalnızca maketi alıp sırasının altına koydu.\n\nTeneffüste Batu, Eren’in yanına gidip aceleyle “Özür dilerim, şakaydı,” dedi. Eren başını salladı ama gözlerini kaldırmadı. O gün okul çıkışına kadar da Batu’yla konuşmadı. Batu şaşırmıştı: Özür dilemişti, peki neden hiçbir şey düzelmemişti? Üstelik yalnızca bir şaka yapmıştı; herkes gülmüştü, bunda büyütülecek ne vardı?\n\nAkşam babaannesi Saadet Nine, torununun yemeğe dokunmadığını fark etti. Yıllarca terzilik yapmış olan Saadet Nine, olanları dinledikten sonra dikiş kutusundan bir iğne ile bir makara çıkardı. “Bir kumaş yırtılınca üzerine ‘özür dilerim’ diye yazsan yırtık kapanır mı?” diye sordu. Batu güldü: “Kapanmaz tabii.” Sonra bir an sustu. Babaannesinin elindeki iğneye bakarken dünkü sahneyi yeniden düşündü: Arkadaşları gülerken Eren’in yüzü kızarmış, elleri titremişti. “Özür de böyledir,” dedi babaannesi. “Önce yırtığı görmen gerekir: Ne yaptığını açıkça söylersin. Sonra kumaşın nerede inceldiğine bakarsın: Karşındakinin neler hissettiğini anlamaya çalışırsın. En son da iğneyi eline alıp dikersin: Düzeltmek için bir şey yaparsın.”\n\nBatu o gece uzun uzun düşündü. Ertesi sabah okula erken gitti ve Eren’i kapıda bekledi. “Dün çatınla herkesin önünde alay ettim,” dedi. “Sen o çatı için iki akşam uğraşmıştın. Herkes gülünce kendini kötü hissetmiş olmalısın. Ben de olsam kırılırdım.” Sonra çantasından bir tüp yapıştırıcı çıkardı: “Eğilen yeri birlikte düzeltelim mi? Bu kez ben tutayım, sen yapıştır.”\n\nEren bir süre ona baktı, sonra hafifçe gülümsedi. Teneffüste çatıyı birlikte düzelttiler. Ertesi gün sergide maket dimdik duruyordu. Batu o gün, gerçek bir özrün tek bir cümleden ibaret olmadığını anlamıştı. Söz bir başlangıçtı; asıl onarımı, karşısındakini anlamak ve emek vermek yapıyordu.",
+      "sorular": [
+        {
+          "kimlik": "dikis-ornegi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Saadet Nine, özrün nasıl olması gerektiğini anlatmak için hangi örneği verdi?",
+          "secenekler": [
+            "Kırılan bir bardağın yapıştırılmasını",
+            "Yırtılan bir kumaşın dikilerek onarılmasını",
+            "Solmaya başlayan bir çiçeğin sulanmasını",
+            "Düğümlenen bir ipin sabırla çözülmesini"
+          ],
+          "dogru": 1,
+          "aciklama": "Saadet Nine, yırtık bir kumaşın üzerine “özür dilerim” yazmakla kapanmayacağını söylüyor; özrü yırtığı görmek, inceldiği yeri anlamak ve dikmek adımlarına benzetiyor."
+        },
+        {
+          "kimlik": "onarim",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Asıl onarımı, karşısındakini anlamak ve emek vermek yapıyordu.” cümlesinde “onarım” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Bir şeyi baştan sona yepyeni biçimde yapma",
+            "Bir işi bitirmeden başkasına bırakma",
+            "Bir hatayı gizleyip unutulmasını bekleme",
+            "Bozulan bir şeyi düzeltip eski hâline getirme"
+          ],
+          "dogru": 3,
+          "aciklama": "Hikâyede bozulan şey iki arkadaşın arasıdır. “Onarım” bu bozulan ilişkinin düzeltilmesi, eski hâline getirilmesi anlamında kullanılmıştır."
+        },
+        {
+          "kimlik": "asil-sorun",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyedeki asıl sorun hangisidir?",
+          "secenekler": [
+            "Batu’nun ilk özrünün, alay ettiği Eren’in kırgınlığını gidermemesi",
+            "Maketin çatısının sergi günü yeniden eğilip düşmesi",
+            "Eren’in maket için yeterli malzeme bulamaması",
+            "Saadet Nine’nin Batu’ya kızıp onunla konuşmaması"
+          ],
+          "dogru": 0,
+          "aciklama": "Batu, Eren’le herkesin önünde alay eder ve hemen özür diler; ama Eren yine de kırgındır. Hikâye, Batu’nun bu sorunun nedenini anlamaya çalışmasıyla ilerler."
+        },
+        {
+          "kimlik": "goz-kaldirmamak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Eren’in ilk özürden sonra başını sallayıp gözlerini kaldırmaması neyi gösterir?",
+          "secenekler": [
+            "Batu’nun söylediklerini hiç duymadığını",
+            "Çatıyı kendisinin yapmadığını sakladığını",
+            "Özrü duyduğunu ama hâlâ kırgın olduğunu",
+            "Sergiye katılmaktan vazgeçtiğini"
+          ],
+          "dogru": 2,
+          "aciklama": "Eren başını sallayarak özrü duyduğunu gösterir; ama göz göze gelmemesi ve gün boyu konuşmaması kırgınlığının sürdüğünü anlatır."
+        },
+        {
+          "kimlik": "ikinci-ozur",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Batu’nun ikinci özrü ilkinden neden daha etkili oldu?",
+          "secenekler": [
+            "Özrünü bu kez bütün sınıfın önünde ve yüksek sesle söyleyerek herkese duyurdu",
+            "Ne yaptığını açıkça söyleyip Eren’in duygusunu anladığını gösterdi ve düzeltmeyi önerdi",
+            "Eren’e sergiden sonra çok daha güzel bir maket yapacağına söz verdi",
+            "Babaannesini okula getirip Eren’le onun yerine konuşmasını sağladı"
+          ],
+          "dogru": 1,
+          "aciklama": "İkinci özürde Batu, babaannesinin anlattığı üç adımı uyguluyor: yaptığını açıkça söylüyor, Eren’in ne hissettiğini anladığını gösteriyor ve çatıyı birlikte düzeltmeyi öneriyor."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Şakaya kırılan kişi, karşısındakinin niyetini anlamadığı için kırılır.",
+            "Özür dilemek için en doğru zaman, olaydan hemen sonraki andır.",
+            "Arkadaşlar arasındaki sorunlar ancak büyükler karışınca çözülür.",
+            "Bir kırgınlığı gidermek için sözün yanında anlayış ve davranış da gerekir."
+          ],
+          "dogru": 3,
+          "aciklama": "Batu’nun hızlı ve kısa özrü sorunu çözmedi; yaptığını kabul edip Eren’i anlamaya çalıştığında ve birlikte çatıyı düzelttiğinde arkadaşlıkları onarıldı. Son paragraf da bunu söylüyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "arastirma-istasyonunda-bir-gun",
+      "ad": "Araştırma İstasyonunda Bir Gün",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 3,
+      "etiketler": [
+        "Antarktika",
+        "bilim insanları",
+        "meslekler",
+        "farklı yaşamlar"
+      ],
+      "metin": "Kasım ayının yağmurlu bir akşamında Nazlı, Eskişehir’deki evlerinin salonunda tabletin başına oturmuştu. Ekranda teyzesi Leyla belirdi. Kalın, turuncu bir mont giymişti; arkasındaki pencereden göz alabildiğine beyaz bir ova görünüyordu. Leyla Teyze bir buzul bilimciydi ve birkaç aydır Antarktika’daki bir araştırma istasyonunda çalışıyordu.\n\n“Teyze, orada saat kaç?” diye sordu Nazlı. “Gece yarısına yaklaşıyor,” dedi Leyla Teyze gülerek. Nazlı şaşırdı; teyzesinin penceresinden içeri güneş vuruyordu. Teyzesi açıkladı: Dünya’nın güney ucunda yaz aylarında Güneş neredeyse hiç batmıyordu. Kışın ise tam tersi oluyor, haftalarca karanlık sürüyordu. “Burada uyuyabilmek için pencerelere kalın perdeler çekiyoruz,” dedi.\n\nNazlı istasyonda bir günün nasıl geçtiğini merak ediyordu. Leyla Teyze, ekip arkadaşlarıyla buzun derinliklerinden uzun, silindir biçiminde parçalar çıkardıklarını anlattı. Bu parçaların içinde çok uzun zaman önce hapsolmuş küçük hava kabarcıkları vardı. Kabarcıklar, geçmişteki havanın nasıl olduğuna dair ipuçları taşıyordu. Bu bilgiler, iklimin geçmişte nasıl değiştiğini anlamaya ve gelecekte nasıl değişebileceğini tahmin etmeye yardım ediyordu. “Buz, kat kat yazılmış eski bir günlük gibi,” dedi teyzesi. “Biz de sayfalarını dikkatle okumaya çalışıyoruz.”\n\nSonra istasyondaki gündelik hayattan söz etti. Su, eritilen kardan elde ediliyordu; bu yüzden kimse uzun duş almıyordu. Yemekler aylar öncesinden planlanıyordu; taze meyve ve sebze ancak gemi geldiğinde bulunabiliyordu. Bu yüzden ilk gelen elmalar istasyonda küçük bir bayram gibi karşılanıyordu. Çöpler ayrılıyor, gemiyle geri götürülmek üzere saklanıyordu. Hiçbir şey kıtada bırakılmamalıydı. Dışarı çıkmadan önce herkes nereye gittiğini panoya yazıyor, kimse tek başına uzaklaşmıyordu. Hava birden değişebildiği için bu kural herkesin güvenliği içindi.\n\nNazlı kendi gününü düşündü: Musluğu açınca akan su, istediği zaman çıkabildiği sokak, akşam olunca kararan gökyüzü… Hepsi ona sıradan geliyordu. Oysa teyzesinin dünyasında bunların her biri plan ve özen gerektiriyordu.\n\nGörüşmenin sonunda Leyla Teyze tableti pencereye çevirdi. Uzakta, buzun kenarında birkaç penguen sıra hâlinde yürüyordu. “Bizi en çok onlar güldürüyor,” dedi. Ekran kararınca Nazlı defterini açtı ve kocaman harflerle yazdı: “Büyüyünce ben de buzun günlüğünü okumak istiyorum.”",
+      "sorular": [
+        {
+          "kimlik": "buz-parcalari",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Leyla Teyze ve ekip arkadaşları buzdan çıkardıkları parçalarda neyi inceliyor?",
+          "secenekler": [
+            "Buzun altında yaşayan küçük canlıların izlerini",
+            "Penguenlerin buz üzerinde bıraktığı ayak izlerini",
+            "Geçmişteki havaya dair ipucu taşıyan hava kabarcıklarını",
+            "Buz eriyince ne kadar içme suyu çıktığını"
+          ],
+          "dogru": 2,
+          "aciklama": "Üçüncü paragrafta buz parçalarının içinde çok eski hava kabarcıkları olduğu ve bunların geçmişteki havaya dair ipucu taşıdığı anlatılıyor."
+        },
+        {
+          "kimlik": "hapsolmak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Bu parçaların içinde çok uzun zaman önce hapsolmuş küçük hava kabarcıkları vardı.” cümlesinde “hapsolmak” ne anlama gelir?",
+          "secenekler": [
+            "Bir yerin içinde kalıp dışarı çıkamamak",
+            "Bir yerden hızla kaçıp kurtulmak",
+            "Yavaş yavaş eriyip yok olmak",
+            "Bir şeyin yüzeyinde iz bırakmak"
+          ],
+          "dogru": 0,
+          "aciklama": "Kabarcıklar buz oluşurken onun içinde kalmış ve o zamandan beri dışarı çıkamamıştır. “Hapsolmak” bu anlamdadır."
+        },
+        {
+          "kimlik": "anlatim-ortami",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyede istasyondaki hayat okura nasıl aktarılır?",
+          "secenekler": [
+            "Nazlı’nın teyzesiyle birlikte gittiği istasyonda gördükleriyle",
+            "Okulda izlenen bir belgeselin sesli anlatımıyla",
+            "Teyzenin Nazlı’ya gönderdiği uzun bir mektupla",
+            "Nazlı’nın evinden yaptığı görüntülü görüşmede teyzesinin anlattıklarıyla"
+          ],
+          "dogru": 3,
+          "aciklama": "Nazlı Eskişehir’deki evinde tabletin başındadır; istasyondaki hayatı teyzesi görüntülü görüşmede anlatır ve tableti pencereye çevirerek gösterir."
+        },
+        {
+          "kimlik": "pano-kurali",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "İstasyonda herkesin dışarı çıkmadan önce gideceği yeri panoya yazmasının amacı nedir?",
+          "secenekler": [
+            "Kimin günde daha çok buz parçası topladığının görülmesi",
+            "Hava birden bozulursa kimin nerede olduğunun bilinmesi",
+            "Gemiyle gelecek malzemelerin listesinin tutulması",
+            "Penguenlerin yaşadığı yerlerin haritasının çıkarılması"
+          ],
+          "dogru": 1,
+          "aciklama": "Metinde havanın birden değişebildiği ve bu kuralın herkesin güvenliği için konduğu söyleniyor. Kimin nereye gittiği bilinirse tehlikede ona ulaşılabilir."
+        },
+        {
+          "kimlik": "kendi-gunu",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Nazlı, kendi gününü teyzesininkiyle karşılaştırınca neyi fark etti?",
+          "secenekler": [
+            "Ona sıradan gelen şeylerin başka bir yerde plan ve özen gerektirdiğini",
+            "İstasyondaki hayatın kendi hayatından çok daha rahat olduğunu",
+            "Eskişehir’de de kışın Güneş’in haftalarca doğmadığını",
+            "Teyzesinin yaptığı işin aslında çok kolay olduğunu"
+          ],
+          "dogru": 0,
+          "aciklama": "Nazlı akan suyu, istediği zaman sokağa çıkmayı ve kararan geceyi sıradan bulur; istasyonda ise su kardan elde edilir, dışarı çıkmak kurala bağlıdır, gece bile güneş vardır."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Hikâye, Antarktika’da yaşamanın hiçbir zorluğu olmadığını anlatmak için yazılmış.",
+            "Hikâye, bilim insanlarının istasyonda yalnız penguenleri incelediğini gösteriyor.",
+            "Hikâye, farklı bir yaşam ortamını tanıtırken okuru kendi alışkanlıklarını düşünmeye yöneltiyor.",
+            "Hikâye, Nazlı’nın teyzesinin mesleğini gereksiz bulduğunu anlatıyor."
+          ],
+          "dogru": 2,
+          "aciklama": "Metin istasyondaki ışık, su ve güvenlik düzenini anlatıyor; Nazlı da bunları kendi gününe bakarak düşünüyor. Okur da onunla birlikte kendi sıradan alışkanlıklarını fark ediyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "kendi-fikrimi-kurmak",
+      "ad": "Kendi Fikrimi Kurmak",
+      "sinif": 6,
+      "tur": "bilgilendirici",
+      "zorluk": 4,
+      "etiketler": [
+        "bağımsız düşünme",
+        "deneme",
+        "gerekçe",
+        "eleştirel düşünme"
+      ],
+      "metin": "Bir sabah sınıfa girdiğimde arkadaşlarımın hepsi aynı şeyi konuşuyordu: Yeni açılan parktaki tırmanma duvarı çok tehlikeliymiş, kimse oraya gitmemeliymiş. Ben de hemen başımı salladım. Akşam annemle parka gittiğimizde ise duvarın altına kalın minderler serildiğini, yanında bir görevlinin durduğunu gördüm. O gün kendime bir soru sordum: Ben bu fikre gerçekten inanmış mıydım, yoksa yalnızca herkes söylediği için mi katılmıştım?\n\nKendi fikrini kurmak, her şeye karşı çıkmak demek değildir. Tersine, bir düşünceyi benimsemeden önce onu tartmak demektir. Bunun için önce şu soruyu sormak gerekir: “Bunu nereden biliyorum?” Bir bilgiyi kendi gözümüzle mi gördük, güvenilir bir kaynaktan mı okuduk, yoksa kulaktan kulağa mı duyduk? Cevap, o düşünceye ne kadar güvenebileceğimizi gösterir.\n\nBugün bir bilgi, birkaç saniye içinde yüzlerce kişiye ulaşabiliyor. Bir mesaj, bir fotoğraf ya da kısa bir video, çok paylaşıldığı için doğru görünebilir. Oysa bir şeyin çok kişi tarafından tekrarlanması onu doğru yapmaz; yüzlerce kişi aynı yanlışı da tekrarlayabilir. Kalabalığın sesi yüksektir ama her zaman haklı değildir. Bu yüzden bir bilgiyle karşılaştığımızda, onu paylaşanların çokluğuna değil, bilginin nereden geldiğine bakmak gerekir.\n\nİkinci adım, karşı görüşü dinlemektir. Bir arkadaşımız bizimle aynı fikirde değilse onu hemen susturmak yerine gerekçesini sorabiliriz. Belki bizim görmediğimiz bir ayrıntıyı fark etmiştir. Belki de onu dinledikten sonra kendi fikrimizin daha sağlam olduğunu anlarız. İki durumda da kazançlı çıkarız; çünkü artık düşüncemizi kumun üstüne değil, sağlam bir temelin üstüne kurmuşuzdur.\n\nÜçüncü adım, kendi gerekçemizi açıkça söyleyebilmektir. “Bence öyle” demek bir başlangıçtır; ama “Bence öyle, çünkü…” diye devam edebiliyorsak düşüncemiz bize aittir. Gerekçesini söyleyemediğimiz bir fikir, başkasından ödünç aldığımız bir giysiye benzer: Üzerimizde durur ama bize tam oturmaz.\n\nElbette her konuyu baştan sona kendimiz araştıramayız. Bir ilacın nasıl kullanılacağını doktora, bir kelimenin yazımını sözlüğe sorarız. Bu, bağımsız düşünmeye aykırı değildir. Önemli olan, kime ve neden güvendiğimizi bilmektir. Konusunu bilen birinin bilgisine dayanmak ile kalabalığın sesine kapılmak arasında büyük fark vardır.\n\nBağımsız düşünmek zaman ister, bazen de cesaret. Herkes bir yöne giderken durup “Bir dakika, emin miyiz?” diye sormak kolay değildir. Ama bir fikri kendi aklımızla tarttığımızda o fikir gerçekten bizim olur. Kendi fikrini kurabilen biri, başkalarının fikirlerine de daha saygılı yaklaşır; çünkü bir düşüncenin ne kadar emekle kurulduğunu bilir.",
+      "sorular": [
+        {
+          "kimlik": "nereden-biliyorum",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Yazara göre bir düşünceye ne kadar güvenebileceğimizi hangi soru gösterir?",
+          "secenekler": [
+            "“Bunu kaç kişi söylüyor?”",
+            "“Bunu en son kim söyledi?”",
+            "“Bunu söylemek bana ne kazandırır?”",
+            "“Bunu nereden biliyorum?”"
+          ],
+          "dogru": 3,
+          "aciklama": "İkinci paragrafta yazar, önce “Bunu nereden biliyorum?” sorusunun sorulması gerektiğini ve cevabın o düşünceye ne kadar güvenebileceğimizi gösterdiğini söylüyor."
+        },
+        {
+          "kimlik": "tartmak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Bir düşünceyi benimsemeden önce onu tartmak demektir.” cümlesinde “tartmak” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Bir nesnenin ağırlığını terazide ölçmek",
+            "Bir şeyin doğruluğunu ve değerini dikkatle düşünmek",
+            "Bir düşünceyi başkalarına uzun uzun anlatmak",
+            "Bir konuyu hiç düşünmeden reddetmek"
+          ],
+          "dogru": 1,
+          "aciklama": "Cümlede ağırlık ölçmekten değil, bir düşünceyi kabul etmeden önce doğru ve değerli olup olmadığını düşünmekten söz ediliyor. Bu, kelimenin mecaz anlamıdır."
+        },
+        {
+          "kimlik": "odunc-giysi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Yazar, gerekçesini söyleyemediğimiz bir fikrin bize ait olmadığını hangi yolla açıklamıştır?",
+          "secenekler": [
+            "Bir araştırmanın sonuçlarını sayılarla vererek",
+            "Ünlü bir düşünürün sözünü tanık göstererek",
+            "Böyle bir fikri ödünç alınmış bir giysiye benzeterek",
+            "Fikirleri türlerine göre gruplara ayırarak"
+          ],
+          "dogru": 2,
+          "aciklama": "Yazar, gerekçesiz fikrin ödünç giysi gibi üzerimizde durduğunu ama tam oturmadığını söylüyor. Düşünceyi benzetme yoluyla geliştirmiştir."
+        },
+        {
+          "kimlik": "park-dersi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Yazarın parkta minderleri ve görevliyi gördükten sonra kendine soru sorması neyi gösterir?",
+          "secenekler": [
+            "Sınıfta duyduğu düşünceyi araştırmadan benimsediğini fark ettiğini",
+            "Tırmanma duvarına hiçbir zaman çıkmak istemediğini",
+            "Arkadaşlarının ona bilerek yanlış bilgi verdiğini",
+            "Parktaki görevliye yaptığı işten dolayı kızdığını"
+          ],
+          "dogru": 0,
+          "aciklama": "Yazar sınıfta herkes söylediği için başını sallamıştı. Parkta önlemleri görünce bu fikre gerçekten inanıp inanmadığını, yoksa kalabalığa mı uyduğunu sorguluyor."
+        },
+        {
+          "kimlik": "ana-dusunce",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Metnin ana düşüncesi hangisidir?",
+          "secenekler": [
+            "Kalabalığın paylaştığı düşünce, çoğu zaman en doğru ve en güvenilir düşüncedir.",
+            "Bir fikri benimsemeden önce kaynağını sorgulamak, karşı görüşü dinlemek ve gerekçe kurmak gerekir.",
+            "Bağımsız düşünen biri, hiçbir konuda başkasının bilgisine güvenmemelidir.",
+            "Karşı görüşleri dinlemek, insanın kendi fikrini her zaman zayıflatır."
+          ],
+          "dogru": 1,
+          "aciklama": "Yazar kendi fikrini kurmanın üç adımını anlatıyor: kaynağı sormak, karşı görüşü dinlemek, gerekçeyi söyleyebilmek. Öbür seçenekler metindeki düşüncelerle çelişiyor."
+        },
+        {
+          "kimlik": "izlenme-sayisi",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Bir öğrenci, “Bu video milyonlarca kez izlendiğine göre içindeki bilgi doğrudur,” diyor. Yazarın bakış açısıyla bu düşünceye yöneltilecek en uygun eleştiri hangisidir?",
+          "secenekler": [
+            "İzlenme sayısı bilginin doğruluğunu göstermez; kaynağına ve gerekçesine bakmak gerekir.",
+            "Video ne kadar kısaysa içindeki bilgi de o kadar güvenilir olur.",
+            "Hiçbir videoya güvenilmez; bu yüzden video izlemek gereksizdir.",
+            "Çok izlenen videoları her zaman o konunun uzmanları hazırlar."
+          ],
+          "dogru": 0,
+          "aciklama": "Yazara göre bir fikrin çok kişi tarafından paylaşılması onu doğru yapmaz; önemli olan bilginin nereden geldiği ve hangi gerekçeye dayandığıdır. Kalabalığın sesine kapılmak ile güvenilir kaynağa dayanmak farklıdır."
+        }
+      ]
+    },
+    {
+      "kimlik": "takim-kaptani",
+      "ad": "Takım Kaptanı",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 3,
+      "etiketler": [
+        "liderlik",
+        "takım ruhu",
+        "voleybol",
+        "dinleme"
+      ],
+      "metin": "Ilgın, Aydın’daki ortaokulunun voleybol takımına kaptan seçildiğinde çok sevinmişti. Ama ilk büyük maçta, komşu okulun takımına iki sette de açık farkla yenildiler. Soyunma odasında kimse konuşmuyordu. Sonra sessizliği Berfin bozdu: “Servisleri hep Damla kaçırdı!” Damla da hemen karşılık verdi: “Sen de topu hiç bana atmadın ki!” Birkaç saniye içinde herkes birbirini suçlamaya başlamıştı. Ilgın o akşam eve dönerken kendine kızdı. Kaptan olarak takımı bir arada tutması gerekiyordu, ama o soyunma odasında yalnızca susmuştu.\n\nIlgın ne yapacağını bilemedi. İçinden takıma uzun bir konuşma yapmak, “Daha çok çalışmalıyız!” demek geldi. Ama sonra antrenörleri Necati Bey’in bir sözünü hatırladı: “Kaptan en çok konuşan değil, en iyi dinleyendir.” Ayağa kalktı ve “Bugün kimse kimseyi suçlamasın,” dedi. “Yarın antrenmandan önce oturalım. Herkes maçta kendisinin zorlandığı tek bir şeyi söylesin.”\n\nErtesi gün takım spor salonunun kenarında halka olup oturdu. Önce kimse konuşmak istemedi. Ilgın ilk sözü kendisi aldı: “Ben maç boyunca herkese ne yapacağını söylemeye çalışırken kendi oyunuma odaklanamadım.” Bunun üzerine Damla, servis atarken tribüne bakınca elinin titrediğini söyledi. Berfin, karşı takımın sert servislerini karşılayamadığını itiraf etti. Cansu ise kimin topa gideceğini bilemediği için birkaç kez arkadaşıyla çarpıştığını anlattı.\n\nIlgın söylenenleri bir kâğıda yazdı ve bir şey fark etti: Sorunların çoğu tek bir kişiden değil, takımın birlikte nasıl oynadığından kaynaklanıyordu. Necati Bey’le konuşup bir plan yaptılar. Her antrenmanda on dakika yalnız servis karşılama çalışacaklardı. Topa giden oyuncu “Benim!” diye seslenecek, böylece çarpışmalar azalacaktı. Damla da servisten önce derin bir nefes alıp yalnız topa bakmayı deneyecekti. Ilgın da her oyuncuya ne yapacağını söylemek yerine kendi yerinde oynamaya, gerektiğinde yalnız kısa işaretlerle yardım etmeye karar verdi.\n\nÜç hafta sonra aynı takımla yeniden karşılaştılar. Maçı yine kaybettiler ama bu kez ikinci set son sayıya kadar çekişmeli geçti. Sahada “Benim!” sesleri yankılanıyordu ve kimse kimseyi suçlamadı. Maçtan sonra Damla, Ilgın’ın omzuna dokundu: “Bir sonraki hedef ilk seti almak, değil mi kaptan?”",
+      "sorular": [
+        {
+          "kimlik": "ilk-adim",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Ilgın, takımın sorunlarını anlamak için ne yaptı?",
+          "secenekler": [
+            "Takıma uzun bir konuşma yapıp daha çok çalışmalarını söyledi",
+            "Servisleri kaçıran oyuncunun bir süre oynamamasını istedi",
+            "Karşı takımın antrenörüne maçla ilgili sorular sordu",
+            "Herkesin maçta zorlandığı tek bir şeyi söylemesini istedi"
+          ],
+          "dogru": 3,
+          "aciklama": "Ilgın suçlamaları durdurup ertesi gün herkesin oturarak maçta zorlandığı tek bir şeyi söylemesini önerdi."
+        },
+        {
+          "kimlik": "itiraf",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Berfin, karşı takımın sert servislerini karşılayamadığını itiraf etti.” cümlesinde “itiraf etmek” ne anlama gelir?",
+          "secenekler": [
+            "Bir başkasını kendi hatası için suçlamak",
+            "Bir şeyi gizleyip kimseye söylememek",
+            "Bir eksiğini ya da hatasını açıkça kabul edip söylemek",
+            "Bir başarısıyla övünüp gururlanmak"
+          ],
+          "dogru": 2,
+          "aciklama": "Maçtan sonra arkadaşını suçlayan Berfin, toplantıda kendi zorlandığı şeyi açıkça kabul ediyor. “İtiraf etmek” bu anlamdadır."
+        },
+        {
+          "kimlik": "kaptanin-ozelligi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyenin ana karakteri Ilgın en çok hangi özelliğiyle öne çıkar?",
+          "secenekler": [
+            "Maçları tek başına kazanmaya çalışması",
+            "Suçlamayı durdurup takımını dinleyerek çözüm araması",
+            "Takımın en güçlü servis atan oyuncusu olması",
+            "Kaybedince antrenmanları bırakmayı önermesi"
+          ],
+          "dogru": 1,
+          "aciklama": "Olaylar Ilgın’ın kararlarıyla ilerler: Suçlamaları durdurur, herkesi konuşturur, söylenenleri yazar ve antrenörle plan yapar. Onu öne çıkaran dinleyip çözüm aramasıdır."
+        },
+        {
+          "kimlik": "ilk-sozu-almak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Ilgın’ın toplantıda ilk sözü alıp kendi zorluğunu anlatması ne sağlamış olabilir?",
+          "secenekler": [
+            "Arkadaşlarının da çekinmeden kendi zorluklarını söylemesini",
+            "Arkadaşlarının ondan kaptanlığı bırakmasını istemesini",
+            "Necati Bey’in toplantıya hiç katılmamasını",
+            "Takımın o gün antrenman yapmaktan vazgeçmesini"
+          ],
+          "dogru": 0,
+          "aciklama": "Önce kimse konuşmak istemiyordu. Kaptanın kendi eksiğini söylemesinin ardından Damla, Berfin ve Cansu da zorlandıkları şeyleri anlattı."
+        },
+        {
+          "kimlik": "notlardan-sonuc",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Ilgın’ın notlarından vardığı sonuç takım için neden önemliydi?",
+          "secenekler": [
+            "Takımda kimin daha az hata yaptığını herkesin önünde ortaya çıkardı",
+            "Takımın voleybolu bırakıp başka bir spora geçmesi gerektiğini gösterdi",
+            "Karşı takımın maçta kurallara uymadan oynadığını kanıtladı",
+            "Sorunu bir kişiye yüklemek yerine takımca çözülecek bir iş olarak görmeyi sağladı"
+          ],
+          "dogru": 3,
+          "aciklama": "Ilgın sorunların çoğunun takımın birlikte oynayışından kaynaklandığını gördü. Bu yüzden suçlamak yerine servis karşılama çalışması ve “Benim!” kuralı gibi ortak çözümler bulundu."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Takım ikinci maçı da kaybettiği için yapılan plan hiçbir işe yaramamıştır.",
+            "Kaybedilen maçtan sonra sorunları birlikte konuşup plan yapmak, takımın gelişmesini sağlamıştır.",
+            "İyi bir kaptan, arkadaşlarının fikrini sormadan kararları tek başına verir.",
+            "Takımın asıl sorunu, yalnızca Damla’nın kaçırdığı servislerdir."
+          ],
+          "dogru": 1,
+          "aciklama": "İkinci maç da kaybedildi ama set son sayıya kadar sürdü, çarpışmalar azaldı ve kimse kimseyi suçlamadı. Damla’nın sözü de takımın bir sonraki hedefe baktığını gösteriyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "bir-marsin-dogusu",
+      "ad": "Bir Marşın Doğuşu",
+      "sinif": 6,
+      "tur": "tarih",
+      "zorluk": 4,
+      "etiketler": [
+        "İstiklal Marşı",
+        "Mehmet Akif Ersoy",
+        "millî semboller",
+        "Cumhuriyet tarihi"
+      ],
+      "metin": "Bir milletin bayrağı nasıl onun simgesiyse, millî marşı da onun sesidir. Bugün okul törenlerinde ayağa kalkarak söylediğimiz İstiklal Marşı’nın da bir doğuş hikâyesi vardır. Bu hikâye, yokluk içindeki bir milletin umudunu kelimelere dökme çabasıdır. Bu çaba, bir şairin kalemiyle bütün bir milletin ortak sesine dönüştü.\n\n1920 yılında Ankara’da Türkiye Büyük Millet Meclisi açılmıştı. Ülke zor günlerden geçiyordu; insanlar bağımsızlık için büyük fedakârlık gösteriyordu. Pek çok aile evindeki yiyeceği, giysiyi, battaniyeyi bile ortak çaba için paylaşıyordu. Bu duyguyu ortak bir sesle dile getirecek bir marşa ihtiyaç vardı. Bu yüzden Maarif Vekâleti, yani bugünkü adıyla Millî Eğitim Bakanlığı, bir yarışma düzenledi. Yarışmaya yurdun dört bir yanından yüzlerce şiir gönderildi. Ancak şiirleri inceleyen kurul, aradığı coşkuyu ve derinliği bunların içinde bulamadı.\n\nKurulun aklında bir isim vardı: Mehmet Akif Ersoy. Şair, o sırada Burdur milletvekili olarak Meclis’te bulunuyordu. Şiirleriyle tanınıyor, yazdıklarıyla halkın umudunu canlı tutmaya çalışıyordu. Ama yarışmaya katılmamıştı, çünkü kazanan şiire para ödülü verilecekti. Akif, vatan için yazılacak bir şiirin karşılığında ödül almayı doğru bulmuyordu. Maarif Vekili Hamdullah Suphi Bey’in ısrarlı ricası üzerine sonunda marşı yazmayı kabul etti. Marşı Ankara’da kaldığı küçük bir odada yazdığı anlatılır.\n\n12 Mart 1921’de marş Meclis’te okundu. Marşı kürsüden Hamdullah Suphi Bey okudu. Anlatılanlara göre milletvekilleri okuma sırasında duygularını birçok kez alkışlarla gösterdi ve marşı ayakta dinledi. Aynı gün yapılan oylamayla şiir, İstiklal Marşı olarak kabul edildi. Akif kendisine verilen ödülü, yoksul kadınlara ve çocuklara iş öğreten bir kuruma bağışladı. Marşı kendi şiir kitabına da almadı; onun bütün milletin ortak malı olduğunu düşünüyordu. Marşın bugün okunan bestesi ise Osman Zeki Üngör’e aittir.\n\nİstiklal Marşı, bağımsızlığa duyulan sarsılmaz inancı anlatır. Marşta bayrak, bir milletin onuruyla bütünleşmiş canlı bir varlık gibi düşünülür. Şair, umudunu yitirmemesi için milletine seslenir, ona güven verir. Marşın her kelimesi, karanlık bir gecede yakılmış bir fener gibi o günün insanlarına yol gösteriyordu.\n\nBugün İstiklal Marşı’nı söylerken yalnızca kelimeleri tekrar etmiyoruz. Zor günlerde umudunu kaybetmeyen bir milletin sesini yeniden duyuyor, o sesi geleceğe taşıyoruz. İstiklal Marşı bu yönüyle yalnız bir şiir değil, bir milletin o günkü duygularını taşıyan bir belgedir. Onu ayakta ve saygıyla söylemek, bir alışkanlıktan çok bir vefa borcudur.",
+      "sorular": [
+        {
+          "kimlik": "katilmama-nedeni",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Mehmet Akif Ersoy yarışmaya önce neden katılmadı?",
+          "secenekler": [
+            "Meclis’teki görevleri yüzünden şiir yazmaya vakit bulamadığı için",
+            "Vatan için yazılacak şiire karşılık ödül almayı doğru bulmadığı için",
+            "Yarışmanın duyurusunu çok geç öğrenip başvuramadığı için",
+            "O sırada başka bir şiir kitabını bitirmeye çalıştığı için"
+          ],
+          "dogru": 1,
+          "aciklama": "Üçüncü paragrafta Akif’in, kazanan şiire para ödülü verileceği için yarışmaya katılmadığı; vatan için yazılan şiire ödül almayı doğru bulmadığı anlatılıyor."
+        },
+        {
+          "kimlik": "bagislamak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Akif kendisine verilen ödülü, yoksul kadınlara ve çocuklara iş öğreten bir kuruma bağışladı.” cümlesinde “bağışlamak” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Bir şeyi karşılık beklemeden vermek",
+            "Bir şeyi ödünç verip sonra geri almak",
+            "Birinin yaptığı bir hatayı affetmek",
+            "Bir şeyi saklaması için birine emanet etmek"
+          ],
+          "dogru": 0,
+          "aciklama": "Akif ödülü kendine ayırmamış, karşılık beklemeden bir kuruma vermiştir. “Bağışlamak”ın “affetmek” anlamı da vardır ama bu cümlede “karşılıksız vermek” anlamındadır."
+        },
+        {
+          "kimlik": "fener-benzetmesi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Marşın her kelimesi, karanlık bir gecede yakılmış bir fener gibi o günün insanlarına yol gösteriyordu.” cümlesinde hangi söz sanatı yapılmıştır?",
+          "secenekler": [
+            "Marşın kelimelerine insan gibi konuşma özelliği verilmiştir (kişileştirme).",
+            "Bir olay olduğundan çok daha büyük gösterilmiştir (abartma).",
+            "Marşın kelimeleri yol gösteren bir fenere benzetilmiştir (benzetme).",
+            "Bir sesin benzeri kelimelerle yansıtılmıştır (yansıma)."
+          ],
+          "dogru": 2,
+          "aciklama": "Cümlede “gibi” sözüyle marşın kelimeleri ile karanlıkta yakılan fener arasında bir benzerlik kuruluyor: İkisi de yol gösterir. Bu, benzetme sanatıdır."
+        },
+        {
+          "kimlik": "kitaba-almamak",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Akif’in marşı kendi şiir kitabına almaması onun hakkında neyi gösterir?",
+          "secenekler": [
+            "Marşı beğenmediği için unutulmasını istediğini",
+            "Kitabında marşa yer kalmadığını düşündüğünü",
+            "Marşın bestesi yapılana kadar beklemek istediğini",
+            "Marşı kişisel bir eser değil, milletin ortak malı olarak gördüğünü"
+          ],
+          "dogru": 3,
+          "aciklama": "Metinde Akif’in marşı, bütün milletin ortak malı olduğunu düşündüğü için kitabına almadığı yazıyor. Ödülü bağışlaması da aynı tutumu gösteriyor."
+        },
+        {
+          "kimlik": "kurulun-arayisi",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kurulun yüzlerce şiir arasından seçim yapmayıp Akif’e başvurması neyi düşündürür?",
+          "secenekler": [
+            "Yarışmaya aslında hiç şiir gönderilmediğini",
+            "Yarışmanın yalnız Akif için düzenlendiğini",
+            "Milletin duygusunu en güçlü biçimde dile getirecek bir şiir arandığını",
+            "Gönderilen şiirlerin hepsinin aynı kişiye ait olduğunu"
+          ],
+          "dogru": 2,
+          "aciklama": "Kurul gelen şiirlerde aradığı coşkuyu ve derinliği bulamamıştı. Tanınmış bir şaire başvurması, marştan milletin duygusunu güçlü biçimde anlatmasının beklendiğini gösterir."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Metin, marşın dizelerini tek tek açıklayan bir sözlük gibi hazırlanmıştır.",
+            "Metin, marşın doğuşunu anlatarak onu saygıyla söylemenin anlamını kavratmayı amaçlıyor.",
+            "Metin, yarışmaya şiir gönderen bütün şairleri sırayla tanıtmayı amaçlıyor.",
+            "Metin, marşın bestesinin nasıl yapıldığını ayrıntılarıyla anlatıyor."
+          ],
+          "dogru": 1,
+          "aciklama": "Metin yarışmayı, Akif’in tutumunu ve marşın kabulünü anlatıyor; son paragrafta da marşı ayakta ve saygıyla söylemenin bir vefa borcu olduğunu vurguluyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "ulug-bey",
+      "ad": "Gökyüzünü Ölçen Hükümdar: Uluğ Bey",
+      "sinif": 6,
+      "tur": "biyografi",
+      "zorluk": 4,
+      "etiketler": [
+        "Uluğ Bey",
+        "gökbilim",
+        "Semerkant",
+        "bilim tarihi",
+        "biyografi"
+      ],
+      "metin": "Gece gökyüzüne bakıp yıldızları saymayı denediniz mi? Yaklaşık altı yüz yıl önce Semerkant’ta yaşayan bir hükümdar, bu işi gerçekten ve büyük bir dikkatle yapmıştı. Onun adı Uluğ Bey’di.\n\nUluğ Bey 1394 yılında doğdu. “Uluğ Bey”, yani “büyük bey”, aslında ona verilen bir unvandı. Ünlü hükümdar Timur’un torunuydu. Çocukluğu, dedesinin yanında sık sık yer değiştiren bir ordugâhta geçti. Bu yolculuklar sırasında farklı şehirler, farklı insanlar ve farklı bilgiler tanıdı. Gençliğinde matematiğe ve gökbilime büyük ilgi duydu. Hesap yapmayı ve gökyüzündeki düzeni anlamaya çalışmayı ömrü boyunca bırakmadı.\n\nHenüz genç yaşta, Orta Asya’nın önemli şehirlerinden Semerkant’ın yönetimi ona verildi. Uluğ Bey şehri yalnız yönetmekle kalmadı, onu bir bilim merkezine dönüştürmek istedi. Şehrin meydanında, bugün de ayakta duran büyük bir medrese yaptırdı. Burada matematik, gökbilim ve başka bilimler okutuluyordu. Medreseye uzak şehirlerden öğrenciler ve bilginler geliyordu; Semerkant kısa sürede bilim insanlarının buluştuğu bir şehir oldu. Uluğ Bey’in zaman zaman derslere kendisinin de girdiği anlatılır.\n\nOnun en önemli eseri, Semerkant yakınlarındaki bir tepeye yaptırdığı gözlemevidir. Gözlemevinin üç katlı, yuvarlak bir yapı olduğu düşünülüyor. O dönemde teleskop henüz icat edilmemişti. Gökbilimciler yıldızların yerini büyük ölçme araçlarıyla belirliyordu. Gözlemevindeki en önemli araç, bir bölümü toprağın içine yerleştirilmiş, dev bir yay biçiminde yapılmış bir ölçme aracıydı. Araç ne kadar büyükse ölçüm o kadar duyarlı yapılabiliyordu.\n\nUluğ Bey ve yanındaki bilim insanları yıllarca gözlem yaptı. Gözlemciler aynı yıldızı defalarca ölçüyor, sonuçları karşılaştırıp hataları ayıklıyordu. Tek bir gözleme güvenmek yerine ölçümleri tekrarlamak, sonuçları daha güvenilir kılıyordu. Bu çalışmaların sonunda binden fazla yıldızın gökyüzündeki yerini gösteren bir katalog hazırladılar. Bir yılın uzunluğunu da bugünkü ölçümlere çok yakın biçimde hesapladılar. Bu eser sonraki yüzyıllarda başka ülkelerde de incelendi ve başka dillere çevrildi. Gözlemevinde yetişen bilim insanlarından Ali Kuşçu, bu bilgileri daha sonra İstanbul’a taşıdı.\n\nUluğ Bey 1449’da hayatını kaybetti. Gözlemevi zamanla yıkıldı ve unutuldu. Kalıntıları ancak yirminci yüzyılın başında bir araştırmacı tarafından bulundu. Bugün Semerkant’a gelenler, toprağın altında korunan o dev aracın bir parçasını hâlâ görebiliyor.\n\nUluğ Bey’in hayatı, ülke yönetirken bilime de emek veren bir insanın öyküsüdür. Onun yıldız kataloğu, sabırla yapılmış gözlemlerin yüzyıllar boyunca değerini koruyabileceğini gösteriyor. Hikâyesi, merakın bir ömür boyu sürebileceğini de hatırlatıyor.",
+      "sorular": [
+        {
+          "kimlik": "olcme-araci",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Uluğ Bey’in gözlemevindeki en önemli ölçme aracı nasıl bir araçtı?",
+          "secenekler": [
+            "Yıldızları büyüterek gösteren, camdan bir teleskoptu",
+            "Kulenin tepesine yerleştirilmiş, dönen büyük bir saatti",
+            "Bir bölümü toprağa yerleştirilmiş, dev bir yay biçimindeydi",
+            "Yanında taşınabilen, avuç içi kadar bir pusulaydı"
+          ],
+          "dogru": 2,
+          "aciklama": "Dördüncü paragrafta o dönemde teleskop olmadığı, en önemli aracın bir bölümü toprağın içine yerleştirilmiş dev bir yay biçiminde yapıldığı anlatılıyor."
+        },
+        {
+          "kimlik": "duyarli",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Araç ne kadar büyükse ölçüm o kadar duyarlı yapılabiliyordu.” cümlesinde “duyarlı” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Başkalarının duygularını kolayca anlayan",
+            "Çok hızlı yapılıp kısa sürede biten",
+            "Herkesin kolayca kullanabildiği, basit",
+            "Küçük farkları bile gösterebilen, hassas"
+          ],
+          "dogru": 3,
+          "aciklama": "Cümlede bir ölçümden söz ediliyor. Büyük araçla yıldızların yerindeki küçük farklar bile ölçülebiliyordu; “duyarlı” burada hassas anlamındadır."
+        },
+        {
+          "kimlik": "giris-ve-son",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metnin ilk ve son paragrafları için hangisi söylenebilir?",
+          "secenekler": [
+            "İlk paragraf okuru bir soruyla konuya çeker, son paragraf hayatından bir sonuç çıkarır.",
+            "İlk paragraf Uluğ Bey’in ölümünü, son paragraf ise doğumunu ve ailesini anlatır.",
+            "İki paragraf da gözlemevindeki ölçme aracını ayrıntılı biçimde tanıtır.",
+            "İlk paragraf bir tartışma başlatır, son paragraf karşı görüşü savunur."
+          ],
+          "dogru": 0,
+          "aciklama": "Metin “yıldızları saymayı denediniz mi?” sorusuyla başlıyor; son paragraf ise Uluğ Bey’in hayatından, sabırlı gözlemin değeri üzerine bir sonuç çıkarıyor. Arada hayatı ve eserleri anlatılıyor."
+        },
+        {
+          "kimlik": "medrese",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Uluğ Bey’in büyük bir medrese yaptırıp derslere girmesi onun hakkında neyi gösterir?",
+          "secenekler": [
+            "Yöneticiliği bırakıp öğretmen olmak istediğini",
+            "Bilime ve eğitime önem veren bir yönetici olduğunu",
+            "Semerkant’ta başka okul açılmasını istemediğini",
+            "Gökbilimi yalnız kendisinin öğrenmesini istediğini"
+          ],
+          "dogru": 1,
+          "aciklama": "Uluğ Bey şehri yönetmekle yetinmemiş, onu bir bilim merkezine dönüştürmek istemiştir. Medrese yaptırması ve derslere girmesi bilime ve eğitime verdiği değeri gösterir."
+        },
+        {
+          "kimlik": "ozet",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Metnin en uygun özeti hangisidir?",
+          "secenekler": [
+            "Semerkant’ı yöneten Uluğ Bey medrese ve gözlemevi yaptırmış, gözlemlerle yüzyıllarca incelenen bir yıldız kataloğu hazırlamıştır.",
+            "Uluğ Bey teleskopla gözlem yapan ilk hükümdardır; Semerkant’taki gözlemevi bugün de aynı biçimde çalışmaya devam etmektedir.",
+            "Uluğ Bey bütün çocukluğunu tek bir şehirde geçirmiş, matematik ve gökbilimle yalnız yaşlılığında ilgilenmeye başlamıştır.",
+            "Uluğ Bey, Ali Kuşçu’nun İstanbul’da kurduğu gözlemevinde yetişmiş ve orada binden fazla yıldızı incelemiştir."
+          ],
+          "dogru": 0,
+          "aciklama": "Doğru özet hükümdarlığını, medrese ve gözlemevini, kataloğun önemini birlikte topluyor. Öbür seçenekler metinle çelişiyor: teleskop yoktu, gözlemevi yıkıldı, Ali Kuşçu onun öğrencisiydi."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yazar, Uluğ Bey’in yönettiği ordunun seferlerini ayrıntılı anlatmayı amaçlamıştır.",
+            "Yazar, Uluğ Bey’in gözlemlerinin bugün hiçbir değeri olmadığını savunmuştur.",
+            "Yazar, metni yalnız tarihlerden oluşan bir liste biçiminde düzenlemiştir.",
+            "Yazar, Uluğ Bey’i yöneticiliğinin yanında bilime yaptığı katkıyla tanıtmayı amaçlamıştır."
+          ],
+          "dogru": 3,
+          "aciklama": "Metnin büyük bölümü medrese, gözlemevi, ölçme aracı ve yıldız kataloğu üzerinedir; son paragraf da onu bilime emek veren bir yönetici olarak değerlendirir."
+        }
+      ]
+    },
+    {
+      "kimlik": "robot-kolu-yapan-kardesler",
+      "ad": "Robot Kolu Yapan Kardeşler",
+      "sinif": 6,
+      "tur": "hikaye",
+      "zorluk": 4,
+      "etiketler": [
+        "tasarım",
+        "deneme yanılma",
+        "kardeşler",
+        "problem çözme"
+      ],
+      "metin": "Kayseri’de yaşayan Emir ile ablası Sude, okullarının Bilim ve Tasarım Haftası için bir robot kolu yapmaya karar vermişti. Ama motor ya da pil kullanmayacaklardı. Sude bir eğitim sitesinde, suyun itme gücüyle çalışan bir kol modeli görmüştü. Kolun gövdesi mukavvadan, eklemleri tahta çubuklardan olacaktı. Hareketi ise şırıngalar sağlayacaktı.\n\nKardeşler evde biriken, şurup ölçmek için kullanılmış iğnesiz şırıngaları iyice yıkadı. Babaları Kenan Bey’den eski bir akvaryum hortumu aldılar. Fikir basitti: İki şırıngayı bir hortumla birbirine bağlayıp içlerini suyla dolduracaklardı. Birinin pistonuna bastıklarında su hortumdan geçip ötekinin pistonunu itecek, bu da kolun eklemini hareket ettirecekti. Sude kolun çizimini yaptı; Emir parçaları ölçüp kesti. Sude her parçanın ölçüsünü çizimin kenarına yazıyor, Emir de kestiği her parçayı çizimle karşılaştırıyordu. Kol kâğıt üzerinde çok kolay görünüyordu.\n\nİlk deneme hayal kırıklığıyla bitti. Emir şırıngaya bastığı anda hortumun ucundan masaya su fışkırdı. Kol ise yerinden bile oynamadı. Emir sinirle “Bu iş olmayacak!” dedi. Sude bir süre masadaki suya baktı, sonra “Olmadı ama nedenini bulursak olur,” dedi. Kardeşler sorunu bir kâğıda yazdı ve her seferinde tek bir şeyi değiştirerek denemeye başladı.\n\nÖnce suyun nereden kaçtığına baktılar. Hortum şırınganın ucuna gevşek oturuyordu. Daha dar bir hortum bulup ucunu ılık suda yumuşattılar ve şırıngaya geçirdiler. Bu kez su sızmadı. Ama yeni bir sorun çıktı: Kol hareket ediyordu, ancak yaylanır gibi, gecikerek. Sude bunun nedenini bir süre düşündü. Hortumun içinde küçük hava kabarcıkları kalmıştı. Hava sıkışabiliyordu, su ise neredeyse hiç sıkışmıyordu. Kabarcıklar, bastıkları gücün bir kısmını yutuyordu. Şırıngaları su dolu bir kabın içinde, içlerinde hava kalmayacak biçimde yeniden doldurdular.\n\nÜçüncü denemede Emir pistona yavaşça bastı. Kol yukarı kalktı, durdu ve Emir pistonu geri çekince yavaşça indi. Kardeşler birbirine bakıp güldü. Sonraki günlerde kola bir de kıskaç eklediler. Kol artık masadaki bir silgiyi tutup başka bir yere bırakabiliyordu.\n\nBilim ve Tasarım Haftası’nda Emir ile Sude kolu çalıştırırken masalarına bir de not koydu: “Bu kolun üç hâli oldu: su kaçıran, yaylanan ve çalışan. Hepsinden bir şey öğrendik.” Ziyaretçiler en çok bu notun önünde durup soru sordu. Bir öğretmen, hava kabarcıklarını nasıl fark ettiklerini merak etti. Sude, kolun yaylanmasını bir yayı bastırmaya benzettiklerini, bu benzetmenin onları sıkışan havaya götürdüğünü anlattı. Kardeşler de her soruda, boşa gittiğini sandıkları ilk denemeyi anlatmaktan keyif aldı.",
+      "sorular": [
+        {
+          "kimlik": "ilk-deneme",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "İlk denemede kol neden hareket etmedi?",
+          "secenekler": [
+            "Hortum şırıngaya gevşek oturduğu için su dışarı kaçtı",
+            "Şırıngalara hiç su konmadığı için piston itilemedi",
+            "Mukavva gövde suyla ıslanıp yumuşadığı için eğildi",
+            "Tahta çubuklar birbirine fazla sıkı bağlandığı için döndü"
+          ],
+          "dogru": 0,
+          "aciklama": "Emir şırıngaya basınca su hortumun ucundan dışarı fışkırdı; kardeşler daha sonra hortumun şırıngaya gevşek oturduğunu buldu. Su kaçınca öbür piston itilemedi."
+        },
+        {
+          "kimlik": "yutmak",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Kabarcıklar, bastıkları gücün bir kısmını yutuyordu.” cümlesinde “yutmak” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Ağızdan alıp mideye göndermek",
+            "Bir şeyin etkisini azaltıp yok etmek",
+            "Bir şeyi olduğundan büyük göstermek",
+            "Bir işi çok hızlı biçimde bitirmek"
+          ],
+          "dogru": 1,
+          "aciklama": "Hava sıkıştığı için pistona uygulanan gücün bir bölümü kola ulaşmıyordu. “Yutmak” burada gerçek anlamıyla değil, gücün etkisini azaltmak anlamında kullanılmıştır."
+        },
+        {
+          "kimlik": "olay-sirasi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Hikâyede kolla ilgili olaylar hangi sırayla gelişir?",
+          "secenekler": [
+            "Kol yaylanır → su sızar → hava çıkarılır → hortum değişir",
+            "Hortum değişir → hava çıkarılır → su sızar → kol yaylanır",
+            "Su sızar → hortum değişir → kol yaylanır → hava çıkarılır",
+            "Su sızar → hava çıkarılır → hortum değişir → kol yaylanır"
+          ],
+          "dogru": 2,
+          "aciklama": "Önce hortumdan su sızar; dar hortum takılınca sızıntı biter ama kol yaylanır. Sude bunun nedeninin hava kabarcıkları olduğunu bulur ve şırıngalar havasız doldurulur."
+        },
+        {
+          "kimlik": "sudenin-sozu",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Sude’nin “Olmadı ama nedenini bulursak olur.” sözü onun hakkında neyi gösterir?",
+          "secenekler": [
+            "Projeyi bütünüyle kardeşine bırakmak istediğini",
+            "İlk denemenin sonucunu önceden bildiğini",
+            "Kolu başka birine yaptırmayı düşündüğünü",
+            "Hatayı vazgeçme nedeni değil, öğrenme fırsatı olarak gördüğünü"
+          ],
+          "dogru": 3,
+          "aciklama": "Emir “Bu iş olmayacak!” derken Sude sorunun nedenini aramayı öneriyor. Bu, hatayı bir son değil, düzeltilecek bir ipucu olarak gördüğünü gösterir."
+        },
+        {
+          "kimlik": "cozum-yolu",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Kardeşlerin sorunu çözerken izlediği yol hangisidir?",
+          "secenekler": [
+            "Bütün parçaları atıp bambaşka bir kol modeli yapmaya başladılar",
+            "Sorunun nedenini bulup her seferinde tek bir şeyi değiştirerek denediler",
+            "Kolu bir büyüğe verip onun düzeltmesini beklemeye karar verdiler",
+            "Sorunu önemsemeyip kolu su sızdıran hâliyle sergilemeyi seçtiler"
+          ],
+          "dogru": 1,
+          "aciklama": "Kardeşler önce suyun nereden kaçtığını bulup hortumu değiştirdi, sonra yaylanmanın nedenini bulup havayı çıkardı. Her adımda bir nedeni bulup tek bir değişiklik yaptılar."
+        },
+        {
+          "kimlik": "sergi-notu",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Kardeşlerin sergideki notu için en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Not, yalnız ilk denemede çalışan ürünlerin sergilenmeye değer olduğunu savunuyor.",
+            "Not, kolun ilk denemeden itibaren kusursuz çalıştığını anlatmak için yazılmış.",
+            "Not, denemelerde yapılan hataların da öğrenmenin bir parçası olduğunu gösteriyor.",
+            "Not, motorlu kolların sulu kollardan her zaman daha iyi olduğunu kanıtlıyor."
+          ],
+          "dogru": 2,
+          "aciklama": "Kardeşler notta kolun su kaçıran ve yaylanan hâllerini de saklamadan yazıyor ve hepsinden bir şey öğrendiklerini söylüyor. Ziyaretçilerin en çok bu nota ilgi göstermesi de bunu destekliyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "meclis-aciliyor",
+      "ad": "Meclis Açılıyor",
+      "sinif": 6,
+      "tur": "tarih",
+      "zorluk": 4,
+      "etiketler": [
+        "TBMM",
+        "23 Nisan",
+        "millî egemenlik",
+        "Ankara",
+        "Cumhuriyet tarihi"
+      ],
+      "metin": "Ankara’nın Ulus semtinde, taş duvarlı, iki katlı bir bina vardır. Önünden geçenlerin bir kısmı onun sıradan, eski bir yapı olduğunu düşünebilir. Oysa bu bina, milletimizin kendi geleceğine kendisinin karar verdiği bir meclisin açıldığı yerdir.\n\n1920’nin ilk aylarında ülke çok zor günlerden geçiyordu. Uzun ve yorucu savaş yıllarının ardından yurdun pek çok yeri yabancı devletlerin denetimine girmişti. İstanbul’daki meclis de kapatılmıştı. Mustafa Kemal Paşa ve arkadaşları, milletin sesinin duyulabileceği yeni bir meclisin Ankara’da toplanması gerektiğini düşündü. Bunun için yurdun dört bir yanında seçimler yapıldı. Seçilen milletvekilleri at sırtında, at arabalarında ya da yürüyerek, kimi zaman günlerce süren yolculuklarla Ankara’ya geldi. Aralarında öğretmenler, doktorlar, çiftçiler ve hukukçular vardı.\n\nMeclis 23 Nisan 1920’de açıldı. O gün Ankara’da büyük bir heyecan vardı; halk binanın çevresinde toplanmış, açılışı bekliyordu. Toplantılar için yeni bir bina yapacak zaman yoktu; bu yüzden yapımı yeni bitmiş bir bina kullanıldı. Salon sadeydi: Tahta sıralar, gaz lambaları, soğuk günler için bir soba… Ama bu sade salonda çok önemli bir karar alındı. Milletvekilleri, yönetme gücünün bir kişiden ya da bir aileden değil, milletin kendisinden geldiğini kabul etti. Bu düşünceye millî egemenlik denir. Ertesi gün Mustafa Kemal Paşa, Meclis’in başkanlığına seçildi.\n\nMeclis bu binada, zor koşullar altında birkaç yıl çalıştı. Yeni kurulan devletin kurumları burada biçimlendi; önemli kararlar burada tartışılıp oylandı. Meclis yalnız yasa yapmıyor, ülkenin yönetimini de üstleniyordu. Milletvekilleri arasından seçilen bakanlar Meclis’in denetimi altında çalışıyordu. Böylece her önemli karar, milletin seçtiği kişilerin onayından geçiyordu. Cumhuriyet de 1923’te yine bu binada ilan edildi. Zamanla Meclis daha büyük binalara taşındı. Bugün ilk meclis binası müze olarak ziyaretçilerini ağırlıyor. Ziyaretçiler, milletvekillerinin oturduğu sıraları ve konuşmaların yapıldığı kürsüyü görebiliyor.\n\nMeclis’in açıldığı gün, yıllar sonra çocuklara armağan edildi. Atatürk, geleceği çocukların kuracağına inanıyordu. Bu yüzden 23 Nisan bugün Ulusal Egemenlik ve Çocuk Bayramı olarak kutlanıyor. Dünyanın farklı ülkelerinden gelen çocuklar da bu bayramda Türkiye’deki çocuklarla aynı sahneyi paylaşıyor. Bazı çocuklar da o gün bir süreliğine makam koltuklarına oturarak yönetimin nasıl işlediğini yakından görüyor.\n\nUlus’taki o taş bina bize bir şeyi hatırlatır: Bir milletin geleceği, o milletin kendi iradesiyle verdiği kararlarla kurulur. 23 Nisan’da kutladığımız bayram, işte bu iradenin doğum günüdür.",
+      "sorular": [
+        {
+          "kimlik": "onemli-karar",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre Meclis’in açılışıyla kabul edilen en önemli düşünce hangisidir?",
+          "secenekler": [
+            "Meclis’in her yıl başka bir şehirde toplanacağı",
+            "Milletvekillerinin tek bir aileden seçileceği",
+            "Toplantıların yalnızca İstanbul’da yapılacağı",
+            "Yönetme gücünün milletin kendisinden geldiği"
+          ],
+          "dogru": 3,
+          "aciklama": "Üçüncü paragrafta milletvekillerinin, yönetme gücünün bir kişiden ya da aileden değil milletten geldiğini kabul ettiği ve buna millî egemenlik dendiği anlatılıyor."
+        },
+        {
+          "kimlik": "irade",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "“Bir milletin geleceği, o milletin kendi iradesiyle verdiği kararlarla kurulur.” cümlesinde “irade” hangi anlamda kullanılmıştır?",
+          "secenekler": [
+            "Başkalarından alınan yazılı izin",
+            "Bir işi yaparken duyulan yorgunluk",
+            "Kendi isteğiyle karar verebilme gücü",
+            "Bir yerde uzun süre kalma isteği"
+          ],
+          "dogru": 2,
+          "aciklama": "Cümlede milletin geleceğini başkasının değil kendisinin belirlemesinden söz ediliyor. “İrade” burada kendi isteğiyle karar verebilme gücü anlamındadır."
+        },
+        {
+          "kimlik": "metnin-duzeni",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metin nasıl bir düzenle ilerler?",
+          "secenekler": [
+            "Açılış gününü saat saat anlatır, sonra milletvekillerini tek tek tanıtıp sözü bitirir.",
+            "Bugünkü binadan başlar, geçmişe döner, açılışı ve sonrasını anlatıp yeniden bugüne gelir.",
+            "Bir milletvekilinin anısıyla başlar ve yalnızca onun Ankara’ya yolculuğunu anlatır.",
+            "Önce bayram kutlamalarını, ardından binanın yapım aşamalarını sırasıyla anlatır."
+          ],
+          "dogru": 1,
+          "aciklama": "Metin Ulus’taki binayla açılıyor, 1920’ye dönüp seçimleri, açılışı ve Meclis’in çalışmalarını anlatıyor; sonra bugünkü müzeye ve bayrama gelip yine aynı binayla bitiyor."
+        },
+        {
+          "kimlik": "uzun-yolculuk",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Milletvekillerinin günlerce süren yolculuklarla Ankara’ya gelmesi neyi gösterir?",
+          "secenekler": [
+            "Meclis’e katılmanın onlar için çok önemli olduğunu",
+            "Ankara’nın o yıllarda en kalabalık şehir olduğunu",
+            "Meclis’in açılışının sürekli ertelendiğini",
+            "Milletvekillerinin yolculuk yapmayı sevdiğini"
+          ],
+          "dogru": 0,
+          "aciklama": "Zor koşullarda, at sırtında ya da yürüyerek günlerce yol gitmeyi göze almaları, milletin sesini duyuracak meclise katılmayı ne kadar önemsediklerini gösterir."
+        },
+        {
+          "kimlik": "ozet",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Metnin en uygun özeti hangisidir?",
+          "secenekler": [
+            "Meclis önce İstanbul’da açılmış, birkaç gün sonra Ankara’ya taşınmış; ilk bina bugün yeniden meclis olarak kullanılıyor.",
+            "Meclis 1923’te Cumhuriyet’in ilanından sonra açılmış ve ilk toplantısında 23 Nisan’ın bayram olmasına karar vermiş.",
+            "Zor bir dönemde Ankara’da açılan Meclis millî egemenliği kabul etmiş; açılış günü bugün çocuklara armağan bir bayram olarak kutlanıyor.",
+            "Meclis yalnız birkaç milletvekiliyle açılmış ve kısa sürede kapanmış; binası da zamanla yıkılıp yok olmuştur."
+          ],
+          "dogru": 2,
+          "aciklama": "Doğru özet Meclis’in açılışını, millî egemenlik kararını ve 23 Nisan’ın bugünkü anlamını birlikte veriyor. Öbür seçenekler metindeki bilgilerle çelişiyor."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Yazar, sade bir binada alınan kararın önemini vurgulayarak 23 Nisan’ın anlamını açıklamıştır.",
+            "Yazar, ilk meclis binasının mimarisini bütün ayrıntılarıyla tanıtmayı amaçlamıştır.",
+            "Yazar, 23 Nisan’ın yalnızca bir eğlence ve gösteri günü olduğunu savunmuştur.",
+            "Yazar, Meclis’in açılışı için birbirini tutmayan tarihler vererek okuru düşündürmüştür."
+          ],
+          "dogru": 0,
+          "aciklama": "Metin, tahta sıralı ve gaz lambalı sade salonda millî egemenliğin kabul edildiğini anlatıyor ve bayramı “bu iradenin doğum günü” diye değerlendiriyor."
+        }
+      ]
+    },
+    {
+      "kimlik": "col-ve-kutup-canlilari",
+      "ad": "Çöl ve Kutup Canlıları",
+      "sinif": 6,
+      "tur": "fen",
+      "zorluk": 4,
+      "etiketler": [
+        "canlılarda uyum",
+        "deve",
+        "kutup ayısı",
+        "canlılar ve çevre"
+      ],
+      "metin": "Bir yanda gündüzleri kavurucu sıcakların, geceleri ise soğuğun hüküm sürdüğü kum tepeleri; öbür yanda aylarca karla ve buzla kaplı uçsuz bucaksız bir beyazlık. Çöl ve kutup bölgesi, Dünya’nın en zorlu yaşam alanları arasındadır. Yine de bu iki yerde yaşayan canlılar vardır. Bu canlıların vücut yapıları, yaşadıkları ortamın zorluklarına uygundur. Bu özellikler bir anda ortaya çıkmamış, çok uzun bir zaman içinde oluşmuştur. Bunu en iyi iki canlıyı, deveyi ve kutup ayısını karşılaştırarak görebiliriz.\n\nÖnce benzerliklere bakalım. İki canlı da vücudunda yağ depolar. İkisinin de ayakları, üzerinde yürüdüğü zemine uygundur. İkisi de uzun süre yiyecek bulamadığında dayanabilir. Ama bu benzer özellikler, çok farklı sorunlara çözüm olur.\n\nDevenin sırtındaki hörgüç çoğu zaman su deposu sanılır. Oysa hörgüçte su değil, yağ bulunur. Deve yiyecek bulamadığında bu yağı kullanır. Yağın bütün vücuda yayılmak yerine sırtta toplanması da önemlidir; böylece vücudun geri kalanı ısıyı daha kolay dışarı verebilir. Kutup ayısında ise yağ, derinin altında bütün vücudu saran kalın bir tabaka hâlindedir. Bu tabaka bir yorgan gibi vücut ısısının dışarı kaçmasını önler. Yani devede yağın yerleşimi serin kalmaya, kutup ayısında ise sıcak kalmaya yardım eder.\n\nTüyler de farklı görevler üstlenir. Devenin sırtındaki tüyler, güneş ışınlarının deriyi doğrudan ısıtmasını engelleyen bir gölgelik gibidir. Kutup ayısının sık ve kalın kürkü ise vücudu soğuk havadan ve rüzgârdan korur. Kutup ayısının tabanlarında bile tüy bulunur; bu tüyler hem buzun soğuğundan korur hem de kaymayı azaltır.\n\nÇölde rüzgâr sık sık kum kaldırır. Devenin uzun ve çift sıra kirpikleri gözlerine kum girmesini önler; deve burun deliklerini de kapatabilir. Kutup ayısının küçük ve yuvarlak kulakları ise vücudun ısı kaybını azaltır.\n\nAyaklar da yaşanılan zemine göre biçimlenmiştir. Devenin geniş ve yumuşak tabanları, kuma batmadan yürümesini sağlar. Kutup ayısının iri pençeleri de ağırlığını geniş bir alana dağıtarak buzun üzerinde yürümesine yardım eder.\n\nSu konusunda da iki canlı birbirinden ayrılır. Deve uzun süre su içmeden dayanabilir; su bulduğunda ise kısa sürede çok miktarda içebilir. Kutup ayısının çevresi ise donmuş suyla doludur; ihtiyacı olan suyun büyük kısmını yediği besinlerden karşılar.\n\nDeve ile kutup ayısı birbirinin yaşadığı yerde rahat edemez. Kutup ayısı çölde aşırı ısınır, deve ise kutupta üşür. Bu durum bize önemli bir şey gösterir: Bir canlının özellikleri, ancak yaşadığı ortamla birlikte düşünüldüğünde anlam kazanır.",
+      "sorular": [
+        {
+          "kimlik": "horguc",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metne göre devenin hörgücüyle ilgili yaygın yanlış düşünce hangisidir?",
+          "secenekler": [
+            "Hörgücün yalnız yaşlı develerde olduğu",
+            "Hörgücün su depoladığı",
+            "Hörgücün yürürken denge sağladığı",
+            "Hörgücün kumdan korunmaya yaradığı"
+          ],
+          "dogru": 1,
+          "aciklama": "Üçüncü paragrafta hörgücün çoğu zaman su deposu sanıldığı, oysa içinde yağ bulunduğu anlatılıyor."
+        },
+        {
+          "kimlik": "anahtar-kelimeler",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metnin anahtar kelimelerini en iyi veren seçenek hangisidir?",
+          "secenekler": [
+            "kum, kar, rüzgâr, güneş, gece, gündüz",
+            "hörgüç, su, kısa süre, çok miktar",
+            "pençe, buz, kayma, ağırlık, taban",
+            "uyum, yağ, tüy, ayak, çöl, kutup"
+          ],
+          "dogru": 3,
+          "aciklama": "Metin çöl ve kutup canlılarının yağ, tüy, ayak ve su ihtiyacı bakımından ortama uyumunu karşılaştırıyor. Öbür seçenekler yalnız bir paragrafa ya da ortamın betimine ait kelimelerden oluşuyor."
+        },
+        {
+          "kimlik": "metin-yapisi",
+          "tip": "coktan-secmeli",
+          "katman": "bilgi",
+          "soru": "Metinde bilgiler hangi yolla düzenlenmiştir?",
+          "secenekler": [
+            "İki canlının benzer ve farklı yönleri karşılaştırılarak",
+            "Bir canlının doğumundan yaşlılığına kadar hayatı anlatılarak",
+            "Olaylar bir gezginin anısı içinde sırayla verilerek",
+            "Canlılar yaşadıkları kıtalara göre tek tek listelenerek"
+          ],
+          "dogru": 0,
+          "aciklama": "Metin önce iki canlının benzerliklerini veriyor, sonra yağ, tüy, ayak ve su konularında farklarını sırayla karşılaştırıyor. Bu, karşılaştırma ve zıtlık yapısıdır."
+        },
+        {
+          "kimlik": "yagin-yeri",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Deve ile kutup ayısında yağın vücutta farklı biçimde toplanmasının nedeni nedir?",
+          "secenekler": [
+            "Devenin kutup ayısından çok daha fazla yemek yemesi",
+            "Kutup ayısının vücudunda hiç yiyecek depolamaması",
+            "Devenin serin kalmaya, kutup ayısının sıcak kalmaya ihtiyaç duyması",
+            "Devenin sırtındaki yağı yalnız su bulmak için kullanması"
+          ],
+          "dogru": 2,
+          "aciklama": "Devede yağ sırtta toplandığı için vücudun geri kalanı ısıyı dışarı verebilir; kutup ayısında ise yağ bütün vücudu sarıp ısıyı içeride tutar. Her biri kendi ortamının sorununa uygundur."
+        },
+        {
+          "kimlik": "ayaklar",
+          "tip": "coktan-secmeli",
+          "katman": "cikarim",
+          "soru": "Metne göre iki canlının ayakları için hangisi söylenebilir?",
+          "secenekler": [
+            "Devenin ayakları buzda, kutup ayısının ayakları ise kumda yürümeye uygundur.",
+            "İki canlının da ayak tabanlarında soğuktan koruyan sık tüyler bulunur.",
+            "Kutup ayısının iri pençeleri yürümeye değil, yalnızca yüzmeye yarar.",
+            "İkisinin ayakları da ağırlığı dağıtarak kendi zemininde yürümeyi kolaylaştırır."
+          ],
+          "dogru": 3,
+          "aciklama": "Devenin geniş tabanları kuma batmasını, kutup ayısının iri pençeleri ağırlığını dağıtarak buzda yürümesini kolaylaştırır. İki ayak da benzer bir işi farklı zeminlerde görür."
+        },
+        {
+          "kimlik": "degerlendirme",
+          "tip": "coktan-secmeli",
+          "katman": "yorum",
+          "soru": "Metne en uygun değerlendirme hangisidir?",
+          "secenekler": [
+            "Kutup ayısı deveden daha güçlü olduğu için her ortamda rahatça yaşayabilir.",
+            "Bir canlının özellikleri, yaşadığı ortamın zorluklarıyla birlikte düşünüldüğünde anlam kazanır.",
+            "Çölde yaşayan canlıların hiçbir zaman suya ihtiyaç duymadığı anlaşılmaktadır.",
+            "Benzer özellikler taşıyan canlıların hepsi aynı ortamda yaşamak zorundadır."
+          ],
+          "dogru": 1,
+          "aciklama": "Metin benzer özelliklerin (yağ, tüy, ayak) iki ortamda farklı işlere yaradığını gösteriyor ve iki canlının birbirinin yerinde rahat edemeyeceğini söyleyerek bu sonuca varıyor."
+        }
+      ]
+    }
+  ]
+}

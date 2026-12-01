@@ -1,0 +1,34 @@
+{
+  "surum": 1,
+  "aciklama": "Seviye adları, açıklamaları ve eşikleri (S49; S50: açıklama). Bir seviyeye geçmek için iki koşul birlikte gerekir: XP eşiği (puan alanı) ve etkin gün eşiği. Seviye hiç düşmez.",
+  "etkinGun": { "enAzDk": 10, "enAzEtkinlik": 2 },
+  "kaptanYildizi": { "gun": 20 },
+  "denizler": [
+    {"ad": "Kıyı", "seviyeler": [1, 5]},
+    {"ad": "Liman", "seviyeler": [6, 10]},
+    {"ad": "Açık Deniz", "seviyeler": [11, 15]},
+    {"ad": "Okyanus", "seviyeler": [16, 20]}
+  ],
+  "seviyeler": [
+    {"no": 1, "ad": "Kıyı Gözcüsü", "aciklama": "Yolculuk kıyıda başlar; ilk adım merak etmektir.", "puan": 0, "gun": 0},
+    {"no": 2, "ad": "İskele Çırağı", "aciklama": "İskeleye vardın; kısa çalışmalar yolu açar.", "puan": 40, "gun": 1},
+    {"no": 3, "ad": "Düğüm Çırağı", "aciklama": "Düğüm atmayı öğreniyorsun; her gün bir ilmek daha.", "puan": 80, "gun": 2},
+    {"no": 4, "ad": "Sandal Kürekçisi", "aciklama": "Küreklere geçtin; düzenli çekiş sandalı ilerletir.", "puan": 160, "gun": 4},
+    {"no": 5, "ad": "Martı Dostu", "aciklama": "Martılar sana eşlik ediyor; Kıyı’nın son seviyesi.", "puan": 240, "gun": 6},
+    {"no": 6, "ad": "Pusula Okuyucusu", "aciklama": "Limana girdin; pusula yönünü bulmana yardım eder.", "puan": 360, "gun": 9},
+    {"no": 7, "ad": "Rüzgâr Yakalayan", "aciklama": "Yelkenini rüzgâra açmayı öğreniyorsun.", "puan": 480, "gun": 12},
+    {"no": 8, "ad": "Direk Gözcüsü", "aciklama": "Direğin tepesinden daha uzağı görüyorsun.", "puan": 640, "gun": 16},
+    {"no": 9, "ad": "Genç Dümenci", "aciklama": "Dümen artık sende; rotayı sen tutuyorsun.", "puan": 800, "gun": 20},
+    {"no": 10, "ad": "Rota Çizeri", "aciklama": "Haritaya kendi rotanı çiziyorsun; Liman’ın son seviyesi.", "puan": 960, "gun": 24},
+    {"no": 11, "ad": "Dalga Aşan", "aciklama": "Açık denizdesin; dalgalar seni yavaşlatsa da durdurmaz.", "puan": 1160, "gun": 29},
+    {"no": 12, "ad": "Tayfa Başı", "aciklama": "Gemide düzeni sen kuruyorsun; alışkanlıkların güçleniyor.", "puan": 1360, "gun": 34},
+    {"no": 13, "ad": "Deniz Haritacısı", "aciklama": "Geçtiğin denizleri haritaya işliyorsun.", "puan": 1560, "gun": 39},
+    {"no": 14, "ad": "Akıntı Ustası", "aciklama": "Akıntıyı okuyup ondan yararlanmayı biliyorsun.", "puan": 1800, "gun": 45},
+    {"no": 15, "ad": "Yıldız Okuyucu", "aciklama": "Gece yönünü yıldızlardan buluyorsun; Açık Deniz’in son seviyesi.", "puan": 2040, "gun": 51},
+    {"no": 16, "ad": "Okyanus Kâşifi", "aciklama": "Okyanustasın; sabırla sürdürülen uzun bir yolculuk.", "puan": 2280, "gun": 57},
+    {"no": 17, "ad": "Fener Bekçisi", "aciklama": "Fenerin ışığını yakıyorsun; yolunu kendin aydınlatıyorsun.", "puan": 2520, "gun": 63},
+    {"no": 18, "ad": "Ufuk Yolcusu", "aciklama": "Ufka doğru adım adım ilerliyorsun.", "puan": 2800, "gun": 70},
+    {"no": 19, "ad": "Usta Denizci", "aciklama": "Deneyimin her çalışmanda görünüyor.", "puan": 3080, "gun": 77},
+    {"no": 20, "ad": "Bilge Kaptan", "aciklama": "Bütün denizleri geçtin; şimdi sırada Kaptan Yıldızları var.", "puan": 3400, "gun": 85}
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "surum": 1,
+  "aciklama": "Göz egzersizlerinin ayarları (S36e; S39: Kaç Tane?; S39b: Say Bakalım, hız simge/sn; S40: Fener Gözü, harf havuzu ve iki eksenli merdiven). Her oyunda genel değerler ve basamak (seviye) ayarları. Süreler ms. Flaş süreleri kare süresi (60 Hz’te en az 3 kare, 50 ms) ve parlama kuralına (saniyede en çok 3) göre denetlenir. Sınıfa göre farklar data/sinif-bantlari.json’daki bantlarla bu değerlerin üstüne yazılır (göz molasının bandı yok). Dosya yoksa ya da hatalıysa oyunlar kod içindeki varsayılanlarla çalışır (js/engine/goz-ayarlari.js). Alanların açıklaması yönetim panelinde.",
+  "egzersizler": {
+    "schulte": {
+      "basamaklar": [
+        {
+          "boyut": 3
+        },
+        {
+          "boyut": 4
+        },
+        {
+          "boyut": 5
+        },
+        {
+          "boyut": 6
+        },
+        {
+          "boyut": 7
+        }
+      ]
+    },
+    "nesne-takibi": {
+      "molaSn": 15,
+      "basamaklar": [
+        {
+          "turMs": 7000,
+          "isaretMs": 1800,
+          "araMin": 4500,
+          "araMax": 8500
+        },
+        {
+          "turMs": 5000,
+          "isaretMs": 1500,
+          "araMin": 4000,
+          "araMax": 8000
+        },
+        {
+          "turMs": 3600,
+          "isaretMs": 1300,
+          "araMin": 3500,
+          "araMax": 7000
+        }
+      ]
+    },
+    "satir-ritmi": {
+      "deneme": 3,
+      "basamaklar": [
+        {
+          "satir": 4,
+          "nokta": 4,
+          "vurusMs": 750,
+          "yildiz": [
+            1,
+            2
+          ]
+        },
+        {
+          "satir": 5,
+          "nokta": 5,
+          "vurusMs": 600,
+          "yildiz": [
+            0,
+            3
+          ]
+        },
+        {
+          "satir": 6,
+          "nokta": 6,
+          "vurusMs": 480,
+          "yildiz": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    "periferik-flas": {
+      "deneme": 14,
+      "basamaklar": [
+        {
+          "uzaklik": 0.35,
+          "yon": 4,
+          "basamak": 2,
+          "harf": [
+            3,
+            4
+          ],
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        },
+        {
+          "uzaklik": 0.6,
+          "yon": 8,
+          "basamak": 3,
+          "harf": [
+            4,
+            5
+          ],
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        },
+        {
+          "uzaklik": 0.85,
+          "yon": 8,
+          "basamak": 4,
+          "harf": [
+            5,
+            6
+          ],
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        }
+      ]
+    },
+    "grup-flasi": {
+      "deneme": 12,
+      "basamaklar": [
+        {
+          "kelime": 2,
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 500
+          }
+        },
+        {
+          "kelime": 3,
+          "sure": {
+            "baslangic": 500,
+            "en": 150,
+            "enCok": 600
+          }
+        },
+        {
+          "kelime": 4,
+          "sure": {
+            "baslangic": 600,
+            "en": 200,
+            "enCok": 700
+          }
+        }
+      ]
+    },
+    "kelime-piramidi": {
+      "deneme": 12,
+      "basamaklar": [
+        {
+          "satir": 3,
+          "sureMs": 1500,
+          "yan": [
+            2,
+            4
+          ],
+          "benzer": false
+        },
+        {
+          "satir": 4,
+          "sureMs": 1100,
+          "yan": [
+            2,
+            4
+          ],
+          "benzer": false
+        },
+        {
+          "satir": 4,
+          "sureMs": 750,
+          "yan": [
+            3,
+            5
+          ],
+          "benzer": true
+        }
+      ]
+    },
+    "sekilli-metin": {
+      "enAzKelime": 120,
+      "enCokKelime": 180,
+      "basamaklar": [
+        {
+          "genislik": 16
+        },
+        {
+          "genislik": 24
+        },
+        {
+          "genislik": 32
+        }
+      ]
+    },
+    "fark-bul": {
+      "deneme": 3,
+      "basamaklar": [
+        {
+          "nesne": 9,
+          "fark": [
+            3,
+            4
+          ],
+          "boyut": [
+            36,
+            46
+          ],
+          "turler": [
+            "yok",
+            "sekil",
+            "boyut"
+          ]
+        },
+        {
+          "nesne": 13,
+          "fark": [
+            4,
+            6
+          ],
+          "boyut": [
+            30,
+            40
+          ],
+          "turler": [
+            "yok",
+            "renk",
+            "sekil",
+            "boyut",
+            "don"
+          ]
+        },
+        {
+          "nesne": 17,
+          "fark": [
+            6,
+            8
+          ],
+          "boyut": [
+            26,
+            36
+          ],
+          "turler": [
+            "yok",
+            "renk",
+            "sekil",
+            "boyut",
+            "don",
+            "kay"
+          ]
+        }
+      ]
+    },
+    "gorsel-arama": {
+      "deneme": 12,
+      "basamaklar": [
+        {
+          "oge": 12,
+          "sutun": 4,
+          "tur": "belirgin"
+        },
+        {
+          "oge": 20,
+          "sutun": 5,
+          "tur": "renk"
+        },
+        {
+          "oge": 30,
+          "sutun": 6,
+          "tur": "karisik"
+        },
+        {
+          "oge": 42,
+          "sutun": 7,
+          "tur": "karisik-don"
+        }
+      ]
+    },
+    "simge-esle": {
+      "sureSn": 60,
+      "basamaklar": [
+        {
+          "simge": 4,
+          "karistirHer": 0
+        },
+        {
+          "simge": 6,
+          "karistirHer": 0
+        },
+        {
+          "simge": 8,
+          "karistirHer": 0
+        },
+        {
+          "simge": 8,
+          "karistirHer": 8
+        }
+      ]
+    },
+    "ayna-dondur": {
+      "deneme": 12,
+      "basamaklar": [
+        {
+          "hucre": 5,
+          "acilar": [
+            0,
+            90,
+            270
+          ],
+          "isaret": true
+        },
+        {
+          "hucre": 5,
+          "acilar": [
+            90,
+            180,
+            270
+          ],
+          "isaret": false
+        },
+        {
+          "hucre": 6,
+          "acilar": [
+            45,
+            90,
+            135,
+            180,
+            225,
+            270,
+            315
+          ],
+          "isaret": false
+        }
+      ]
+    },
+    "kac-tane": {
+      "deneme": 10,
+      "basamaklar": [
+        {
+          "desen": "zar",
+          "sayi": [
+            1,
+            5
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        },
+        {
+          "desen": "grup",
+          "sayi": [
+            4,
+            10
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        },
+        {
+          "desen": "daginik",
+          "sayi": [
+            4,
+            10
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        },
+        {
+          "desen": "secici",
+          "sayi": [
+            4,
+            10
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        },
+        {
+          "desen": "dizi",
+          "sayi": [
+            6,
+            24
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        },
+        {
+          "desen": "tahmin",
+          "sayi": [
+            20,
+            60
+          ],
+          "sure": {
+            "baslangic": 2000,
+            "en": 300,
+            "enCok": 2500
+          }
+        }
+      ]
+    },
+    "say-bakalim": {
+      "deneme": 8,
+      "baslangicHiz": 3,
+      "basamaklar": [
+        {
+          "uzaklik": [
+            0,
+            0.35
+          ],
+          "celdiriciTur": 3,
+          "hedef": [
+            3,
+            6
+          ],
+          "hiz": {
+            "baslangic": 3,
+            "en": 2,
+            "enCok": 10
+          },
+          "gorunme": 0.6
+        },
+        {
+          "uzaklik": [
+            0.35,
+            0.7
+          ],
+          "celdiriciTur": 4,
+          "hedef": [
+            4,
+            8
+          ],
+          "hiz": {
+            "baslangic": 3,
+            "en": 2,
+            "enCok": 10
+          },
+          "gorunme": 0.6
+        },
+        {
+          "uzaklik": [
+            0.7,
+            1
+          ],
+          "celdiriciTur": 5,
+          "hedef": [
+            5,
+            10
+          ],
+          "hiz": {
+            "baslangic": 3,
+            "en": 2,
+            "enCok": 10
+          },
+          "gorunme": 0.6
+        }
+      ]
+    },
+    "fener-gozu": {
+      "deneme": 16,
+      "halka": [
+        0.45,
+        0.65
+      ],
+      "basamaklar": [
+        {
+          "oge": "uclu",
+          "yon": "yatay",
+          "uzaklik": [
+            0.2,
+            0.5
+          ],
+          "havuz": "kolay",
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        },
+        {
+          "oge": "uclu",
+          "yon": "dikey",
+          "uzaklik": [
+            0.2,
+            0.55
+          ],
+          "havuz": "kolay",
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        },
+        {
+          "oge": "uclu",
+          "yon": "capraz",
+          "uzaklik": [
+            0.25,
+            0.7
+          ],
+          "havuz": "orta",
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        },
+        {
+          "oge": "uclu",
+          "yon": "sekiz",
+          "uzaklik": [
+            0.3,
+            0.85
+          ],
+          "havuz": "karisan",
+          "sure": {
+            "baslangic": 400,
+            "en": 100,
+            "enCok": 400
+          }
+        }
+      ]
+    },
+    "goz-molasi": {
+      "basamaklar": [
+        {
+          "secimSn": 6,
+          "uzakSn": 20,
+          "kirpSn": 8
+        }
+      ]
+    }
+  }
+}

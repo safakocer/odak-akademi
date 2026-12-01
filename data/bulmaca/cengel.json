@@ -1,0 +1,291 @@
+{
+  "surum": 1,
+  "aciklama": "Mini Çengel bulmacaları (S55c). Her bulmaca elle hazırlanır ve elle denetlenir; uygulama otomatik çengel üretmez. Alanlar: id (a-z0-9-, tekil), sinif [en, enCok] (2-8), olcu (5 ya da 7; 2-3. sınıfı kapsayan bulmaca yalnız 5), baslik (isteğe bağlı tema, 2-30 karakter), izgara (olcu kadar satır; her satır olcu kadar kare: Türkçe büyük harf (tr-TR: İ, I) ya da # kapalı kare), ipuclari [{ yon: yatay|dikey, no, tanim (3-80 karakter, cevabı içermez), cevap (büyük harf) }]. Numaralar ızgaradan çıkar: soldan sağa, yukarıdan aşağı, 2+ harfli yatay ya da dikey kelimenin başladığı kare numara alır. Her kelimenin bir ipucu olur; cevap uzunluğu kare sayısına, kesişen karelerde iki cevabın harfi birbirine ve ızgaraya eşittir. Kurala uymayan bulmaca uygulamada atılır (konsolda uyarı); kesin kural js/modules/bulmaca/mini-cengel-veri.js bulmacaHatalari, testler tests.html 41.",
+  "bulmacalar": [
+    {
+      "id": "c-hayvanlar", "sinif": [2, 4], "olcu": 5, "baslik": "Hayvanlar",
+      "izgara": [
+        "##B##",
+        "##AYI",
+        "##L##",
+        "ARI##",
+        "T#KUŞ"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 2, "tanim": "Kışın mağarada uzun uyku uyuyan iri hayvan", "cevap": "AYI" },
+        { "yon": "yatay", "no": 3, "tanim": "Çiçekten çiçeğe konup bal yapan böcek", "cevap": "ARI" },
+        { "yon": "yatay", "no": 4, "tanim": "Kanatlarıyla uçan, cıvıldayan hayvan", "cevap": "KUŞ" },
+        { "yon": "dikey", "no": 1, "tanim": "Suda yaşar, yüzgeçleriyle yüzer", "cevap": "BALIK" },
+        { "yon": "dikey", "no": 3, "tanim": "Üstüne binilen, kişneyen hayvan", "cevap": "AT" }
+      ]
+    },
+    {
+      "id": "c-meyveler", "sinif": [2, 4], "olcu": 5, "baslik": "Meyveler",
+      "izgara": [
+        "İ#A##",
+        "NAR#Ü",
+        "C#MUZ",
+        "İ#U#Ü",
+        "R#T#M"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 3, "tanim": "İçi kırmızı tanelerle dolu meyve", "cevap": "NAR" },
+        { "yon": "yatay", "no": 5, "tanim": "Sarı kabuklu, uzun ve eğri meyve", "cevap": "MUZ" },
+        { "yon": "dikey", "no": 1, "tanim": "İçi minik çekirdeklerle dolu yumuşak meyve", "cevap": "İNCİR" },
+        { "yon": "dikey", "no": 2, "tanim": "Altı geniş, üstü dar, sulu meyve", "cevap": "ARMUT" },
+        { "yon": "dikey", "no": 4, "tanim": "Salkım salkım asmada yetişen meyve", "cevap": "ÜZÜM" }
+      ]
+    },
+    {
+      "id": "c-okulda", "sinif": [2, 4], "olcu": 5, "baslik": "Okulda",
+      "izgara": [
+        "#M##T",
+        "ÇANTA",
+        "#K##H",
+        "#A##T",
+        "#SIRA"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 3, "tanim": "Kitaplarımızı içine koyup taşırız", "cevap": "ÇANTA" },
+        { "yon": "yatay", "no": 4, "tanim": "Sınıfta üstüne oturduğumuz yer", "cevap": "SIRA" },
+        { "yon": "dikey", "no": 1, "tanim": "Kâğıdı keser", "cevap": "MAKAS" },
+        { "yon": "dikey", "no": 2, "tanim": "Sınıfın önündeki büyük yazı yüzeyi", "cevap": "TAHTA" }
+      ]
+    },
+    {
+      "id": "c-doga", "sinif": [2, 4], "olcu": 5, "baslik": "Doğada",
+      "izgara": [
+        "##G##",
+        "##Ö##",
+        "BULUT",
+        "####A",
+        "GÜNEŞ"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 2, "tanim": "Gökyüzünde süzülen beyaz yığın", "cevap": "BULUT" },
+        { "yon": "yatay", "no": 4, "tanim": "Gündüz bize ışık ve sıcaklık verir", "cevap": "GÜNEŞ" },
+        { "yon": "dikey", "no": 1, "tanim": "Çevresi karayla sarılı durgun su", "cevap": "GÖL" },
+        { "yon": "dikey", "no": 3, "tanim": "Sert ve ağır doğa parçası", "cevap": "TAŞ" }
+      ]
+    },
+    {
+      "id": "c-sofrada", "sinif": [2, 4], "olcu": 5, "baslik": "Sofrada",
+      "izgara": [
+        "SÜT#P",
+        "İ#A#İ",
+        "M#BAL",
+        "İ#A#A",
+        "T#K#V"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "İnekten sağılan beyaz içecek", "cevap": "SÜT" },
+        { "yon": "yatay", "no": 4, "tanim": "Arıların yaptığı tatlı yiyecek", "cevap": "BAL" },
+        { "yon": "dikey", "no": 1, "tanim": "Susamlı, halka biçimli yiyecek", "cevap": "SİMİT" },
+        { "yon": "dikey", "no": 2, "tanim": "Yemeği içine koyduğumuz kap", "cevap": "TABAK" },
+        { "yon": "dikey", "no": 3, "tanim": "Pirinçten yapılan yemek", "cevap": "PİLAV" }
+      ]
+    },
+    {
+      "id": "c-vucut", "sinif": [2, 4], "olcu": 5, "baslik": "Vücudumuz ve giysiler",
+      "izgara": [
+        "#S##K",
+        "ŞAPKA",
+        "#Ç##Z",
+        "##E#A",
+        "KULAK"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 3, "tanim": "Başa giyilir, güneşten korur", "cevap": "ŞAPKA" },
+        { "yon": "yatay", "no": 5, "tanim": "Sesleri onunla duyarız", "cevap": "KULAK" },
+        { "yon": "dikey", "no": 1, "tanim": "Başımızda uzar, tarakla taranır", "cevap": "SAÇ" },
+        { "yon": "dikey", "no": 2, "tanim": "Kışın giyilen yün giysi", "cevap": "KAZAK" },
+        { "yon": "dikey", "no": 4, "tanim": "Beş parmağı olan organ", "cevap": "EL" }
+      ]
+    },
+    {
+      "id": "c-tasitlar", "sinif": [4, 8], "olcu": 5, "baslik": "Taşıtlar",
+      "izgara": [
+        "R#V#K",
+        "ARABA",
+        "Y#P#Y",
+        "##U#I",
+        "DURAK"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 4, "tanim": "Dört tekerlekli taşıt", "cevap": "ARABA" },
+        { "yon": "yatay", "no": 5, "tanim": "Otobüsün yolcu aldığı yer", "cevap": "DURAK" },
+        { "yon": "dikey", "no": 1, "tanim": "Trenin üzerinde kaydığı demir", "cevap": "RAY" },
+        { "yon": "dikey", "no": 2, "tanim": "İki kıyı arasında yolcu taşıyan gemi", "cevap": "VAPUR" },
+        { "yon": "dikey", "no": 3, "tanim": "Kürekle yürütülen küçük tekne", "cevap": "KAYIK" }
+      ]
+    },
+    {
+      "id": "c-muzik", "sinif": [4, 8], "olcu": 5, "baslik": "Müzik",
+      "izgara": [
+        "EZGİ#",
+        "##İ#N",
+        "S#T#O",
+        "A#A#T",
+        "ZURNA"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "Seslerin uyumlu dizilişi", "cevap": "EZGİ" },
+        { "yon": "yatay", "no": 5, "tanim": "Davulla birlikte çalınan, üflemeli çalgı", "cevap": "ZURNA" },
+        { "yon": "dikey", "no": 2, "tanim": "Telleri parmakla çalınan çalgı", "cevap": "GİTAR" },
+        { "yon": "dikey", "no": 3, "tanim": "Müzikteki seslerin yazı işareti", "cevap": "NOTA" },
+        { "yon": "dikey", "no": 4, "tanim": "Bağlama gibi telli çalgıların ortak adı", "cevap": "SAZ" }
+      ]
+    },
+    {
+      "id": "c-anlam", "sinif": [4, 8], "olcu": 5, "baslik": "Eş ve zıt anlam",
+      "izgara": [
+        "İLERİ",
+        "Ç###R",
+        "#ESKİ",
+        "##O##",
+        "YANIT"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "“Geri” sözcüğünün zıt anlamlısı", "cevap": "İLERİ" },
+        { "yon": "yatay", "no": 3, "tanim": "“Yeni” sözcüğünün zıt anlamlısı", "cevap": "ESKİ" },
+        { "yon": "yatay", "no": 5, "tanim": "“Cevap” sözcüğünün eş anlamlısı", "cevap": "YANIT" },
+        { "yon": "dikey", "no": 1, "tanim": "“Dış” sözcüğünün zıt anlamlısı", "cevap": "İÇ" },
+        { "yon": "dikey", "no": 2, "tanim": "“Ufak” sözcüğünün zıt anlamlısı", "cevap": "İRİ" },
+        { "yon": "dikey", "no": 4, "tanim": "“İlk” sözcüğünün zıt anlamlısı", "cevap": "SON" }
+      ]
+    },
+    {
+      "id": "c-bilim", "sinif": [4, 6], "olcu": 7, "baslik": "Doğa ve bilim",
+      "izgara": [
+        "YILDIZ#",
+        "A###Ş##",
+        "P#ISI##",
+        "R###KÖK",
+        "AY#S##A",
+        "K#NEHİR",
+        "###S###"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "Geceleri gökte parlayan uzak ışık kaynağı", "cevap": "YILDIZ" },
+        { "yon": "yatay", "no": 3, "tanim": "Sobanın odaya yaydığı sıcaklık", "cevap": "ISI" },
+        { "yon": "yatay", "no": 4, "tanim": "Bitkinin toprak altındaki bölümü", "cevap": "KÖK" },
+        { "yon": "yatay", "no": 6, "tanim": "Dünya’nın çevresinde dolanan uydu", "cevap": "AY" },
+        { "yon": "yatay", "no": 8, "tanim": "Denize ya da göle akan büyük akarsu", "cevap": "NEHİR" },
+        { "yon": "dikey", "no": 1, "tanim": "Dallarda yeşerir, sonbaharda sararır", "cevap": "YAPRAK" },
+        { "yon": "dikey", "no": 2, "tanim": "Karanlığı aydınlatan şey", "cevap": "IŞIK" },
+        { "yon": "dikey", "no": 5, "tanim": "Kışın gökten yağan beyaz taneler", "cevap": "KAR" },
+        { "yon": "dikey", "no": 7, "tanim": "Titreşimle yayılan, kulakla duyulan şey", "cevap": "SES" }
+      ]
+    },
+    {
+      "id": "c-deniz", "sinif": [4, 6], "olcu": 7, "baslik": "Deniz ve kıyı",
+      "izgara": [
+        "######K",
+        "BALIKÇI",
+        "##İ#Ü#Y",
+        "Ç#MARTI",
+        "ADA#E##",
+        "P#N#KUM",
+        "AĞ#####"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 2, "tanim": "Balık tutarak geçimini sağlayan kişi", "cevap": "BALIKÇI" },
+        { "yon": "yatay", "no": 6, "tanim": "Kıyıda uçan, beyaz deniz kuşu", "cevap": "MARTI" },
+        { "yon": "yatay", "no": 7, "tanim": "Dört yanı suyla çevrili kara parçası", "cevap": "ADA" },
+        { "yon": "yatay", "no": 8, "tanim": "Kıyıdaki ince, sarı taneler", "cevap": "KUM" },
+        { "yon": "yatay", "no": 9, "tanim": "Balık tutmak için düğümlerle örülmüş örtü", "cevap": "AĞ" },
+        { "yon": "dikey", "no": 1, "tanim": "Denizle karanın birleştiği yer", "cevap": "KIYI" },
+        { "yon": "dikey", "no": 3, "tanim": "Gemilerin yanaşıp yük indirdiği yer", "cevap": "LİMAN" },
+        { "yon": "dikey", "no": 4, "tanim": "Kayığı suda ilerletmek için çekilir", "cevap": "KÜREK" },
+        { "yon": "dikey", "no": 5, "tanim": "Gemiyi bulunduğu yerde tutan ağır demir", "cevap": "ÇAPA" }
+      ]
+    },
+    {
+      "id": "c-oyun", "sinif": [4, 6], "olcu": 7, "baslik": "Oyun ve spor",
+      "izgara": [
+        "######S",
+        "###SAHA",
+        "O#İP##T",
+        "Y##O##R",
+        "UÇURTMA",
+        "N###O#N",
+        "##TOPAÇ"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 2, "tanim": "Maçın oynandığı alan", "cevap": "SAHA" },
+        { "yon": "yatay", "no": 4, "tanim": "İki ucundan sallanıp üstünden atlanan şerit", "cevap": "İP" },
+        { "yon": "yatay", "no": 5, "tanim": "Rüzgârda ipiyle uçurulan oyuncak", "cevap": "UÇURTMA" },
+        { "yon": "yatay", "no": 7, "tanim": "İpiyle döndürülen oyuncak", "cevap": "TOPAÇ" },
+        { "yon": "dikey", "no": 1, "tanim": "Şah, vezir ve atla oynanan masa oyunu", "cevap": "SATRANÇ" },
+        { "yon": "dikey", "no": 2, "tanim": "Bedeni güçlendiren hareketli etkinlik", "cevap": "SPOR" },
+        { "yon": "dikey", "no": 3, "tanim": "Eğlenmek için yapılan etkinlik", "cevap": "OYUN" },
+        { "yon": "dikey", "no": 6, "tanim": "Futbolda ve voleybolda kullanılan yuvarlak araç", "cevap": "TOP" }
+      ]
+    },
+    {
+      "id": "c-dil", "sinif": [5, 8], "olcu": 7, "baslik": "Dil ve edebiyat",
+      "izgara": [
+        "YAZAR##",
+        "###T#EK",
+        "MASAL#A",
+        "E##S##F",
+        "T#SÖZ#İ",
+        "İ##Z##Y",
+        "N#CÜMLE"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "Kitap ya da yazı yazan kişi", "cevap": "YAZAR" },
+        { "yon": "yatay", "no": 3, "tanim": "Sözcüğün köküne gelip yeni anlam ya da görev katan parça", "cevap": "EK" },
+        { "yon": "yatay", "no": 5, "tanim": "“Bir varmış, bir yokmuş” diye başlayan anlatı", "cevap": "MASAL" },
+        { "yon": "yatay", "no": 6, "tanim": "Ağızdan çıkan anlamlı kelime ya da kelimeler", "cevap": "SÖZ" },
+        { "yon": "yatay", "no": 7, "tanim": "Bir yargı bildiren söz dizisi", "cevap": "CÜMLE" },
+        { "yon": "dikey", "no": 2, "tanim": "Atalarımızdan kalan, öğüt veren kısa söz", "cevap": "ATASÖZÜ" },
+        { "yon": "dikey", "no": 4, "tanim": "Dize sonlarındaki ses benzerliği", "cevap": "KAFİYE" },
+        { "yon": "dikey", "no": 5, "tanim": "Okunmak üzere yazılmış bütün yazı", "cevap": "METİN" }
+      ]
+    },
+    {
+      "id": "c-cografya", "sinif": [5, 8], "olcu": 7, "baslik": "Yeryüzü",
+      "izgara": [
+        "OVA##Ç#",
+        "K##H#Ö#",
+        "Y#YAYLA",
+        "A##R##D",
+        "NEHİR#A",
+        "U##T###",
+        "S#VADİ#"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "Alçakta kalan düz ve geniş arazi", "cevap": "OVA" },
+        { "yon": "yatay", "no": 4, "tanim": "Yüksekteki düzlük; yazın çıkılan yer", "cevap": "YAYLA" },
+        { "yon": "yatay", "no": 6, "tanim": "Denize ya da göle dökülen büyük akarsu", "cevap": "NEHİR" },
+        { "yon": "yatay", "no": 7, "tanim": "İki dağ arasındaki uzun çukur alan", "cevap": "VADİ" },
+        { "yon": "dikey", "no": 1, "tanim": "Kıtaları birbirinden ayıran çok büyük su kütlesi", "cevap": "OKYANUS" },
+        { "yon": "dikey", "no": 2, "tanim": "Çok az yağış alan, kumluk geniş alan", "cevap": "ÇÖL" },
+        { "yon": "dikey", "no": 3, "tanim": "Yeryüzünü küçülterek gösteren çizim", "cevap": "HARİTA" },
+        { "yon": "dikey", "no": 5, "tanim": "Dört yanı suyla çevrili kara parçası", "cevap": "ADA" }
+      ]
+    },
+    {
+      "id": "c-sozcuk", "sinif": [5, 8], "olcu": 7, "baslik": "Sözcük avı",
+      "izgara": [
+        "ÖZGÜR##",
+        "Ğ####M#",
+        "R#S##E#",
+        "E#EMEK#",
+        "N#V##T#",
+        "C#GÜZEL",
+        "İYİ##P#"
+      ],
+      "ipuclari": [
+        { "yon": "yatay", "no": 1, "tanim": "“Hür” sözcüğünün eş anlamlısı", "cevap": "ÖZGÜR" },
+        { "yon": "yatay", "no": 4, "tanim": "Bir iş için harcanan çaba", "cevap": "EMEK" },
+        { "yon": "yatay", "no": 5, "tanim": "“Çirkin” sözcüğünün zıt anlamlısı", "cevap": "GÜZEL" },
+        { "yon": "yatay", "no": 6, "tanim": "“Kötü” sözcüğünün zıt anlamlısı", "cevap": "İYİ" },
+        { "yon": "dikey", "no": 1, "tanim": "Okula giden, ders çalışan kişi", "cevap": "ÖĞRENCİ" },
+        { "yon": "dikey", "no": 2, "tanim": "“Okul” sözcüğünün eski dildeki eş anlamlısı", "cevap": "MEKTEP" },
+        { "yon": "dikey", "no": 3, "tanim": "İnsanı birine ya da bir şeye bağlayan duygu", "cevap": "SEVGİ" }
+      ]
+    }
+  ]
+}

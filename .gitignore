@@ -1,0 +1,16 @@
+# Yönetim panelinin aldığı yedekler (zaten ayrı kopya)
+yonetim-yedek/
+
+# Geliştirme dosyaları: bilgisayarda yerinde durur, GitHub'a gitmez (S57-d4 kullanıcı kararı)
+yonetim/
+tests.html
+components.html
+*.md
+
+# Claude Code ayarları
+.claude/
+
+# İşletim sistemi artıkları
+Thumbs.db
+desktop.ini
+.DS_Store

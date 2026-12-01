@@ -1,0 +1,305 @@
+{
+  "surum": 1,
+  "aciklama": "S36h: Fener’in ana sayfa mesajları, ipuçları, seviye testi karşılaştırma, kurs bitişi ve kurs karnesi metinleri (kademeye göre). Yönetim panelinin Fener sekmesinden düzenlenir. Şablon yerleri ({n}, {kalan}…) yalnız ilgili listede kullanılır. Yazılmayan yer kod içi metinden gelir; dosya hatalıysa uygulama kod içi metinlerle sürer.",
+  "kademeler": {
+    "ortaokul": {
+      "mesajlar": {
+        "profilYok": [
+          "Merhaba, ben Fener! Bir profil oluşturunca kısa çalışmalarla başlayabiliriz."
+        ],
+        "uzun": [
+          "Bugün epey çalıştın. Şimdi dinlenme zamanı; yarın yine buradayım.",
+          "Bugün çok emek verdin. Biraz oyna, biraz dinlen; yarın devam ederiz.",
+          "Bugünlük yeter. Dinlenmek de öğrenmenin bir parçası."
+        ],
+        "gece": [
+          "Saat epey ilerledi. Ben de uykuya hazırlanıyorum; yarın görüşürüz!",
+          "Gece oldu. İyi bir uyku, yarına hazır olmanın güzel bir yolu.",
+          "Yıldızlar çıktı! Bugünlük dinlenelim, yarın yeni bir tur yaparız."
+        ],
+        "rozet": [
+          "Bugün yeni rozet kazandın: {rozet}! İlerleme sayfasında seni bekliyor.",
+          "Işığım senin için parlıyor! Yeni rozetin: {rozet}.",
+          "Yeni rozet: {rozet}. Emeğinin karşılığını aldın!"
+        ],
+        "seviye": [
+          "Bugün seviye atladın! Artık Seviye {seviye}: {unvan}.",
+          "Yeni seviye, yeni unvan: {unvan}! Tebrikler.",
+          "Seviye {seviye} oldun. Adım adım ilerliyorsun!"
+        ],
+        "hedef": [
+          "Bugünkü hedefin tamam! İstersen dinlen, istersen kısa bir tur daha yap.",
+          "Hedef tamam! Bugünlük yeter diyebilirsin.",
+          "Günlük hedefine ulaştın. Kendinle gurur duyabilirsin!"
+        ],
+        "seri": [
+          "{n} gündür buradasın. Bu güzel bir alışkanlık!",
+          "{n} günlük seri! Her gün küçük bir adım, uzun bir yol.",
+          "Serin {n} güne ulaştı. Işığım bugün daha da parlak!"
+        ],
+        "yeni": [
+          "Hoş geldin! Ben Fener. İlk kısa turunu birlikte yapalım mı?",
+          "Burada yeni misin? Merak ettiğin bir egzersizi seç; ben yanındayım.",
+          "İlk adım en güzeli! Birkaç dakikalık bir tur yeter."
+        ],
+        "donus": [
+          "Tekrar hoş geldin! Kısa bir egzersizle ısınalım mı?",
+          "Aa, sen geldin! Kaldığımız yerden yavaşça devam edelim.",
+          "Seni görmek ne güzel! Bugün küçük bir turla başlayabiliriz."
+        ],
+        "kurs": [
+          "Akıllı Kurs’ta bugünkü dersin seni bekliyor.",
+          "Kursta yeni bir gün! Bugünkü dersler kısa ve eğlenceli.",
+          "Bugünkü kurs dersini birlikte yapalım mı?"
+        ],
+        "tekrar": [
+          "Tekrar zamanı gelen kart sayısı: {n}. Hatırlıyor musun bakalım?",
+          "Tekrar Kartları’nda seni bekleyen kart sayısı: {n}.",
+          "Bugün tekrar edilecek {n} kart var. Tekrar etmek, öğrendiklerini aklında tutar."
+        ],
+        "final": [
+          "Final testin hazır! Ne kadar ilerlediğini birlikte görelim mi?",
+          "Seviye testini yeniden çözme zamanı. Kendi gelişimini görmek ister misin?"
+        ],
+        "seviyeYakin": [
+          "Bir sonraki seviyeye {kalan} XP kaldı!",
+          "Seviye {sonraki} çok yakın: yalnızca {kalan} XP."
+        ],
+        "hedefYakin": [
+          "Neredeyse tamam! Hedefe {kalan} dakika kaldı.",
+          "Az kaldı: {kalan} dakika daha ve bugünkü hedefin tamam."
+        ],
+        "calisti": [
+          "Güzel gidiyorsun. Hedefe {kalan} dakika kaldı; kısa bir tur yeter.",
+          "Bugün başladın bile! Hedefe {kalan} dakika kaldı.",
+          "Her tur bir adım. Hedefe {kalan} dakika kaldı."
+        ],
+        "test": [
+          "Seviye testini henüz çözmedin. Nereden başlayacağımızı görmek için iyi bir yol!",
+          "Seviye testi, Akıllı Kurs’u sana göre ayarlar. Denemek ister misin?"
+        ],
+        "sabah": [
+          "Günaydın! Bugün ne öğreneceğiz?",
+          "Günaydın! Güne kısa bir egzersizle başlamaya ne dersin?",
+          "Günaydın! Merak ettiğin bir egzersizi seç; ben buradayım."
+        ],
+        "ogle": [
+          "Bugün hangi alanı deneyelim? Kısa bir çalışma yeter.",
+          "Henüz başlamadık. Birkaç dakikalık bir tur güzel bir başlangıç olur.",
+          "Bir sonraki hedefin: bugünün ilk turunu tamamlamak.",
+          "Merak ettiğin bir egzersizi seç; ben buradayım."
+        ],
+        "aksam": [
+          "İyi akşamlar! Kısa bir tur bugün için yeter.",
+          "Akşam oldu. Bugün hangi alanı deneyelim?",
+          "İyi akşamlar! Birkaç dakikalık bir egzersizle günü tamamlayalım mı?"
+        ]
+      },
+      "ipuclari": [
+        "Okumadan önce başlığa ve resimlere bak; metnin neyle ilgili olduğunu tahmin et.",
+        "Bir paragrafı bitirince kendine “Burada ne anlatıldı?” diye sor.",
+        "Hızlı okumak tek hedef değil; anlayarak okuduğun hız en iyi hızdır.",
+        "Yeni öğrendiğin bir şeyi birine anlatmak, onu hatırlamana yardım eder.",
+        "Kısa çalışıp kısa mola vermek, dikkatini toplamayı kolaylaştırabilir.",
+        "Bilmediğin bir kelimenin anlamını önce cümleden tahmin et, sonra sözlüğe bak.",
+        "Bir bilgiyi birkaç gün arayla tekrar etmek, onu daha kalıcı yapar.",
+        "Çalışırken telefonu uzağa bırakmak dikkatini korumana yardım eder.",
+        "Bir konuyu okuduktan sonra kitabı kapat ve hatırladıklarını yaz.",
+        "Uzun bir listeyi hatırlamak için öğeleri küçük gruplara ayır.",
+        "Gözlerin yorulunca birkaç saniye uzağa bak. Göz Molası egzersizi de var!",
+        "Hata, öğrenmenin parçası. “Henüz” olmadı; sonraki turda yeniden dene.",
+        "Okuduğun metni kendi cümlelerinle bir iki cümlede özetlemeyi dene.",
+        "Çalışmaya başlamadan önce masanda yalnızca gerekenleri bırak.",
+        "Hikâye okurken “Sonra ne olacak?” diye tahmin etmek okumayı daha eğlenceli yapar.",
+        "Zor bir metni ikinci kez okumak, onu daha akıcı okumana yardım eder.",
+        "Kendini başkalarıyla değil, dünkü kendinle karşılaştır.",
+        "Tablo ve grafiklerde önce başlığa ve eksenlerdeki yazılara bak.",
+        "Bir şeyi zihninde resim gibi canlandırmak, onu hatırlamayı kolaylaştırır.",
+        "İyi bir uyku, ertesi gün derse hazır olmana yardım eder."
+      ],
+      "karsilastirma": {
+        "gelisti": [
+          "En çok ilerlediğin alan: {alan}. Emeğinin izi burada!",
+          "Işığım senin için parlıyor! En büyük adımın: {alan}.",
+          "Belirgin bir ilerleme var: {alan}. Çalışman karşılığını buldu."
+        ],
+        "benzer": [
+          "Sonuçların başlangıca yakın. Düzenli kısa çalışmalar farkı zamanla gösterir.",
+          "Yerini korudun. Bir sonraki hedefini birlikte seçelim mi?"
+        ],
+        "henuz": [
+          "Bu ölçüm henüz istediğin gibi çıkmadı. Tek test her şeyi anlatmaz; sıradaki hedefe bak.",
+          "Bazı günler sonuçlar düşük çıkabilir. Kısa ve düzenli çalışmak iyi bir sonraki adım."
+        ]
+      },
+      "kursBitis": [
+        "21 günü tamamladın! Bu yolu adım adım sen yürüdün; tebrikler.",
+        "Limana vardın! 21 gün boyunca kendine zaman ayırdın.",
+        "Kurs tamam! Düzenli çalışmanın izini karnende görebilirsin."
+      ],
+      "karne": {
+        "gelisti": [
+          "İlk günle bugünü yan yana koyunca ilerlemen görünüyor: {n} çalışmada artış var.",
+          "Karnende {n} çalışma ilk gününden ileride. Emeğinin izi burada!"
+        ],
+        "surdu": [
+          "Sonuçların ilk gününe yakın. Düzenli kısa çalışmalar farkı zamanla gösterir.",
+          "Yerini korudun. Tek bir sonuç her şeyi anlatmaz; genel yöne bak."
+        ],
+        "basladi": [
+          "Karnen yeni başlıyor. İlk sonuçların burada saklanıyor.",
+          "İlk adımların kaydedildi. Bir sonraki derste yan yana görürüz."
+        ]
+      }
+    },
+    "ilkokul": {
+      "mesajlar": {
+        "profilYok": [
+          "Merhaba, ben Fener! Önce bir profil oluşturalım."
+        ],
+        "uzun": [
+          "Bugün çok çalıştın. Şimdi dinlenme zamanı.",
+          "Bugünlük yeter. Biraz oyna, biraz dinlen.",
+          "Çok emek verdin. Yarın yine buradayım."
+        ],
+        "gece": [
+          "Gece oldu. Ben de uyuyorum. İyi geceler!",
+          "Yıldızlar çıktı! Yarın görüşürüz.",
+          "Uyku zamanı. Yarın yine oynarız."
+        ],
+        "rozet": [
+          "Yeni rozet: {rozet}! Emeğin için tebrikler.",
+          "Işığım parlıyor! Yeni rozetin: {rozet}.",
+          "Bugün rozet kazandın: {rozet}!"
+        ],
+        "seviye": [
+          "Seviye atladın! Artık Seviye {seviye}.",
+          "Yeni unvanın: {unvan}! Tebrikler.",
+          "Seviye {seviye} oldun. Adım adım ilerliyorsun!"
+        ],
+        "hedef": [
+          "Bugünkü hedefin tamam! İstersen dinlen.",
+          "Hedef tamam! Bugünlük yeter.",
+          "Hedefine ulaştın. Harika iş!"
+        ],
+        "seri": [
+          "{n} gündür buradasın. Süper!",
+          "{n} günlük seri! Her gün küçük bir adım.",
+          "Serin {n} gün oldu. Işığım parlıyor!"
+        ],
+        "yeni": [
+          "Hoş geldin! Ben Fener. Birlikte başlayalım mı?",
+          "Merak ettiğin bir oyunu seç. Ben yanındayım.",
+          "İlk adım en güzeli! Kısa bir tur yeter."
+        ],
+        "donus": [
+          "Tekrar hoş geldin! Kısa bir turla başlayalım mı?",
+          "Seni gördüğüme sevindim! Yavaşça başlayalım.",
+          "Hoş geldin! Küçük bir turla başlayalım."
+        ],
+        "kurs": [
+          "Kursta bugünkü dersin hazır.",
+          "Kursta yeni bir gün! Hadi başlayalım.",
+          "Bugünkü kurs dersini yapalım mı?"
+        ],
+        "tekrar": [
+          "Tekrar edilecek kart sayısı: {n}. Hatırlıyor musun?",
+          "Seni bekleyen kart sayısı: {n}.",
+          "Bugün {n} kart var. Hadi tekrar edelim."
+        ],
+        "final": [
+          "Final testin hazır! Neler öğrendiğine bakalım mı?",
+          "Testi yeniden çözme zamanı. Gelişimini görelim mi?"
+        ],
+        "seviyeYakin": [
+          "Bir sonraki seviyeye {kalan} XP kaldı!",
+          "Seviye {sonraki} çok yakın!"
+        ],
+        "hedefYakin": [
+          "Az kaldı! Hedefe {kalan} dakika var.",
+          "Neredeyse tamam! {kalan} dakika daha."
+        ],
+        "calisti": [
+          "Güzel gidiyorsun! Hedefe {kalan} dakika kaldı.",
+          "Başladın bile! Hedefe {kalan} dakika kaldı.",
+          "Her tur bir adım. {kalan} dakika kaldı."
+        ],
+        "test": [
+          "Seviye testini henüz çözmedin. Birlikte deneyelim mi?",
+          "Kısa bir test, kursu sana göre ayarlar."
+        ],
+        "sabah": [
+          "Günaydın! Bugün ne öğrenelim?",
+          "Günaydın! Kısa bir turla başlayalım mı?",
+          "Günaydın! Bir oyun seç, ben buradayım."
+        ],
+        "ogle": [
+          "Bugün hangi oyunu deneyelim?",
+          "Henüz başlamadık. Kısa bir tur yeter.",
+          "Bir sonraki hedef: bugünün ilk turu.",
+          "Bir oyun seç, ben buradayım."
+        ],
+        "aksam": [
+          "İyi akşamlar! Kısa bir tur yeter.",
+          "Akşam oldu. Hangi oyunu deneyelim?",
+          "İyi akşamlar! Günü küçük bir turla bitirelim mi?"
+        ]
+      },
+      "ipuclari": [
+        "Okumadan önce başlığa ve resme bak. Ne anlatacak, tahmin et.",
+        "Bir sayfayı bitirince kendine sor: Neler oldu?",
+        "Anlayarak okumak, hızlı okumaktan önemlidir.",
+        "Öğrendiğin bir şeyi ailene anlat.",
+        "Kısa çalış, sonra kısa bir mola ver.",
+        "Bilmediğin kelimeyi önce cümleden tahmin et.",
+        "Öğrendiğini birkaç gün sonra yeniden hatırla.",
+        "Çalışırken masanda yalnız gerekenler olsun.",
+        "Okuduktan sonra kitabı kapat. Neler hatırlıyorsun?",
+        "Uzun bir listeyi küçük gruplara ayır.",
+        "Gözlerin yorulunca biraz uzağa bak.",
+        "Hata yapmak öğrenmenin parçası. Yeniden dene!",
+        "Okuduğun hikâyeyi bir iki cümleyle anlat.",
+        "Hikâye okurken sor: Sonra ne olacak?",
+        "Sevdiğin bir kitabı yeniden okumak çok iyidir.",
+        "Kendini başkasıyla değil, dünkü hâlinle karşılaştır.",
+        "Bir şeyi zihninde resim gibi düşün. Daha kolay hatırlarsın.",
+        "İyi bir uyku, seni ertesi güne hazırlar.",
+        "Bir büyüğünle sırayla sesli okuyabilirsin.",
+        "Kim? Ne? Nerede? Ne zaman? Bu sorular hikâyeyi anlatır."
+      ],
+      "karsilastirma": {
+        "gelisti": [
+          "En çok ilerlediğin alan: {alan}. Harika!",
+          "Emeğin işe yaradı! En büyük adımın: {alan}."
+        ],
+        "benzer": [
+          "Sonuçların başlangıca yakın. Devam edelim!",
+          "Yerini korudun. Birlikte devam edelim."
+        ],
+        "henuz": [
+          "Bu sefer henüz olmadı. Birlikte yine deneriz.",
+          "Her gün küçük bir adım. Devam edelim!"
+        ]
+      },
+      "kursBitis": [
+        "21 günü bitirdin! Tebrikler!",
+        "Limana vardık! Çok güzel çalıştın.",
+        "Kurs tamam! Emeğin için aferin."
+      ],
+      "karne": {
+        "gelisti": [
+          "{n} çalışmada ilerledin. Harika!",
+          "İlk günden bugüne ilerledin!"
+        ],
+        "surdu": [
+          "Sonuçların ilk güne yakın. Devam edelim!",
+          "Yerini korudun. Birlikte devam!"
+        ],
+        "basladi": [
+          "Karnen yeni başlıyor. Hoş geldin!",
+          "İlk sonuçların burada saklanıyor."
+        ]
+      }
+    }
+  }
+}

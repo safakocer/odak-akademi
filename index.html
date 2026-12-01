@@ -1,0 +1,565 @@
+<!-- Odak Akademi tek sayfa (S55d-e: her çalışmanın kendi ikonu (oku-anla, hizli-oku, strateji, kelime-avi, say-bakalim, fener-gozu, kac-tane, schulte, hece, iptal, nobet, egzersiz, sinav, simsek, anahtar; fark, bloklar, sudoku yeniden çizildi), gezinmede Egzersizler dambıl (Dikkat’in hedefinden ayrı); S55d-d: ikon setinde cengel (Mini Çengel) ve sudoku (Resimli Sudoku); Bulmaca Köşesi izgara’da kalır; S54: üst çubukta tam ekran düğmesi, üç durumlu tema düğmesi ve gunes-ay ikonu; S25: CSP, küresel hata yakalayıcı, gizlilik bağlantıları): üst çubuk, ana ekran, alan ve egzersiz listeleri, kütüphane, odak araçları (S12), hafıza teknikleri (S15), tekrar kartları (S16), seviye testi (S17), Akıllı Kurs ve rapor (S19), İlerleme ve veli raporu (S20; S50: Seviye ve rozetler sayfası), Çalışma Rehberi (S22), Veli/Öğretmen alanı (S24), ayarlar görünümü (S26: sürüm satırı; S41-d14: geniş ekranda iki sütun; S41-d16: okuma metni ayrı bölüm, önizleme yanda/üstte; S41-d17: Görünüm ile Ses ve hareket eşit boyda; S33: çocukta “Dinamik” tema seçeneği; S41-d6: okuma metni ayarları ve okurken göz molası), çocuk görünümü stili (S27), sınıfa uygun olmayan çalışma sayfası (S34a), Bugünün Görevi kartı (S35c), yönetim paneli bağlantısı (S36a, yalnız geliştirmede), alt gezinme, profiller, yedek, PWA bağlantıları -->
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- S25: Güvenlik politikası: yalnız uygulamanın kendi dosyaları yüklenir, dış adrese istek gidemez.
+       style-src 'unsafe-inline': sayfadaki style="--yigin-bosluk…" öznitelikleri için (betik değil, yalnız stil) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Odak Akademi</title>
+  <meta name="description" content="İlkokul ve ortaokul öğrencileri (2-8. sınıf) için okuma, anlama, dikkat ve hafıza çalışmaları.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#172529" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/fener.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/ikon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Odak Akademi">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/library.css">
+  <link rel="stylesheet" href="css/odak.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/srs.css">
+  <link rel="stylesheet" href="css/testler.css">
+  <link rel="stylesheet" href="css/kurs.css">
+  <link rel="stylesheet" href="css/ilerleme.css">
+  <link rel="stylesheet" href="css/rehber.css">
+  <link rel="stylesheet" href="css/veli.css">
+  <!-- S27: Çocuk görünümü (yalnız html[data-gorunum="cocuk"] iken etkili; en sonda yüklenir ki diğer stillerin üstüne yazsın) -->
+  <link rel="stylesheet" href="css/cocuk.css">
+  <!-- S25: Hata yakalayıcı modülden önce ve modül olmadan yüklenir: uygulama açılamazsa beyaz ekran yerine yardım ekranı çıkar -->
+  <script src="js/core/hata-yakala.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- İkon seti sayfanın içinde: sunucu ayarından ve dosya türünden bağımsız çalışır -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="ev" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="harita" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></symbol>
+  <symbol id="kitap" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></symbol>
+  <symbol id="goz" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="hedef" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="ampul" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="test" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></symbol>
+  <symbol id="kitaplar" viewBox="0 0 24 24"><path d="M4 4h4v16H4z"/><path d="M10 4h4v16h-4z"/><path d="m15.5 5.5 3.9-1 3.6 14.5-3.9 1z"/></symbol>
+  <symbol id="pusula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="grafik" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M3 20h18"/></symbol>
+  <symbol id="ayar" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="ay" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <!-- S54: dinamik / cihaz teması: güneş (sol üst) + ay (sağ alt); iki sembolü kullanır, çocukta renkli güneş ve ay kendiliğinden gelir. Küçülen çizgi kalın kalsın diye stroke-width büyük -->
+  <symbol id="gunes-ay" viewBox="0 0 24 24"><use href="#gunes" x="0" y="0" width="14" height="14" stroke-width="3.4"/><use href="#ay" x="10" y="10" width="14" height="14" stroke-width="3.4"/></symbol>
+  <symbol id="kapat" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="onay" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="saat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="alev" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 0-3-1-5.5 0-8z"/></symbol>
+  <symbol id="yildiz" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="kilit" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="ok-sag" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="kalem" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+  <symbol id="cop" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="duraklat" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="devam" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="tam-ekran" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="indir" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="yenile" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="ses" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="bilgi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  <symbol id="izgara" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+  <!-- S55d-d: Mini Çengel (kesişen kelime kareleri) ve Resimli Sudoku (kalın çizgiyle 4 kutuya bölünmüş 4 × 4); Bulmaca Köşesi ve Schulte izgara’yı kullanır -->
+  <symbol id="cengel" viewBox="0 0 24 24"><path d="M3 9h18v6H3z"/><path d="M9 3h6v18H9z"/><path d="M15 9v6M9 9v6"/><rect x="10.6" y="10.6" width="2.8" height="2.8" rx=".6" fill="currentColor"/></symbol>
+  <symbol id="sudoku" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18" stroke-width="2.6"/><circle cx="7.5" cy="7.5" r="2"/><path d="m16.5 5.3 2.2 3.9h-4.4z"/><rect x="5.6" y="14.6" width="3.8" height="3.8" rx=".6"/><path d="m16.5 14.2 2.3 2.3-2.3 2.3-2.3-2.3z"/></symbol>
+  <symbol id="yorunge" viewBox="0 0 24 24"><path d="M12 12c-2-2.5-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.5 5.5-4s3.5-4 5.5-4a4 4 0 0 1 0 8c-2 0-3.5-1.5-5.5-4z"/><circle cx="17.5" cy="8" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="satirlar" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h9"/><path d="m16 14 3 2.5-3 2.5"/></symbol>
+  <symbol id="cevre" viewBox="0 0 24 24"><path d="M12 10v4M10 12h4"/><rect x="3" y="3" width="5" height="4" rx="1"/><rect x="16" y="3" width="5" height="4" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/><rect x="16" y="17" width="5" height="4" rx="1"/></symbol>
+  <symbol id="grup-flas" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M6.5 12.5h4M13 12.5h4.5"/><path d="M12 2.5v3M5.5 4l1.5 2.2M18.5 4 17 6.2"/></symbol>
+  <symbol id="piramit" viewBox="0 0 24 24"><path d="M10 5h4M7.5 10h9M5 15h14M3 20h18"/></symbol>
+  <symbol id="sekil" viewBox="0 0 24 24"><path d="M12 3 20 12l-8 9-8-9z"/><path d="M9.5 10h5M8 13.5h8"/></symbol>
+  <symbol id="fark" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3.2"/><rect x="15.3" y="8.8" width="6.4" height="6.4" rx="1"/><path d="M10 10.6h4M10 13.4h4M12.9 8.6l-1.8 6.8"/></symbol>
+  <symbol id="arama" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m10.5 7.5 1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/></symbol>
+  <symbol id="simge" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/><circle cx="7.5" cy="8" r="1.6"/><path d="m16.5 6.4 1.7 3h-3.4z"/><path d="M7.5 14.5v3M16.5 14.5v3"/></symbol>
+  <symbol id="ayna" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9.5 7H4.5v10h3v-4h2z"/><path d="M14.5 7h5v10h-3v-4h-2z"/></symbol>
+  <symbol id="uzak" viewBox="0 0 24 24"><path d="M2.5 19 8 11.5l4 5 3-3 6.5 5.5"/><circle cx="17" cy="6.5" r="2.2"/><path d="M2.5 21.5h19"/></symbol>
+  <symbol id="isik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2"/></symbol>
+  <symbol id="renk-kelime" viewBox="0 0 24 24"><path d="M3.5 18 8 6l4.5 12"/><path d="M5.2 13.5h5.6"/><circle cx="17.5" cy="8" r="2.8"/><path d="M15 14h5.5M15 18h5.5"/></symbol>
+  <symbol id="nefes" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 13V9" stroke-width="3.5"/><circle cx="4" cy="9" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="git-dur" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><circle cx="12" cy="7.5" r="2"/><circle cx="12" cy="16.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="rakam-dizi" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M5.5 10 7 9v6"/><path d="M10 10a1.5 1.5 0 0 1 3 .2c0 1.6-3 2.8-3 4.8h3"/><path d="M15.5 9h3l-1.6 2.2a1.7 1.7 0 1 1-1.6 2.9"/></symbol>
+  <symbol id="bloklar" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="16.5" y="10" width="5" height="5" rx="1"/><rect x="8.5" y="15.5" width="5" height="5" rx="1" fill="currentColor"/><path d="M11 13.6v-.8M15.2 16.5l.7-.5M6.8 16.5l-.7-.5"/></symbol>
+  <symbol id="n-geri" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><path d="M5.5 7.5h2M16 6.5h3M16 8.5h3"/><path d="M19 18H6"/><path d="m9 15-3 3 3 3"/></symbol>
+  <symbol id="kelime-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3.5"/></symbol>
+  <symbol id="kartlar" viewBox="0 0 24 24"><rect x="2.5" y="5" width="8.5" height="13" rx="1.5"/><rect x="13" y="5" width="8.5" height="13" rx="1.5"/><path d="m6.75 9 2 2.5-2 2.5-2-2.5z"/><path d="m17.25 9 2 2.5-2 2.5-2-2.5z"/></symbol>
+  <symbol id="tekrar-kart" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M8 5V4.5A1.5 1.5 0 0 1 9.5 3H19a2 2 0 0 1 2 2v9.5a1.5 1.5 0 0 1-1.5 1.5H19"/><path d="M12.5 13.5a3 3 0 1 0-.9 2.2"/><path d="M12.8 11.2v2.3h-2.3"/></symbol>
+  <!-- S22: Çalışma Rehberi ikonları -->
+  <symbol id="arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="not-sayfasi" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.5 3v14"/><path d="M4 17h16"/><path d="M12.5 7.5h4.5M12.5 11h4.5"/></symbol>
+  <symbol id="zihin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="6.5" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="5" cy="18.5" r="2"/><path d="M10 10.3 6 7M14.2 10.8l3.6-2.8M13.8 14l2.8 3.4M10 14l-3.4 3"/></symbol>
+  <symbol id="takvim" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h3M13.5 14h3M7.5 17.2h3"/></symbol>
+  <symbol id="kalp" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="aile" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h1a5 5 0 0 1 5 5V20"/><path d="M14.5 20v-1a3.5 3.5 0 0 1 7 0v1"/></symbol>
+  <symbol id="elma" viewBox="0 0 24 24"><path d="M12 7.5c-1.6-1-5.5-1.2-6.8 2.3-1.3 3.4.6 8.4 3.4 9.7 1.3.6 2.3-.2 3.4-.2s2.1.8 3.4.2c2.8-1.3 4.7-6.3 3.4-9.7C17.5 6.3 13.6 6.5 12 7.5z"/><path d="M12 7.5c0-2 .8-3.6 2.5-4.5"/></symbol>
+  <symbol id="ekran" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
+  <symbol id="akademi" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></symbol>
+  <!-- S55d-e: her çalışmanın kendi ikonu (aynı ya da birbirine benzeyen ikon kalmasın) -->
+  <symbol id="oku-anla" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M9.8 8.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5"/><path d="M12 14.4h.01" stroke-width="2.6"/></symbol>
+  <symbol id="hizli-oku" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 0 1 17 0z"/><path d="M12 17l4.2-5.2"/><path d="M6.5 13.5l1 .6M12 9.5v1.2M17.5 13.5l-1 .6"/><path d="M3.5 20.5h17"/></symbol>
+  <symbol id="strateji" viewBox="0 0 24 24"><path d="M12 3v18M8.5 21h7"/><path d="M12 5h6.5L21 7.5 18.5 10H12z"/><path d="M12 12H5.5L3 14.5 5.5 17H12z"/></symbol>
+  <symbol id="kelime-avi" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M6 14 7.5 10 9 14M6.5 12.8h2M11.5 10v4h2.3M16 10h3M17.5 10v4"/><path d="M5 4.5h.01M9.6 4.5h.01M14.3 4.5h.01M19 4.5h.01M5 19.5h.01M9.6 19.5h.01M14.3 19.5h.01M19 19.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="say-bakalim" viewBox="0 0 24 24"><path d="M12 9.5v5M9.5 12h5"/><circle cx="5" cy="5.5" r="1.9"/><circle cx="18.5" cy="5" r="1.9"/><circle cx="4.5" cy="17.5" r="1.9"/><path d="M14.5 16v5M16.8 16v5M19.1 16v5M13.6 20.3l6.6-3.6"/></symbol>
+  <symbol id="fener-gozu" viewBox="0 0 24 24"><path d="M9.6 21 10.6 10h2.8l1 11z"/><path d="M10.2 10V7h3.6v3"/><path d="M9.6 7 12 4.2 14.4 7"/><path d="M3.5 6.5l4 1.3M20.5 6.5l-4 1.3"/><path d="M6.5 21h11"/></symbol>
+  <symbol id="kac-tane" viewBox="0 0 24 24"><path d="M12 5h.01M8.7 10h.01M15.3 10h.01M5.4 15h.01M12 15h.01M18.6 15h.01" stroke-width="3.6"/><path d="M4 20h16"/></symbol>
+  <symbol id="schulte" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M6.5 7.2 8 6.2v4.6M15.6 15a1.4 1.4 0 0 1 2.7.3c0 1.3-2.7 2.3-2.7 3.6h2.8"/></symbol>
+  <symbol id="hece" viewBox="0 0 24 24"><path d="M4.5 8.5h4a2.2 2.2 0 1 1 4.4 0h4v4a2.2 2.2 0 1 1 0 4.4v4H4.5z"/><path d="M7.5 13v5M11 13v5h2.3"/></symbol>
+  <symbol id="iptal" viewBox="0 0 24 24"><circle cx="5" cy="10" r="2.6"/><path d="m12 7.2 3 5.2H9z"/><circle cx="19" cy="10" r="2.6"/><path d="m8.8 18.2 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="nobet" viewBox="0 0 24 24"><circle cx="7" cy="15.5" r="3.6"/><circle cx="17" cy="15.5" r="3.6"/><path d="M10.6 15.5h2.8"/><path d="M4.2 12.5 6 5.5h3l1.4 7M19.8 12.5 18 5.5h-3l-1.4 7"/></symbol>
+  <symbol id="egzersiz" viewBox="0 0 24 24"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol>
+  <symbol id="sinav" viewBox="0 0 24 24"><path d="M14 20.5H4.5A1.5 1.5 0 0 1 3 19V4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V11"/><path d="M6 13.5 8 8l2 5.5M6.7 11.7h2.6"/><path d="M15.5 21.5l.6-2.8 5.4-5.4 2.2 2.2-5.4 5.4z"/></symbol>
+  <symbol id="simsek" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6.2L10 22l9-12.5h-6.2z"/></symbol>
+  <symbol id="anahtar" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h9.5M18 12v3.5M21 12v2.5"/><path d="m7.5 10.3 1.6 2.8H5.9z"/></symbol>
+  </svg>
+
+  <a class="atla-baglanti" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="ust-cubuk">
+    <div class="ust-cubuk__ic kapsayici">
+      <a class="logo" href="#/" aria-label="Odak Akademi, ana sayfa">
+        <img src="icons/fener.svg" alt="" width="36" height="36">
+        <span class="logo__yazi" aria-hidden="true"><b>Odak</b> Akademi</span>
+      </a>
+
+      <nav class="ust-gezinme" aria-label="Ana gezinme">
+        <a href="#/" aria-current="page"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#ev"/></svg>Ana Sayfa</a>
+        <a href="#/kurs"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#harita"/></svg>Kurs</a>
+        <a href="#/egzersizler"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#egzersiz"/></svg>Egzersizler</a>
+        <a href="#/kutuphane"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#kitaplar"/></svg>Kütüphane</a>
+        <a href="#/ilerleme"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#grafik"/></svg>İlerleme</a>
+      </nav>
+
+      <div class="ust-cubuk__eylemler">
+        <!-- S54: bütün sayfa tam ekran (js/core/tam-ekran.js; destek yoksa gizli, ör. iPhone Safari) -->
+        <button class="btn btn--hayalet btn--ikon" id="tam-ekran-dugmesi" type="button" aria-pressed="false" aria-label="Tam ekran" title="Tam ekran" hidden>
+          <svg class="ikon" aria-hidden="true"><use href="#tam-ekran"/></svg>
+        </button>
+        <!-- S54: üç durumlu tema düğmesi (Açık → Koyu → Dinamik / Cihaz); etiket ve ikonu a11y.js temaDugmesiBagla yazar -->
+        <button class="btn btn--hayalet btn--ikon" id="tema-dugmesi" type="button" aria-label="Tema" title="Tema">
+          <svg class="ikon" aria-hidden="true"><use href="#gunes"/></svg>
+        </button>
+        <a class="btn btn--hayalet btn--ikon" id="ayar-dugmesi" href="#/ayarlar" aria-label="Ayarlar" title="Ayarlar">
+          <svg class="ikon" aria-hidden="true"><use href="#ayar"/></svg>
+        </a>
+        <button class="btn btn--hayalet profil-dugmesi" id="profil-dugmesi" type="button" aria-haspopup="dialog" aria-label="Profiller" title="Profiller">
+          <span class="avatar avatar--emoji avatar--kucuk" aria-hidden="true">🙂</span>
+          <span class="profil-dugmesi__ad" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="ana kapsayici" tabindex="-1">
+    <div class="yigin" data-rota="/" style="--yigin-bosluk: var(--b-6)">
+
+      <section aria-labelledby="karsilama-baslik" class="yigin" style="--yigin-bosluk: var(--b-3)">
+        <div>
+          <h1 id="karsilama-baslik">Merhaba!</h1>
+          <p class="soluk">Kısa bir çalışma, bugünün en iyi adımı.</p>
+        </div>
+        <!-- S57: kısa özet kutuları (seri, son 7 gün, etkin okuma hızı) kaldırıldı; seri ve son 7 gün Bugünün Görevi kartında -->
+      </section>
+
+      <!-- S35c: Bugünün Görevi (S20 “Bugün” kartı buna katıldı: günlük hedef, “bugünlük yeter”, seviye, seri, haftalık hedef); içini js/modules/gorev/gorev-karti.js çizer -->
+      <section class="gorev-karti" id="gorev-karti" aria-labelledby="gorev-baslik" aria-busy="true">
+        <div class="gorev-karti__ust">
+          <div class="yigin" style="--yigin-bosluk: var(--b-2)">
+            <span class="rozet rozet--gunes">Bugünün Görevi</span>
+            <h2 id="gorev-baslik">Bugün için hazırlanıyor…</h2>
+          </div>
+          <img class="gorev-karti__maskot" src="icons/fener.svg" alt="" width="72" height="72">
+        </div>
+      </section>
+
+      <!-- S12: ders çalışırken kısayolları (Odak Araçları + göz molası); kartlar app.js'te katalog.js'ten çizilir (K2) -->
+      <section aria-labelledby="mola-kisayol-baslik">
+        <div class="bolum-baslik">
+          <h2 id="mola-kisayol-baslik">Ders çalışırken</h2>
+        </div>
+        <ul class="izgara modul-izgara" id="kisayol-kartlari" aria-labelledby="mola-kisayol-baslik"></ul>
+      </section>
+
+      <!-- S22: Çalışma Rehberi araç ve bilgi kartları; app.js'te katalog.js'ten çizilir (modul: rehber) -->
+      <section aria-labelledby="rehber-kisayol-baslik">
+        <div class="bolum-baslik">
+          <h2 id="rehber-kisayol-baslik">Çalışma Rehberi</h2>
+          <a class="btn btn--hayalet btn--kucuk" href="#/rehber"><svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#pusula"/></svg>Rehberi aç</a>
+        </div>
+        <ul class="izgara modul-izgara" id="rehber-kartlari" aria-labelledby="rehber-kisayol-baslik"></ul>
+      </section>
+
+      <!-- S57-d3: “Çalışma alanları” bölümü kaldırıldı (kartlar Egzersizler sayfasında ve üst menüde; Seviye testi Akıllı Kurs ve İlerleme sayfalarında) -->
+
+    </div>
+
+    <!-- D03: Alan sayfası (#/modul/<ad>) ve tüm egzersizler (#/egzersizler); içerik egzersiz-listesi.js ile çizilir -->
+    <div class="yigin" id="modul-sayfasi" data-rota="/modul/:ad" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <div class="yigin" id="egzersizler-sayfasi" data-rota="/egzersizler" hidden style="--yigin-bosluk: var(--b-6)"></div>
+    <!-- S34a: sınıfa uygun olmayan çalışma (#/sinif-disi/<ad>); içerik js/modules/egzersiz-listesi.js sinifDisiSayfasiCiz() -->
+    <div class="yigin" id="sinif-disi-sayfasi" data-rota="/sinif-disi/:ad" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S07: Kütüphane (#/kutuphane); içerik js/modules/kutuphane/kutuphane.js ile çizilir -->
+    <div class="yigin" id="kutuphane-sayfasi" data-rota="/kutuphane" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S12: Odak Araçları (#/odak); içerik js/modules/odak/odak-araclari.js ile çizilir -->
+    <div class="yigin odak-sayfa" id="odak-sayfasi" data-rota="/odak" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S15: Hafıza Teknikleri (#/teknikler) ve ders sayfası (#/teknikler/<ad>); içerik js/modules/hafiza/teknikler.js ile çizilir -->
+    <div class="yigin" id="teknikler-sayfasi" data-rota="/teknikler" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <div class="yigin" id="ders-sayfasi" data-rota="/teknikler/:ad" hidden style="--yigin-bosluk: var(--b-4)"></div>
+    <!-- S16: Tekrar Kartları (#/tekrar) ve deste sayfası (#/tekrar/<deste>); içerik js/modules/hafiza/tekrar.js ile çizilir -->
+    <div class="yigin" id="tekrar-sayfasi" data-rota="/tekrar" hidden style="--yigin-bosluk: var(--b-6)"></div>
+    <div class="yigin" id="deste-sayfasi" data-rota="/tekrar/:deste" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S17: Seviye Belirleme Testi ve profil radarı (#/testler); içerik js/modules/testler/seviye-testi.js ile çizilir -->
+    <div class="yigin" id="testler-sayfasi" data-rota="/testler" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S19: Akıllı Kurs (#/kurs) ve kurs raporu (#/kurs/rapor); içerik js/modules/kurs/kurs-sayfasi.js ile çizilir -->
+    <div class="yigin" id="kurs-sayfasi" data-rota="/kurs" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <div class="yigin" id="kurs-rapor-sayfasi" data-rota="/kurs/rapor" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S20: İlerleme paneli (#/ilerleme) ve veli raporu (#/ilerleme/rapor); içerik js/modules/ilerleme/ilerleme-sayfasi.js ile çizilir -->
+    <div class="yigin" id="ilerleme-sayfasi" data-rota="/ilerleme" hidden style="--yigin-bosluk: var(--b-6)"></div>
+    <div class="yigin veli-raporu" id="ilerleme-rapor-sayfasi" data-rota="/ilerleme/rapor" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S50: Seviye ve rozetler (#/ilerleme/seviyeler); içerik js/modules/ilerleme/seviye-yolu.js ile çizilir -->
+    <div class="yigin" id="seviye-yolu-sayfasi" data-rota="/ilerleme/seviyeler" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S22: Çalışma Rehberi (#/rehber) ve araç/bilgi sayfası (#/rehber/<sayfa>); içerik js/modules/rehber/rehber-sayfasi.js ile çizilir -->
+    <div class="yigin" id="rehber-sayfasi" data-rota="/rehber" hidden style="--yigin-bosluk: var(--b-6)"></div>
+    <div class="yigin" id="rehber-alt-sayfasi" data-rota="/rehber/:sayfa" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <!-- S24: Veli/Öğretmen alanı (#/veli, PIN korumalı) ve profil raporu (#/veli/rapor?profil=<id>); içerik js/modules/veli/veli-sayfasi.js ile çizilir -->
+    <div class="yigin veli-sayfa" id="veli-sayfasi" data-rota="/veli" hidden style="--yigin-bosluk: var(--b-5)"></div>
+    <div class="yigin veli-raporu" id="veli-rapor-sayfasi" data-rota="/veli/rapor" hidden style="--yigin-bosluk: var(--b-5)"></div>
+
+    <!-- Ayarlar sayfası (#/ayarlar): seçimler etkin profile kaydedilir -->
+    <div class="yigin ayarlar-sayfasi" data-rota="/ayarlar" hidden style="--yigin-bosluk: var(--b-5)">
+      <!-- S41-d9: okuma ekranındaki kısayoldan gelindiyse (?don=) görünür; app.js doldurur. S41-d12: üst çubuğun altında yapışkan (sayfa kaysa da görünür) -->
+      <div id="ayar-don-kap" class="ayar-don" hidden>
+        <button class="btn btn--gunes" id="ayar-don" type="button"><svg class="ikon ikon--kucuk ikon--ters" aria-hidden="true"><use href="#ok-sag"/></svg><span>Okumaya dön</span></button>
+      </div>
+      <div>
+        <h1 id="ayarlar-baslik">Ayarlar</h1>
+        <p class="soluk" id="ayarlar-aciklama">Seçimlerin bu profil için kaydedilir.</p>
+      </div>
+
+      <!-- S41-d14: bölümler geniş ekranda iki sütun (css .ayar-izgara); S41-d16: “Okuma metni” iki sütunu da kaplar -->
+      <div class="yigin ayar-izgara" style="--yigin-bosluk: var(--b-5)">
+      <form class="yigin" id="ayar-formu" style="--yigin-bosluk: var(--b-5)">
+        <!-- S41-d17: Görünüm ile Ses ve hareket geniş ekranda yan yana ve aynı boyda (css .ayar-cift) -->
+        <div class="ayar-cift">
+        <section class="kart ayar-bolumu" aria-labelledby="gorunum-baslik">
+          <h2 id="gorunum-baslik">Görünüm</h2>
+
+          <fieldset class="grup">
+            <legend>Tema</legend>
+            <div class="segment">
+              <label><input type="radio" name="tema" value="sistem"><span>Cihaz</span></label>
+              <label><input type="radio" name="tema" value="acik"><span>Açık</span></label>
+              <label><input type="radio" name="tema" value="koyu"><span>Koyu</span></label>
+              <!-- S33: yalnız çocuk görünümünde; a11y.js ayarFormuBagla seçenekleri görünüme göre dizer (çocukta “Cihaz” yerine) -->
+              <label><input type="radio" name="tema" value="dinamik"><span>Dinamik</span></label>
+            </div>
+            <p class="alan__ipucu" data-tema-not hidden>Dinamik: saate göre gündüz açık, gece koyu renkler; gökte güneş ve ay ilerler.</p>
+          </fieldset>
+
+          <div class="alan">
+            <label class="alan__etiket" for="ayar-yazi">Yazı boyutu</label>
+            <select class="girdi" id="ayar-yazi" name="yaziBoyutu">
+              <option value="kucuk">Küçük</option>
+              <option value="normal">Normal</option>
+              <option value="buyuk">Büyük</option>
+              <option value="cok-buyuk">Çok büyük</option>
+            </select>
+          </div>
+
+          <fieldset class="grup" aria-describedby="font-ipucu">
+            <legend>Yazı tipi</legend>
+            <label class="secim"><input type="radio" name="font" value="standart"> Standart</label>
+            <label class="secim"><input type="radio" name="font" value="disleksi"> Okuma dostu (harfler daha ayırt edilir, aralıklar geniş)</label>
+            <p class="alan__ipucu" id="font-ipucu">Okuma dostu yazı tipi uygulamayla birlikte gelir; internet olmadan da çalışır.</p>
+          </fieldset>
+        </section>
+
+        <section class="kart ayar-bolumu" aria-labelledby="ses-hareket-baslik">
+          <h2 id="ses-hareket-baslik">Ses ve hareket</h2>
+          <label class="anahtar">
+            <span>Ses efektleri <small class="soluk">(doğru, “henüz değil”, sonuç ve geri sayım sesleri; her sesin ekranda karşılığı vardır)</small></span>
+            <input type="checkbox" role="switch" name="ses">
+            <span class="anahtar__ray" aria-hidden="true"></span>
+          </label>
+          <!-- S29: ses düzeyi ve egzersizde yalnız geri bildirim sesleri. Profil ayarları: sesDuzeyi, sesYalnizGeriBildirim -->
+          <div class="alan">
+            <label class="alan__etiket" for="ayar-ses-duzeyi">Ses düzeyi</label>
+            <select class="girdi" id="ayar-ses-duzeyi" name="sesDuzeyi">
+              <option value="kisik">Kısık</option>
+              <option value="orta">Orta</option>
+              <option value="yuksek">Yüksek</option>
+            </select>
+          </div>
+          <label class="anahtar">
+            <span>Egzersizde yalnız geri bildirim sesleri <small class="soluk">(doğru, “henüz değil” ve sonuç sesleri çalar; geri sayım ve dokunma sesleri susar)</small></span>
+            <input type="checkbox" role="switch" name="sesYalnizGeriBildirim">
+            <span class="anahtar__ray" aria-hidden="true"></span>
+          </label>
+          <div>
+            <button class="btn btn--hayalet btn--kucuk" id="ses-dene" type="button">
+              <svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#ses"/></svg>Sesi dene
+            </button>
+          </div>
+          <label class="anahtar">
+            <span>Hareketi azalt <small class="soluk">(kayma ve geçiş efektleri kapanır)</small></span>
+            <input type="checkbox" role="switch" name="hareketAzalt">
+            <span class="anahtar__ray" aria-hidden="true"></span>
+          </label>
+          <div>
+            <button class="btn btn--hayalet btn--kucuk" id="ayar-sifirla" type="button">Görünümü ilk hâline döndür</button>
+          </div>
+        </section>
+        </div>
+
+        <!-- S41-d16: okuma ayarları kendi bölümünde; önizleme telefonda seçimlerin üstünde, geniş ekranda sağda (yerinde kalır). Geniş ekranda bölüm iki sütunun ikisini de kaplar (css .ayar-bolumu--okuma); bu yüzden Ses ve hareket’ten sonra gelir. #okuma-metni-grup: okuma ekranındaki kısayol buraya kaydırır ve odaklar (app.js) -->
+        <section class="kart ayar-bolumu ayar-bolumu--okuma" id="okuma-metni-grup" tabindex="-1" aria-labelledby="okuma-metni-baslik" aria-describedby="okuma-metni-ipucu">
+          <div>
+            <h2 id="okuma-metni-baslik">Okuma metni</h2>
+            <p class="alan__ipucu" id="okuma-metni-ipucu">Hızlı Oku, Oku ve Anla, Kaybolan Satırlar, seviye testi ve kursta metin böyle görünür.</p>
+          </div>
+          <div class="okuma-duzen">
+            <div class="ayar-onizleme okuma-duzen__onizleme">
+              <p class="ayar-onizleme__etiket">Önizleme</p>
+              <p class="okuma-kolay" data-kolaylik-onizleme data-okuma-onizleme>Işık kulesinin penceresinden bakan Ilgın, sisin yavaş yavaş dağıldığını gördü. Çağrı’nın küçük teknesi kıyıya yaklaşıyordu.</p>
+            </div>
+            <div class="okuma-duzen__secimler">
+            <!-- S41-d6: okuma metninin görünümü (okuma:<profilId> kaydı; bütün okumalarda geçerli). data-okuma-ayari alanlarını reader-panel.js okumaGorunumFormuBagla yazar; değerler reader-engine OKUMA_SECENEKLERI ile aynı -->
+            <fieldset class="grup">
+              <legend>Metnin görünümü</legend>
+              <!-- S41-d10: seçimler geniş ekranda ikişer yan yana (dar ekranda alt alta) -->
+              <div class="ayar-ikili">
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-okuma-yazi">Yazı boyutu</label>
+                <select class="girdi" id="ayar-okuma-yazi" name="okumaYazi" data-okuma-ayari="yaziBoyutu">
+                  <option value="kucuk">Küçük</option>
+                  <option value="normal">Normal</option>
+                  <option value="buyuk">Büyük</option>
+                  <option value="cok-buyuk">Çok büyük</option>
+                </select>
+              </div>
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-okuma-satir">Satır aralığı</label>
+                <select class="girdi" id="ayar-okuma-satir" name="okumaSatir" data-okuma-ayari="satirAraligi">
+                  <option value="1.4">Dar</option>
+                  <option value="1.6">Normal</option>
+                  <option value="1.8">Geniş</option>
+                  <option value="2">Çok geniş</option>
+                </select>
+              </div>
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-okuma-font">Yazı tipi</label>
+                <select class="girdi" id="ayar-okuma-font" name="okumaFont" data-okuma-ayari="font">
+                  <option value="uygulama">Uygulamadaki gibi</option>
+                  <option value="standart">Standart</option>
+                  <option value="disleksi">Okuma dostu (geniş aralık)</option>
+                </select>
+              </div>
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-okuma-renk">Renk</label>
+                <select class="girdi" id="ayar-okuma-renk" name="okumaRenk" data-okuma-ayari="tema">
+                  <option value="uygulama">Uygulamadaki gibi</option>
+                  <option value="acik">Açık</option>
+                  <option value="koyu">Koyu</option>
+                  <option value="sepya">Sepya (kâğıt)</option>
+                </select>
+              </div>
+              </div>
+            </fieldset>
+
+            <!-- S41: okuma kolaylıkları (okuma metinlerinde: okuma modları, Oku ve Anla, seviye testi). Profil ayarları: metinAraligi, heceRenk, okumaCetveli -->
+            <fieldset class="grup" aria-describedby="kolaylik-ipucu">
+              <legend>Okuma kolaylıkları</legend>
+              <div class="ayar-ikili">
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-aralik">Metin aralığı</label>
+                <select class="girdi" id="ayar-aralik" name="metinAraligi" aria-describedby="aralik-ipucu">
+                  <option value="normal">Normal</option>
+                  <option value="genis">Geniş</option>
+                  <option value="cok-genis">Çok geniş</option>
+                </select>
+                <p class="alan__ipucu" id="aralik-ipucu">Satırlar, harfler ve kelimeler arasındaki boşluk. Yazı boyutuyla ve okuma dostu yazı tipiyle birlikte çalışır.</p>
+              </div>
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-hece">Hece renkleri</label>
+                <select class="girdi" id="ayar-hece" name="heceRenk" aria-describedby="hece-ipucu">
+                  <option value="kapali">Kapalı</option>
+                  <option value="3">3 ve daha çok heceli kelimeler</option>
+                  <option value="4">4 ve daha çok heceli kelimeler</option>
+                </select>
+                <p class="alan__ipucu" id="hece-ipucu">Uzun kelimelerin heceleri iki renkle ve aralarında ince bir çizgiyle görünür. Kelimelerin tek tek belirdiği okumada ve flaş çalışmalarında kapalıdır.</p>
+              </div>
+              <div class="alan">
+                <label class="alan__etiket" for="ayar-cetvel">Okuma cetveli</label>
+                <select class="girdi" id="ayar-cetvel" name="okumaCetveli" aria-describedby="cetvel-ipucu">
+                  <option value="kapali">Kapalı</option>
+                  <option value="1">1 satır açık</option>
+                  <option value="2">2 satır açık</option>
+                  <option value="3">3 satır açık</option>
+                </select>
+                <p class="alan__ipucu" id="cetvel-ipucu">Metnin üstünde birkaç satırı açık bırakan bir şerit; gerisi hafifçe kararır. Satıra dokunarak, ↑ ↓ tuşlarıyla ya da metni kaydırarak sen ilerletirsin. Kendiliğinden ilerleyen okumalarda vurgulanan satırı izler.</p>
+              </div>
+              </div>
+              <p class="alan__ipucu" id="kolaylik-ipucu">Seviye testinde de bu ayarlarla okursun; final testi, karşılaştırma doğru olsun diye başlangıç testindeki ayarlarla yapılır.</p>
+            </fieldset>
+            </div>
+          </div>
+        </section>
+
+        <!-- S10: mola hatırlatıcısı (çerçevede mola önerisi + okumada göz molası). Profil ayarı: molaRehberi -->
+        <section class="kart ayar-bolumu" aria-labelledby="mola-ayar-baslik">
+          <h2 id="mola-ayar-baslik">Mola</h2>
+          <label class="anahtar">
+            <span>Mola hatırlatıcısı <small class="soluk">(uzun çalışmada kısa mola ve uzağa bakma önerisi, 20-20-20)</small></span>
+            <input type="checkbox" role="switch" name="molaRehberi" aria-describedby="mola-ipucu">
+            <span class="anahtar__ray" aria-hidden="true"></span>
+          </label>
+          <p class="alan__ipucu" id="mola-ipucu">Kapalıyken egzersiz ve okuma sırasında mola önerisi çıkmaz. Göz molasını istediğin zaman aşağıdaki bağlantıdan ya da Göz ve Algı alanından açabilirsin.</p>
+          <!-- S41-d6: okurken göz dinlendirme (okuma kaydındaki gozMolasi; eskiden okuma ekranındaki ayar panelindeydi) -->
+          <label class="anahtar">
+            <span>Okurken göz dinlendirme hatırlatıcısı <small class="soluk" data-okuma-mola-notu>(uzun okumada kısa bir uzağa bakma molası)</small></span>
+            <input type="checkbox" role="switch" name="okumaGozMolasi" data-okuma-ayari="gozMolasi">
+            <span class="anahtar__ray" aria-hidden="true"></span>
+          </label>
+          <div>
+            <a class="btn btn--hayalet btn--kucuk" href="#/egzersiz/goz-molasi">
+              <svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#uzak"/></svg>20-20-20 göz molasını aç
+            </a>
+          </div>
+        </section>
+      </form>
+
+      <section class="kart ayar-bolumu" aria-labelledby="uygulama-baslik">
+        <h2 id="uygulama-baslik">Uygulama</h2>
+        <p class="ayar-durum" id="cevrimdisi-durum" data-durum="bekliyor">Çevrimdışı kullanım hazırlanıyor…</p>
+        <div>
+          <button class="btn btn--birincil" id="ana-ekrana-ekle" type="button" hidden>
+            <svg class="ikon" aria-hidden="true"><use href="#indir"/></svg>Ana ekrana ekle
+          </button>
+        </div>
+        <p class="alan__ipucu" id="ios-ipucu" hidden>iPhone veya iPad’de: Safari’de Paylaş düğmesine dokun, sonra “Ana Ekrana Ekle”yi seç.</p>
+        <p class="alan__ipucu" id="yuklu-ipucu" hidden>Odak Akademi bu cihazda uygulama olarak açık.</p>
+        <!-- S26: çalışan sürüm (destek ve test için); service worker yanıt verince görünür -->
+        <p class="alan__ipucu" id="uygulama-surumu" hidden></p>
+      </section>
+
+      <!-- S36a: yalnız geliştirme ortamında (yonetim/ klasörü varsa) app.js görünür yapar; yayında klasör olmadığı için hiç çıkmaz -->
+      <section class="kart ayar-bolumu" id="yonetim-bolumu" aria-labelledby="yonetim-baslik" hidden>
+        <h2 id="yonetim-baslik">Yönetim paneli</h2>
+        <p class="alan__ipucu">Metinleri ve ayar dosyalarını bu bilgisayarda doğrulayıp yedek alarak düzenler. Yalnız geliştirme klasöründe görünür; yayında yoktur.</p>
+        <div>
+          <a class="btn btn--ikincil" href="yonetim/index.html"><svg class="ikon" aria-hidden="true"><use href="#ayar"/></svg>Yönetim panelini aç</a>
+        </div>
+      </section>
+
+      <!-- S24: Veli/Öğretmen alanına giriş (PIN korumalı) -->
+      <section class="kart ayar-bolumu" aria-labelledby="veli-giris-baslik">
+        <h2 id="veli-giris-baslik">Veli / Öğretmen alanı</h2>
+        <p class="alan__ipucu">Profil raporları, günlük süre önerisi ve haftalık hedef, sınıf modu, tüm profillerin dışa aktarımı. 4 haneli PIN ile korunur.</p>
+        <div>
+          <a class="btn btn--ikincil" href="#/veli"><svg class="ikon" aria-hidden="true"><use href="#kilit"/></svg>Veli / Öğretmen alanını aç</a>
+        </div>
+      </section>
+
+      <section class="kart ayar-bolumu" aria-labelledby="veri-baslik">
+        <h2 id="veri-baslik">Verilerim</h2>
+        <p class="alan__ipucu">Tüm bilgiler yalnızca bu cihazda tutulur. <span id="depo-kullanim"></span></p>
+        <p class="alan__ipucu"><a href="gizlilik.html">Gizlilik ve veli bilgilendirme metnini oku</a></p>
+        <div class="bildirim" id="sinif-modu-notu" hidden><p>Sınıf modu açık: yedek yükleme ve silme düğmeleri gizlendi. Veli / Öğretmen alanından sınıf modu kapatılınca görünür.</p></div>
+        <div class="yedek-eylemler">
+          <button class="btn btn--ikincil" id="ayar-yedek-indir" type="button">Yedeği indir</button>
+          <button class="btn btn--hayalet" id="ayar-yedek-yukle" type="button">Yedeği yükle</button>
+        </div>
+        <div class="yedek-eylemler">
+          <button class="btn btn--hayalet" id="sonuclari-sil" type="button">Bu profilin sonuçlarını sil</button>
+          <button class="btn btn--hayalet tehlike-metin" id="tumunu-sil" type="button" aria-expanded="false" aria-controls="silme-onayi">Tüm verileri sil</button>
+        </div>
+        <div class="bildirim bildirim--hata silme-onayi" id="silme-onayi" role="group" aria-labelledby="silme-onayi-baslik" hidden>
+          <div class="yigin" style="--yigin-bosluk: var(--b-3)">
+            <p id="silme-onayi-baslik"><strong>Emin misin?</strong> Bu cihazdaki tüm profiller ve sonuçlar silinecek. Bu işlem geri alınamaz; istersen önce yedeği indir.</p>
+            <div class="yedek-eylemler">
+              <button class="btn btn--tehlike" id="tumunu-sil-onay" type="button">Evet, hepsini sil</button>
+              <button class="btn btn--hayalet" id="tumunu-sil-vazgec" type="button">Vazgeç</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="alt-gezinme" aria-label="Alt gezinme">
+    <a href="#/" aria-current="page"><svg class="ikon" aria-hidden="true"><use href="#ev"/></svg><span>Ana Sayfa</span></a>
+    <a href="#/kurs"><svg class="ikon" aria-hidden="true"><use href="#harita"/></svg><span>Kurs</span></a>
+    <a href="#/egzersizler"><svg class="ikon" aria-hidden="true"><use href="#egzersiz"/></svg><span>Egzersiz</span></a>
+    <a href="#/kutuphane"><svg class="ikon" aria-hidden="true"><use href="#kitaplar"/></svg><span>Kütüphane</span></a>
+    <a href="#/ilerleme"><svg class="ikon" aria-hidden="true"><use href="#grafik"/></svg><span>İlerleme</span></a>
+  </nav>
+
+  <div class="toast-alani" role="status" aria-live="polite"></div>
+
+  <!-- Yeni sürüm hazır olunca görünür; yenileme yalnızca öğrenci isteyince olur -->
+  <div class="guncelleme-bandi" id="guncelleme-bandi" hidden>
+    <p>Uygulamanın yeni sürümü hazır.</p>
+    <button class="btn btn--gunes btn--kucuk" type="button" data-guncelle>
+      <svg class="ikon ikon--kucuk" aria-hidden="true"><use href="#yenile"/></svg>Şimdi güncelle
+    </button>
+  </div>
+
+  <!-- Profiller: hızlı geçiş, ekle/düzenle/sil, yedek -->
+  <dialog class="modal" id="profil-modal" aria-labelledby="profil-modal-baslik">
+    <div class="modal__ic">
+      <div class="modal__ust">
+        <h2 id="profil-modal-baslik">Profiller</h2>
+        <button class="btn btn--hayalet btn--ikon" type="button" data-kapat aria-label="Kapat">
+          <svg class="ikon" aria-hidden="true"><use href="#kapat"/></svg>
+        </button>
+      </div>
+      <div class="modal__govde yigin" style="--yigin-bosluk: var(--b-6)">
+        <section class="yigin" aria-labelledby="profil-liste-baslik" style="--yigin-bosluk: var(--b-3)">
+          <h3 id="profil-liste-baslik">Kim çalışıyor?</h3>
+          <ul class="profil-listesi" id="profil-listesi"></ul>
+          <button class="btn btn--ikincil btn--blok" id="profil-ekle-dugmesi" type="button">Yeni profil ekle</button>
+          <div class="yigin" id="profil-form-alani" style="--yigin-bosluk: var(--b-4)" hidden></div>
+        </section>
+        <section class="yigin" aria-labelledby="yedek-baslik" style="--yigin-bosluk: var(--b-3)">
+          <h3 id="yedek-baslik">Yedek</h3>
+          <p class="alan__ipucu">Tüm profiller ve sonuçlar tek bir dosyaya kaydedilir. Başka bir tarayıcıya taşımak ya da saklamak için kullan.</p>
+          <div class="yedek-eylemler">
+            <button class="btn btn--ikincil" id="yedek-indir" type="button">Yedeği indir</button>
+            <button class="btn btn--hayalet" id="yedek-yukle" type="button">Yedeği yükle</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- İlk açılış: profil oluşturulana kadar kapanmaz -->
+  <dialog class="modal" id="karsilama-modal" aria-labelledby="karsilama-modal-baslik" aria-describedby="karsilama-modal-aciklama">
+    <div class="modal__ic">
+      <div class="modal__govde yigin" style="--yigin-bosluk: var(--b-5)">
+        <div class="karsilama__ust">
+          <img src="icons/fener.svg" alt="" width="64" height="64">
+          <div>
+            <h2 id="karsilama-modal-baslik">Odak Akademi’ye hoş geldin!</h2>
+            <p class="soluk" id="karsilama-modal-aciklama">Ben Fener. Başlamadan önce kendine bir takma ad ve avatar seç.</p>
+          </div>
+        </div>
+        <div id="karsilama-form-alani"></div>
+        <p class="alan__ipucu">Bilgilerin yalnızca bu cihazda tutulur, hiçbir yere gönderilmez. <a href="gizlilik.html">Gizlilik ve veli bilgilendirme</a></p>
+        <div>
+          <button class="btn btn--hayalet btn--kucuk" id="karsilama-yedek" type="button">Yedeğim var, yükle</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

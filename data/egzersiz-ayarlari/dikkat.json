@@ -1,0 +1,377 @@
+{
+  "surum": 1,
+  "aciklama": "Dikkat oyunlarının ayarları (S36d). Her oyunda genel değerler ve basamak (seviye) ayarları; Hızlı Dokun 3 seviyeli, diğerleri 5 basamaklı (Isınma, Kolay, Orta, Zor, Usta). Süreler ms. Sınıfa göre farklar data/sinif-bantlari.json’daki bantlarla bu değerlerin üstüne yazılır. Dosya yoksa ya da hatalıysa oyunlar kod içindeki varsayılanlarla çalışır (js/engine/dikkat-ayarlari.js). Alanların açıklaması yönetim panelinde.",
+  "egzersizler": {
+    "hizli-dokun": {
+      "sureSn": 30,
+      "basamaklar": [
+        {
+          "boyut": 76,
+          "omurMs": 1700,
+          "aralikMs": 900,
+          "sis": 0
+        },
+        {
+          "boyut": 64,
+          "omurMs": 1300,
+          "aralikMs": 750,
+          "sis": 0.2
+        },
+        {
+          "boyut": 54,
+          "omurMs": 1000,
+          "aralikMs": 600,
+          "sis": 0.3
+        }
+      ]
+    },
+    "stroop": {
+      "deneme": 24,
+      "geriMs": 350,
+      "basamaklar": [
+        {
+          "renk": 3,
+          "uyumsuz": 0.25,
+          "pencereMs": 3000,
+          "uyaranMs": null,
+          "araMs": [
+            500,
+            900
+          ]
+        },
+        {
+          "renk": 3,
+          "uyumsuz": 0.4,
+          "pencereMs": 2600,
+          "uyaranMs": null,
+          "araMs": [
+            450,
+            850
+          ]
+        },
+        {
+          "renk": 4,
+          "uyumsuz": 0.5,
+          "pencereMs": 2300,
+          "uyaranMs": null,
+          "araMs": [
+            450,
+            800
+          ]
+        },
+        {
+          "renk": 4,
+          "uyumsuz": 0.5,
+          "pencereMs": 2000,
+          "uyaranMs": 1200,
+          "araMs": [
+            400,
+            750
+          ]
+        },
+        {
+          "renk": 4,
+          "uyumsuz": 0.6,
+          "pencereMs": 1800,
+          "uyaranMs": 800,
+          "araMs": [
+            400,
+            700
+          ]
+        }
+      ]
+    },
+    "git-dur": {
+      "deneme": 40,
+      "geriMs": 250,
+      "basamaklar": [
+        {
+          "hedefOrani": 0.6,
+          "uyaranMs": 1100,
+          "pencereMs": 1400,
+          "araMs": [
+            700,
+            1300
+          ],
+          "celdirici": [
+            [
+              "kare",
+              "mavi"
+            ]
+          ]
+        },
+        {
+          "hedefOrani": 0.65,
+          "uyaranMs": 950,
+          "pencereMs": 1250,
+          "araMs": [
+            600,
+            1200
+          ],
+          "celdirici": [
+            [
+              "kare",
+              "mavi"
+            ],
+            [
+              "daire",
+              "mercan"
+            ]
+          ]
+        },
+        {
+          "hedefOrani": 0.7,
+          "uyaranMs": 800,
+          "pencereMs": 1100,
+          "araMs": [
+            550,
+            1100
+          ],
+          "celdirici": [
+            [
+              "kare",
+              "mavi"
+            ],
+            [
+              "daire",
+              "sarı"
+            ],
+            [
+              "elmas",
+              "mercan"
+            ]
+          ]
+        },
+        {
+          "hedefOrani": 0.75,
+          "uyaranMs": 650,
+          "pencereMs": 950,
+          "araMs": [
+            500,
+            1000
+          ],
+          "celdirici": [
+            [
+              "altigen",
+              "sarı"
+            ],
+            [
+              "daire",
+              "sarı"
+            ],
+            [
+              "elmas",
+              "yeşil"
+            ],
+            [
+              "kare",
+              "mercan"
+            ]
+          ]
+        },
+        {
+          "hedefOrani": 0.8,
+          "uyaranMs": 500,
+          "pencereMs": 800,
+          "araMs": [
+            450,
+            900
+          ],
+          "celdirici": [
+            [
+              "altigen",
+              "sarı"
+            ],
+            [
+              "arti",
+              "sarı"
+            ],
+            [
+              "elmas",
+              "sarı"
+            ],
+            [
+              "kalp",
+              "sarı"
+            ]
+          ]
+        }
+      ]
+    },
+    "iptal-testi": {
+      "hucre": 12,
+      "geriMs": 1300,
+      "basamaklar": [
+        {
+          "satir": 6,
+          "hedefAdet": [
+            3,
+            4
+          ],
+          "satirMs": 20000,
+          "hedef": [
+            "yildiz"
+          ],
+          "celdirici": [
+            "daire",
+            "kare"
+          ]
+        },
+        {
+          "satir": 6,
+          "hedefAdet": [
+            3,
+            4
+          ],
+          "satirMs": 18000,
+          "hedef": [
+            "yildiz"
+          ],
+          "celdirici": [
+            "daire",
+            "kare",
+            "ucgen",
+            "arti"
+          ]
+        },
+        {
+          "satir": 7,
+          "hedefAdet": [
+            3,
+            5
+          ],
+          "satirMs": 17000,
+          "hedef": [
+            "yildiz",
+            "kalp"
+          ],
+          "celdirici": [
+            "daire",
+            "elmas",
+            "altigen",
+            "arti"
+          ]
+        },
+        {
+          "satir": 8,
+          "hedefAdet": [
+            3,
+            5
+          ],
+          "satirMs": 15000,
+          "hedef": [
+            "ok-sag"
+          ],
+          "celdirici": [
+            "ok-sol",
+            "ok-yukari",
+            "ok-asagi"
+          ]
+        },
+        {
+          "satir": 8,
+          "hedefAdet": [
+            4,
+            5
+          ],
+          "satirMs": 14000,
+          "hedef": [
+            "ok-sag",
+            "ucgen-yukari"
+          ],
+          "celdirici": [
+            "ok-sol",
+            "ok-yukari",
+            "ok-asagi",
+            "ucgen-asagi",
+            "ucgen-sag"
+          ]
+        }
+      ]
+    },
+    "surekli-dikkat": {
+      "geriMs": 450,
+      "basamaklar": [
+        {
+          "hedef": 12,
+          "akisMs": 1200,
+          "uyaranMs": 800,
+          "pencereMs": 1600,
+          "adim": [
+            3,
+            12
+          ],
+          "celdirici": [
+            "yildiz",
+            "kare",
+            "ucgen"
+          ]
+        },
+        {
+          "hedef": 12,
+          "akisMs": 1100,
+          "uyaranMs": 700,
+          "pencereMs": 1500,
+          "adim": [
+            3,
+            13
+          ],
+          "celdirici": [
+            "yildiz",
+            "kare",
+            "arti",
+            "elmas"
+          ]
+        },
+        {
+          "hedef": 14,
+          "akisMs": 1000,
+          "uyaranMs": 650,
+          "pencereMs": 1400,
+          "adim": [
+            3,
+            14
+          ],
+          "celdirici": [
+            "yildiz",
+            "daire",
+            "kalp",
+            "elmas"
+          ]
+        },
+        {
+          "hedef": 14,
+          "akisMs": 950,
+          "uyaranMs": 550,
+          "pencereMs": 1300,
+          "adim": [
+            3,
+            15
+          ],
+          "celdirici": [
+            "daire",
+            "damla",
+            "kalp",
+            "yildiz"
+          ]
+        },
+        {
+          "hedef": 16,
+          "akisMs": 900,
+          "uyaranMs": 500,
+          "pencereMs": 1200,
+          "adim": [
+            3,
+            16
+          ],
+          "celdirici": [
+            "daire",
+            "damla",
+            "kalp",
+            "altigen"
+          ]
+        }
+      ]
+    }
+  }
+}

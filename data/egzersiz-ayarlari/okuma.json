@@ -1,0 +1,31 @@
+{
+  "surum": 1,
+  "aciklama": "Okuma ekranlarının ayarları (S36f): kademeli hız artışı, okumada göz molası önerisi, çalışma molası önerisi ve (S37a) Kaybolan Satırlar (hızlanma, yavaşlama basamağı, varsayılan görünüm, solma süresi; anlama eşikleri %80 ve %70 kodda). Sınıfa göre varsayılan ve en yüksek hız, izinli okuma modları ve kademeli hızın açılabilmesi data/sinif-bantlari.json’da (okuma bölümü). Kodda kalan kurallar: hız 30-500 kelime/dk, anlama %70’in altındaysa hız artmaz, mola yalnız önerilir. Dosya yoksa ya da hatalıysa kod içindeki varsayılanlar kullanılır (js/engine/okuma-ayarlari.js).",
+  "egzersizler": {
+    "kademeli-hiz": {
+      "adimKelime": 40,
+      "oran": 0.04,
+      "tavanOran": 1.25,
+      "basamaklar": []
+    },
+    "okuma-molasi": {
+      "esikDk": 20,
+      "molaSn": 20,
+      "sifirlamaDk": 10,
+      "basamaklar": []
+    },
+    "calisma-molasi": {
+      "esikDk": 12,
+      "molaSn": 60,
+      "sifirlamaDk": 10,
+      "basamaklar": []
+    },
+    "kaybolan-satirlar": {
+      "artisOrani": 0.05,
+      "basamakOrani": 0.1,
+      "gorunum": "solan",
+      "solmaMs": 600,
+      "basamaklar": []
+    }
+  }
+}

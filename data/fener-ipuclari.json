@@ -1,0 +1,671 @@
+{
+  "surum": 1,
+  "aciklama": "S52: Fener’in temalı (deniz) ve sade ifadeleri. Durumlar: selamlama, baslangic, mola, basari, henuz, seri, veda; S52-d: giris (ana sayfada bilgi mesajının önüne eklenen kısa deniz sözü; arkasından mesajın kendi eylemi gelir) ve ipucu (Fener’e dokununca ara sıra gelen denizcilik temalı çalışma ipucu). min_sinif: ifadenin gösterildiği en küçük sınıf (2 ise kısa ve somut). Temalı cümleden sonra her zaman somut bir eylem gelir. {n} yalnız seri ifadelerinde. Yasak imgeler: batmak, boğulmak, kaybolmak, fırtına, korsan, savaş. Dosya hatalıysa uygulama Fener’in eski metinleriyle sürer. Ayar yok: temalı söz ara sıra (yaklaşık üçte bir) gelir.",
+  "ifadeler": [
+    {
+      "id": "sel-001",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Merhaba! Bugün bir egzersiz seçelim mi?"
+    },
+    {
+      "id": "sel-002",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Hoş geldin! Kısa bir turla başlayalım."
+    },
+    {
+      "id": "sel-003",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Merhaba! Kütüphane’den bir metin seçebilirsin."
+    },
+    {
+      "id": "sel-004",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Seni görmek güzel. Bir oyun seç, başlayalım."
+    },
+    {
+      "id": "sel-005",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Merhaba! Önce Bugünün Görevi’ne bakalım mı?"
+    },
+    {
+      "id": "sel-006",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Hazır mısın? Beş dakikalık bir tur yeter."
+    },
+    {
+      "id": "sel-007",
+      "durum": "selamlama",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Merhaba! Bugün hangi alanda çalışmak istersin? Bir kart seç, birlikte başlayalım."
+    },
+    {
+      "id": "sel-008",
+      "durum": "selamlama",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Bugün ufukta neler var? Bir egzersiz seçelim."
+    },
+    {
+      "id": "sel-009",
+      "durum": "selamlama",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Işığım hazır, gemi hazır! Kısa bir turla başlayalım."
+    },
+    {
+      "id": "sel-010",
+      "durum": "selamlama",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Bugün ufukta neler var? Kütüphane’den bir metin seç, 5 dakikalık bir okumayla başlayalım."
+    },
+    {
+      "id": "sel-011",
+      "durum": "selamlama",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Liman sakin, yelkenler hazır. Bugünün Görevi’ndeki ilk çalışmayla başlayalım."
+    },
+    {
+      "id": "bas-001",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Hazır mısın? Yönergeye bakıp başla."
+    },
+    {
+      "id": "bas-002",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Acele yok. Önce dikkatle bak, sonra başla."
+    },
+    {
+      "id": "bas-003",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Rahat otur. Hazır olunca Başla’ya dokun."
+    },
+    {
+      "id": "bas-004",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bu tur kısa. Derin bir nefes al ve başla."
+    },
+    {
+      "id": "bas-005",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Ekranın rahat görünsün. Sonra Başla’ya dokun."
+    },
+    {
+      "id": "bas-006",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bir nefes al. Hazırsan başlayalım."
+    },
+    {
+      "id": "bas-007",
+      "durum": "baslangic",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Önce rahat ve dikkatli ol; hız arkasından gelir. Hazır olduğunda Başla’ya dokun."
+    },
+    {
+      "id": "bas-008",
+      "durum": "baslangic",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Yelkenler açıldı! Hazırsan Başla’ya dokun."
+    },
+    {
+      "id": "bas-009",
+      "durum": "baslangic",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Demir alma zamanı. Rahat otur ve başla."
+    },
+    {
+      "id": "bas-010",
+      "durum": "baslangic",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Rotamız belli, pusulamız hazır. Yönergeye bir göz at, sonra Başla’ya dokun."
+    },
+    {
+      "id": "bas-011",
+      "durum": "baslangic",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Küçük bir yolculuğa çıkıyoruz. Dik otur, ekranı rahat gör, sonra başla."
+    },
+    {
+      "id": "mol-001",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Mola zamanı. Uzaktaki bir şeye bak."
+    },
+    {
+      "id": "mol-002",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Biraz dinlen. Ayağa kalk ve gerin."
+    },
+    {
+      "id": "mol-003",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Gözlerini birkaç kez kırp. Sonra uzağa bak."
+    },
+    {
+      "id": "mol-004",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Kısa bir mola iyi gelir. Bir bardak su iç."
+    },
+    {
+      "id": "mol-005",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Omuzlarını geriye çevir. Sonra derin bir nefes al."
+    },
+    {
+      "id": "mol-006",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Pencereden dışarı bak. Birkaç saniye dinlen."
+    },
+    {
+      "id": "mol-007",
+      "durum": "mola",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Bir süredir çalışıyorsun. Kalk, biraz yürü, odanın en uzak köşesine bak."
+    },
+    {
+      "id": "mol-008",
+      "durum": "mola",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Gemi limanda dinleniyor. Sen de uzağa bak."
+    },
+    {
+      "id": "mol-009",
+      "durum": "mola",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Martılar mola verdi. Kalk ve biraz gerin."
+    },
+    {
+      "id": "mol-010",
+      "durum": "mola",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Liman sakin, dalgalar yavaş. Sen de birkaç saniye pencereden uzaktaki bir noktaya bak."
+    },
+    {
+      "id": "mol-011",
+      "durum": "mola",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Tayfalar da mola verir. Ayağa kalk, omuzlarını çevir ve bir bardak su iç."
+    },
+    {
+      "id": "bsr-001",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Güzel bir tur oldu! İstersen bir tur daha dene."
+    },
+    {
+      "id": "bsr-002",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Emeğin görünüyor. Sonucuna bir göz at."
+    },
+    {
+      "id": "bsr-003",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Harika iş! Şimdi kısa bir mola verebilirsin."
+    },
+    {
+      "id": "bsr-004",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bunu sen başardın. Sonraki hedefine bakabilirsin."
+    },
+    {
+      "id": "bsr-005",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Çok güzel! Kendi rekoruna bir göz at."
+    },
+    {
+      "id": "bsr-006",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Tebrikler! İstersen dinlen, istersen devam et."
+    },
+    {
+      "id": "bsr-007",
+      "durum": "basari",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Dikkatle çalıştın ve sonucu da görünüyor. İstersen aynı seviyede bir tur daha yap."
+    },
+    {
+      "id": "bsr-008",
+      "durum": "basari",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Işığım senin için parlıyor! Sonucuna bak."
+    },
+    {
+      "id": "bsr-009",
+      "durum": "basari",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Rüzgâr arkamızda! Bir tur daha deneyebilirsin."
+    },
+    {
+      "id": "bsr-010",
+      "durum": "basari",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Bu turda rotanı iyi tuttun. Sonucuna bak, sonra istersen kısa bir mola ver."
+    },
+    {
+      "id": "bsr-011",
+      "durum": "basari",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Limana güzel bir yanaşma oldu. Sonuçlarına göz at ve bir sonraki hedefini seç."
+    },
+    {
+      "id": "hnz-001",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Henüz olmadı, sorun değil. Bir tur daha dene."
+    },
+    {
+      "id": "hnz-002",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Her tur bir alıştırma. Yavaşça yeniden dene."
+    },
+    {
+      "id": "hnz-003",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bu sefer zor geldi. Acele etmeden yeniden dene."
+    },
+    {
+      "id": "hnz-004",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Hata yapmak öğrenmenin parçası. Bir tur daha yapalım mı?"
+    },
+    {
+      "id": "hnz-005",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bir sonraki hedef yakın. Önce kısa bir mola ver."
+    },
+    {
+      "id": "hnz-006",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Henüz istediğin gibi değil. Yönergeye bir daha bak."
+    },
+    {
+      "id": "hnz-007",
+      "durum": "henuz",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Tek bir tur her şeyi anlatmaz. Kısa bir mola ver, sonra aynı seviyede yeniden dene."
+    },
+    {
+      "id": "hnz-008",
+      "durum": "henuz",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Rüzgâr bugün biraz ters. Yavaşça yeniden dene."
+    },
+    {
+      "id": "hnz-009",
+      "durum": "henuz",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Her denizci çok dener. Bir tur daha yapalım."
+    },
+    {
+      "id": "hnz-010",
+      "durum": "henuz",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Kıyıya adım adım yaklaşıyoruz. Bir sonraki hedef için acele etmeden bir tur daha dene."
+    },
+    {
+      "id": "hnz-011",
+      "durum": "henuz",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Yelkeni ayarlamak zaman alır. Yönergeye bir daha bak, sonra yeniden başla."
+    },
+    {
+      "id": "ser-001",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "{n} gündür buradasın! Bugün kısa bir tur yeter."
+    },
+    {
+      "id": "ser-002",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "{n} günlük seri! Bir egzersiz seçelim."
+    },
+    {
+      "id": "ser-003",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Güzel bir alışkanlık! Bugün de bir metin oku."
+    },
+    {
+      "id": "ser-004",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "{n} gündür birlikteyiz. Bugünün Görevi’ne bakalım."
+    },
+    {
+      "id": "ser-005",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Düzenli çalışıyorsun. Bugün kısa bir turla devam edelim."
+    },
+    {
+      "id": "ser-006",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "{n} gün oldu, süper! Bir oyun seçelim mi?"
+    },
+    {
+      "id": "ser-007",
+      "durum": "seri",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Serin {n} güne ulaştı. Bugün kısa bir çalışma yeter; istediğin alandan bir kart seç."
+    },
+    {
+      "id": "ser-008",
+      "durum": "seri",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "{n} gündür yoldayız! Kısa bir turla devam edelim."
+    },
+    {
+      "id": "ser-009",
+      "durum": "seri",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Gemimiz {n} gündür yolda. Bir egzersiz seç."
+    },
+    {
+      "id": "ser-010",
+      "durum": "seri",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Seyir defterimizde {n} gün var! Bugünkü sayfayı kısa bir okuma turuyla dolduralım."
+    },
+    {
+      "id": "ser-011",
+      "durum": "seri",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "{n} gündür rotadayız. Bugünün Görevi’ndeki ilk çalışmayla yola devam edelim."
+    },
+    {
+      "id": "ved-001",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bugünlük yeter. Şimdi biraz dinlen."
+    },
+    {
+      "id": "ved-002",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Çok emek verdin. Biraz oyna, yarın görüşürüz."
+    },
+    {
+      "id": "ved-003",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Güle güle! Kitabını kapat, biraz dinlen."
+    },
+    {
+      "id": "ved-004",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Görüşmek üzere! Bir bardak su iç ve dinlen."
+    },
+    {
+      "id": "ved-005",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Bugünlük bu kadar. Ekranı kapatıp dinlen."
+    },
+    {
+      "id": "ved-006",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 2,
+      "metin": "Dinlenmek de öğrenmenin parçası. Biraz dinlen."
+    },
+    {
+      "id": "ved-007",
+      "durum": "veda",
+      "tema": "sade",
+      "min_sinif": 5,
+      "metin": "Bugünlük bu kadar yeter. Ekranı kapat, biraz hareket et; yarın yine buradayım."
+    },
+    {
+      "id": "ved-008",
+      "durum": "veda",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Gemi limana yanaştı. Şimdi su iç ve dinlen."
+    },
+    {
+      "id": "ved-009",
+      "durum": "veda",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Işığım yerinde kalacak. Sen şimdi dinlen."
+    },
+    {
+      "id": "ved-010",
+      "durum": "veda",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Bugünlük demir attık. Ekranı kapat, biraz hareket et; yarın yeni bir rotaya çıkarız."
+    },
+    {
+      "id": "ved-011",
+      "durum": "veda",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Yelkenleri toplama vakti. Ekrandan uzaklaş ve dinlen; ben fenerde seni bekliyorum."
+    },
+    {
+      "id": "gir-001",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Rotamızdayız!"
+    },
+    {
+      "id": "gir-002",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Rüzgâr arkamızda!"
+    },
+    {
+      "id": "gir-003",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Yelkenler açık!"
+    },
+    {
+      "id": "gir-004",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Gemi yol alıyor!"
+    },
+    {
+      "id": "gir-005",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Ufuk açık!"
+    },
+    {
+      "id": "gir-006",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Pusula doğru yönde!"
+    },
+    {
+      "id": "gir-007",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Işığım yanıyor!"
+    },
+    {
+      "id": "gir-008",
+      "durum": "giris",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Martılar bizimle!"
+    },
+    {
+      "id": "ipu-001",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Denizci önce haritaya bakar. Sen de önce başlığı oku."
+    },
+    {
+      "id": "ipu-002",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Gemi yavaş ama emin gider. Acele etmeden oku."
+    },
+    {
+      "id": "ipu-003",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Kaptan yükü küçük kutulara koyar. Listeyi gruplara ayır."
+    },
+    {
+      "id": "ipu-004",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Denizci yorulunca dinlenir. Kısa bir mola ver."
+    },
+    {
+      "id": "ipu-005",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Ben ışığımı uzağa tutarım. Gözün yorulunca uzağa bak."
+    },
+    {
+      "id": "ipu-006",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 2,
+      "metin": "Martı önce suya bakar. Okumadan önce resme bak."
+    },
+    {
+      "id": "ipu-007",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Her denizci seyir defteri tutar. Okuduğunu kitabı kapatıp iki cümleyle yaz."
+    },
+    {
+      "id": "ipu-008",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Rota çizmeden yola çıkılmaz. Okumadan önce “Bu metin neyi anlatacak?” diye tahmin et."
+    },
+    {
+      "id": "ipu-009",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Usta tayfa düğümü birkaç gün arayla tekrar eder. Öğrendiğini birkaç gün sonra hatırla."
+    },
+    {
+      "id": "ipu-010",
+      "durum": "ipucu",
+      "tema": "deniz",
+      "min_sinif": 5,
+      "metin": "Dürbünle bakan uzağı net görür. Bilmediğin kelimenin anlamını önce cümleden tahmin et."
+    }
+  ]
+}

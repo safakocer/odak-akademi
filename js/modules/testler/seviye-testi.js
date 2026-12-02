@@ -1,4 +1,4 @@
-// Seviye Belirleme Testi sayfası (S17, #/testler): 5 adım (okuma+anlama, Dokun ya da Bekle, Rakam Dizisi, Görme Alanı Flaşı, odak öz değerlendirmesi), profil radarı, başlangıç/final karşılaştırması
+// Seviye Belirleme Testi sayfası (S58: başlangıç testi kaydedilince durum kartında “Akıllı Kurs’a dön” bağlantısı (ilk kursta test zorunlu; kursa uygulama içinden dönülür); S17, #/testler): 5 adım (okuma+anlama, Dokun ya da Bekle, Rakam Dizisi, Görme Alanı Flaşı, odak öz değerlendirmesi), profil radarı, başlangıç/final karşılaştırması
 // S34d: 2-8. sınıf; kademe akışı data/tests/seviye-testi.json akislar’dan (ilkokulda kısa yönergeli 3-4 adım), egzersizi sınıfa uygun olmayan adım atlanır, okuma hızı ölçeği sınıf bandından
 // S34-son: akış adımında ornek (egzersizin görsel örneği), alistirma (kaydedilmeyen kısa deneme; olcum alanlarının üstüne) ve bantli (sınıfın egzersiz bandı; sonuç bantli listesine yazılır, final aynı koşulla)
 // S35a: eşdeğer form A/B (final başlangıcın diğer formuyla; yeni dönemde formlar yer değiştirir), finalde isteğe bağlı “İlk metnine dön” (yalnız hız, tekrarOkuma alanına; puanlara karışmaz), karşılaştırma ekranı ve çocukta Fener
@@ -748,13 +748,17 @@ function olcekAciklamasi(s) {
     el('p', { metin: `Okuma kolaylıkları (metin aralığı, hece renkleri, okuma cetveli) başlangıç testinde nasılsa finalde de öyle kullanılır. Bu dönemin başlangıcında: ${kolaylikMetni(s?.kolaylik ?? KOLAYLIK_KAPALI)}.` }));
 }
 
-function durumKarti(kap, d) {
+function durumKarti(kap, d, yeniTur = null) {
   const kart = el('section', { sinif: 'test-kart test-durum', 'data-asama': d.asama, 'aria-labelledby': 'test-durum-baslik' });
   if (d.asama === 'bekliyor') {
     kart.append(
       el('h2', { id: 'test-durum-baslik', metin: 'Final testi' }),
       el('p', { sinif: 'test-durum__gun', metin: `${d.kalan} gün` }),
       el('p', { metin: `Final testi ${tarihMetni(`${d.finalGunu}T12:00:00`)} tarihinde açılır. Bu arada her gün kısa çalışmalar yapman yeterli.` }));
+    // S58: başlangıç testi yeni bittiyse kursa dönüş (ilk kurs testle başlar)
+    if (yeniTur === 'baslangic') {
+      kart.append(el('div', { sinif: 'test-eylemler' }, el('a', { sinif: 'btn btn--gunes btn--buyuk', href: '#/kurs', metin: 'Akıllı Kurs’a dön' })));
+    }
     if (d.yenilenebilir) {
       kart.append(el('div', { sinif: 'test-eylemler' }, el('button', { type: 'button', sinif: 'btn btn--hayalet', metin: 'Başlangıç testini yeniden yap', onclick: () => {
         if (confirm(`Başlangıç testi ilk ${YENILEME_GUN} gün içinde yenilenebilir. Yeni sonuç eskisinin yerine geçer ve ${FINAL_GUN} günlük süre yeniden başlar. Devam edilsin mi?`)) testiCalistir(kap, 'baslangic');
@@ -814,7 +818,7 @@ async function sayfaCiz(kap, { yeniTur = null, hata = null } = {}) {
   const parcalar = [girisBolumu(akis)];
   if (hata) parcalar.push(el('p', { sinif: 'test-oz__hata', role: 'alert', metin: hata }));
   if (d.asama === 'yok') parcalar.push(baslangicKarti(kap, akis));
-  else parcalar.push(sonucBolumu(d, d0), durumKarti(kap, d));
+  else parcalar.push(sonucBolumu(d, d0), durumKarti(kap, d, yeniTur));
   kap.replaceChildren(...parcalar);
   if (yeniTur) {
     const b = kap.querySelector('#test-sonuc-baslik');

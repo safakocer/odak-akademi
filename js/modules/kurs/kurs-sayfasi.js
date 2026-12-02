@@ -1,4 +1,4 @@
-// S56: kurs bitişi kutlaması ödül sırasıyla (kurs kartı, sonra rozet kartı; iki görünümde). Akıllı Kurs ekranları (S19; S37b: pekiştirme gününde Kaybolan Satırlar anlama dersinin yönergesi): #/kurs (başlangıç, gün haritası, bugünün dersleri ve akışı, aralarda mola, plan bildirimi, yorgun modu) ve #/kurs/rapor (başlangıç/final karşılaştırması, yazdırılabilir sertifika) (S34a: sınıf değişince uyarı ve iki seçenek; S34d: süre seçenekleri ve ders sayısı sınıfın kurallarından, test önerisi süresiz; S35b: kurs bitince puandan bağımsız bitirme rozeti, çocukta özel kutlama, raporda Fener ve kurs karnesi)
+// S58: ilk kursta seviye testi zorunlu (başlangıç ekranında yalnız teste giden düğme), günün bütün dersleri tamamlanmadan gün bitmez (Atla ve “Günü şimdi bitir” yok), kısa plan (“Bugün yorgunum”) kaldırıldı, başlıkta günlük süre aralığı. S56: kurs bitişi kutlaması ödül sırasıyla (kurs kartı, sonra rozet kartı; iki görünümde). Akıllı Kurs ekranları (S19; S37b: pekiştirme gününde Kaybolan Satırlar anlama dersinin yönergesi): #/kurs (başlangıç, gün haritası, bugünün dersleri ve akışı, aralarda mola, plan bildirimi) ve #/kurs/rapor (başlangıç/final karşılaştırması, yazdırılabilir sertifika) (S34a: sınıf değişince uyarı ve iki seçenek; S34d: süre seçenekleri ve ders sayısı sınıfın kurallarından, test önerisi süresiz; S35b: kurs bitince puandan bağımsız bitirme rozeti, çocukta özel kutlama, raporda Fener ve kurs karnesi)
 import { el, spriteIkon, toastGoster, modalAc, modalKapat } from '../../core/ui.js';
 import { duyur, odakla, molaRehberiAcikMi } from '../../core/a11y.js';
 import { etkinProfil } from '../../core/store.js';
@@ -18,14 +18,13 @@ import { bugununTekrari } from '../../engine/srs.js';
 import { bugunkuGun, kursOzeti, kararAciklamasi, kurallarAciklamasi, kurallariYukle, gunFarki } from '../../engine/course-planner.js';
 import { egzersizYukle, egzersizBilgisi, aracBilgisi, sinifaUygunMu } from '../katalog.js';
 import { testVerisi, testDurumu, testDurumOzeti, EKSENLER, karsilastir, hamMetin } from '../testler/test-veri.js';
-import { kursVerisi, kursBaslat, kursAc, dersiIsaretle, gunuBitir, yorgunModu, yenidenBaslatSec, sinifDegisimi, sinifaGoreDevam, kursBitirildiMi } from './kurs-veri.js';
+import { kursVerisi, kursBaslat, kursAc, dersiIsaretle, gunuBitir, yenidenBaslatSec, sinifDegisimi, sinifaGoreDevam, kursBitirildiMi, testZorunluMu, TEST_ZORUNLU_METNI } from './kurs-veri.js';
 
 const MOLA_SN = 20;        // dersler arası mola (20-20-20: uzağa bakma)
 const GECIS_SN = 5;        // mola hatırlatıcısı kapalıyken kısa geçiş
 const OKUMA_MODU = Object.freeze({ 'tekrarli-okuma': 'rehber' }); // kural adı → okuma modu (tekrarlı okuma = aynı metni rehberli yeniden okumak)
 const NEDEN_METNI = Object.freeze({
-  'eksik-ders': 'Günü bitirmek için en az {enAz} dersi tamamlaman gerekiyor.',
-  'anlama-eksik': 'Günü bitirmek için önce anlama okumasını yapman gerekiyor; günün ölçüsü bu ders.',
+  'eksik-ders': 'Günü bitirmek için bugünkü bütün derslerini tamamlaman gerekiyor.',
   'takvim-siniri': 'Bugün bir kurs günü zaten tamamlandı. Sıradaki gün yarın açılır.',
   'yeniden-baslat-bekliyor': 'Önce uzun aradan sonra nasıl devam edeceğini seç.',
   'kurs-bitti': 'Kurs tamamlandı; raporuna bakabilirsin.',
@@ -45,10 +44,17 @@ const bolum = (id, baslik, ...icerik) => el('section', { sinif: 'kurs-kart', 'ar
 const dugme = (metin, sinif, onclick, oz = {}) => el('button', { type: 'button', sinif: `btn ${sinif}`, onclick, ...oz }, metin);
 const tipEtiketi = (ders) => (ders.arac ? aracBilgisi(ders.arac)?.baslik : null) ?? kurallar?.dersTipleri?.[ders.tip]?.etiket ?? ders.tip;
 const kursSayfasinda = () => etkinRota()?.yol === '/kurs';
-const enAzDers = (gun) => Math.min(kurallar.kurs.gunTamamEnAzDers, gun.dersler.length);
 const tamamSayisi = (gun) => gun.dersler.filter((x) => x.durum === 'tamam').length;
 const zorunluMu = (ders) => ders.tip === kurallar.kurs.gunTamamZorunluTip && !ders.arac;
-const bitirilebilir = (gun) => tamamSayisi(gun) >= enAzDers(gun) && gun.dersler.filter(zorunluMu).every((x) => x.durum === 'tamam');
+// S58: gün ancak bütün dersler tamamlanınca biter; S58 öncesi “atlandı” işaretli ders de yapılacak derstir
+const yapilacakMi = (ders) => ders.durum !== 'tamam';
+// Günlük süre aralığı (sınıfın süre seçeneklerinden; ilkokul 10-15, ortaokul 15-20 dk)
+const sureAraligi = () => {
+  const l = kurallar.sureProfilleri.secenekler;
+  const en = Math.min(...l);
+  const enCok = Math.max(...l);
+  return en === enCok ? `${en}` : `${en}-${enCok}`;
+};
 
 // Pekiştirme günü 5. ders: bekleyen kart varsa Tekrar Kartları, yoksa yedek egzersiz
 function dersHedefi(ders) {
@@ -70,6 +76,8 @@ function yonergeMetni(ders, gun) {
   const h = dersHedefi(ders);
   if (h.arac) return `Zamanı gelen ${h.bekleyen} kartını tekrar et. Bitirince Kurs sayfasına dön; ders kendiliğinden işaretlenir.`;
   if (ders.arac) return 'Bugün zamanı gelen kartın yok; onun yerine kısa bir kelime listesi çalışması yapıyorsun.';
+  // S58: dikkat ve hafıza havuzlarındaki bulmacalar (süre yok, ipucu cezasız)
+  if (egzersizBilgisi(h.egzersiz)?.modul === 'bulmaca') return 'Kısa bir bulmaca: süre tutulmaz, acele etme. Takılırsan ipucu kullanabilirsin.';
   switch (ders.tip) {
     case 'goz': return 'Isınma: başını sabit tut, acele etme. Amaç doğru görmek; hız arkasından gelir.';
     case 'hiz':
@@ -142,7 +150,7 @@ async function dersAc(sira, { akis = true } = {}) {
   const okumaModu = OKUMA_MODU[ders.ayar?.mod] ?? ders.ayar?.mod;
   await metinHazirla(ders, tanim.egzersiz);
   if (!kursSayfasinda()) return;
-  const sonraki = gun.dersler.slice(i + 1).some((x) => x.durum === 'bekliyor');
+  const sonraki = gun.dersler.some((x, j) => j !== i && yapilacakMi(x));
   await egzersizAc(tanim, {
     kurs: {
       gun: gun.gun, sira, toplam: gun.dersler.length, baslik: tipEtiketi(ders), yonerge: yonergeMetni(ders, gun),
@@ -158,8 +166,8 @@ async function dersKapandi(gunNo, sira, { turBitti, devam }, akis) {
   if (!s.tamam) { toastGoster(s.hata, { tur: 'hata' }); await sayfaCiz(); return; }
   const gun = bugunkuGun(s.plan);
   if (!gun) { await sayfaCiz(); return; }
-  // Bekleyen ders kalmadıysa gün kendiliğinden biter
-  if (!gun.dersler.some((x) => x.durum === 'bekliyor')) { await gunuBitirVeGoster(); return; }
+  // Yapılacak ders kalmadıysa gün kendiliğinden biter
+  if (!gun.dersler.some(yapilacakMi)) { await gunuBitirVeGoster(); return; }
   await sayfaCiz();
   if (devam && akis && kursSayfasinda()) araGoster(gun, sira);
 }
@@ -167,7 +175,7 @@ async function dersKapandi(gunNo, sira, { turBitti, devam }, akis) {
 // Dersler arası: kısa mola (öneri, zorunlu değil), süre dolunca sıradaki ders kendiliğinden açılır
 function araGoster(gun, sira) {
   const i = gun.dersler.findIndex((x) => x.sira === sira);
-  const sonraki = gun.dersler.slice(i + 1).find((x) => x.durum === 'bekliyor') ?? gun.dersler.find((x) => x.durum === 'bekliyor');
+  const sonraki = gun.dersler.slice(i + 1).find(yapilacakMi) ?? gun.dersler.find(yapilacakMi);
   if (!sonraki) return;
   const mola = molaRehberiAcikMi();
   let kalan = mola ? MOLA_SN : GECIS_SN;
@@ -203,7 +211,7 @@ async function gunuBitirVeGoster() {
   const s = await gunuBitir();
   if (!s.tamam) { toastGoster(s.hata, { tur: 'hata' }); await sayfaCiz(); return; }
   if (!s.tamamlandi) {
-    const m = (NEDEN_METNI[s.neden] ?? 'Gün şu an bitirilemedi.').replace('{enAz}', kurallar?.kurs.gunTamamEnAzDers ?? 3);
+    const m = NEDEN_METNI[s.neden] ?? 'Gün şu an bitirilemedi.';
     toastGoster(m, { tur: 'uyari', sure: 6000 });
     await sayfaCiz();
     return;
@@ -221,7 +229,21 @@ async function gunuBitirVeGoster() {
 }
 
 // ---------- Bölümler ----------
+// S58: ilk kurs: seviye testi zorunlu; süre seçimi ve “Kursu başlat” test bitince gelir
+function testZorunluEkrani() {
+  return [
+    sayfaUst('Akıllı Kurs', `${kurallar.kurs.gunSayisi} gün, her gün ${kurallar.kurs.gundeDers} kısa ders (günde yaklaşık ${sureAraligi()} dakika)`, 'kurs-baslik'),
+    bolum('kurs-nasil-baslik', 'Nasıl çalışır?',
+      el('ul', { sinif: 'kurs-kurallar' }, kurallarAciklamasi(kurallar).map((m) => el('li', { metin: m })))),
+    bolum('kurs-basla-baslik', 'Önce seviye testi',
+      el('p', { metin: TEST_ZORUNLU_METNI }),
+      el('p', { sinif: 'soluk', metin: 'Test kısa ve yarış değil; başlangıç noktanı gösterir. Bitince bu sayfaya dönüp kursunu başlatırsın.' }),
+      el('div', { sinif: 'kurs-eylemler' }, el('a', { sinif: 'btn btn--gunes btn--buyuk', href: '#/testler', metin: 'Seviye testine başla' }))),
+  ];
+}
+
 function baslangicEkrani() {
+  if (testZorunluMu()) return testZorunluEkrani();
   const v = testVerisi();
   const test = v.final ? null : v.baslangic; // kapanmış dönem yeni kursu beslemez
   const S = kurallar.sureProfilleri;
@@ -252,7 +274,7 @@ function baslangicEkrani() {
     await sayfaCiz({ odak: 'kurs-bugun-baslik' });
   });
   return [
-    sayfaUst('Akıllı Kurs', `${kurallar.kurs.gunSayisi} gün, her gün ${kurallar.kurs.gundeDers} kısa ders`, 'kurs-baslik'),
+    sayfaUst('Akıllı Kurs', `${kurallar.kurs.gunSayisi} gün, her gün ${kurallar.kurs.gundeDers} kısa ders (günde yaklaşık ${sureAraligi()} dakika)`, 'kurs-baslik'),
     bolum('kurs-nasil-baslik', 'Nasıl çalışır?',
       el('ul', { sinif: 'kurs-kurallar' }, kurallarAciklamasi(kurallar).map((m) => el('li', { metin: m })))),
     bolum('kurs-basla-baslik', 'Başlamadan önce', testNotu, sureGrubu, el('div', { sinif: 'kurs-eylemler' }, baslat)),
@@ -333,7 +355,7 @@ function gunHaritasi(plan, oz) {
     return el('li', { 'data-durum': durum, 'data-tur': g.tur, 'aria-current': durum === 'bugun' ? 'step' : null, title: g.sonuc ? `${g.sonuc.wpm} k/dk · %${g.sonuc.anlamaYuzde}` : null },
       el('span', { sinif: 'kurs-harita__no', 'aria-hidden': 'true', metin: durum === 'tamam' ? '✓' : String(g.gun) }),
       TUR_ISARET[g.tur] && el('span', { sinif: 'kurs-harita__isaret', 'aria-hidden': 'true', metin: TUR_ISARET[g.tur] }),
-      el('span', { sinif: 'ekran-okuyucu', metin: `Gün ${g.gun}: ${DURUM_METNI[durum]}${TUR_METNI[g.tur] ? `, ${TUR_METNI[g.tur]}` : ''}${g.yorgun ? ', kısa plan' : ''}${ek}` }));
+      el('span', { sinif: 'ekran-okuyucu', metin: `Gün ${g.gun}: ${DURUM_METNI[durum]}${TUR_METNI[g.tur] ? `, ${TUR_METNI[g.tur]}` : ''}${ek}` }));
   });
   return bolum('kurs-harita-baslik', 'Gün haritası',
     el('ol', { sinif: 'kurs-harita', 'aria-label': `${plan.gunler.length} günlük yol` }, ogeler),
@@ -345,7 +367,6 @@ function gunHaritasi(plan, oz) {
 }
 
 function gunNotu(gun) {
-  if (gun.yorgun) return 'Kısa plan: 3 ders, kısa süreler. Hedef bugün değişmez; dinlenmek de çalışmanın parçası.';
   if (gun.kalibrasyon) return 'Bugün kendi hızında okuyacaksın; hız hedefin bu okumaya göre ayarlanacak.';
   if (gun.tur === 'olcum') {
     const son = gun.gun === kurallar.olcum.finalTestiGunu ? ' Bugünü bitirince final testini yapıp başlangıçla karşılaştırabilirsin.' : '';
@@ -355,28 +376,18 @@ function gunNotu(gun) {
   return '';
 }
 
+// S58: “Atla” yok; S58 öncesi atlanmış ders de “sırada” gösterilir ve yapılır
 function dersSatiri(ders, i, gun, kilitli) {
-  const durumMetni = { tamam: 'tamamlandı', atlandi: 'atlandı', bekliyor: 'sırada' }[ders.durum];
+  const durum = ders.durum === 'tamam' ? 'tamam' : 'bekliyor';
+  const durumMetni = { tamam: 'tamamlandı', bekliyor: 'sırada' }[durum];
   const eylemler = [];
   if (!kilitli) {
     const etiket = `Ders ${i + 1}, ${tipEtiketi(ders)}`;
-    if (ders.durum === 'bekliyor') {
-      eylemler.push(dugme('Başla', 'btn--birincil btn--kucuk', () => dersAc(ders.sira), { 'aria-label': `Başla: ${etiket}` }));
-      if (!zorunluMu(ders)) {
-        eylemler.push(dugme('Atla', 'btn--hayalet btn--kucuk', async () => {
-          const s = await dersiIsaretle(gun.gun, ders.sira, 'atlandi');
-          if (!s.tamam) { toastGoster(s.hata, { tur: 'hata' }); return; }
-          const g = bugunkuGun(s.plan);
-          if (g && !g.dersler.some((x) => x.durum === 'bekliyor') && bitirilebilir(g)) { await gunuBitirVeGoster(); return; }
-          await sayfaCiz();
-        }, { 'aria-label': `Atla: ${etiket}` }));
-      }
-    } else {
-      eylemler.push(dugme(ders.durum === 'tamam' ? 'Yeniden yap' : 'Yine de yap', 'btn--hayalet btn--kucuk', () => dersAc(ders.sira, { akis: false }), { 'aria-label': `${ders.durum === 'tamam' ? 'Yeniden yap' : 'Yine de yap'}: ${etiket}` }));
-    }
+    if (durum === 'bekliyor') eylemler.push(dugme('Başla', 'btn--birincil btn--kucuk', () => dersAc(ders.sira), { 'aria-label': `Başla: ${etiket}` }));
+    else eylemler.push(dugme('Yeniden yap', 'btn--hayalet btn--kucuk', () => dersAc(ders.sira, { akis: false }), { 'aria-label': `Yeniden yap: ${etiket}` }));
   }
-  return el('li', { 'data-durum': ders.durum },
-    el('span', { sinif: 'kurs-ders__no', 'aria-hidden': 'true', metin: ders.durum === 'tamam' ? '✓' : ders.durum === 'atlandi' ? '–' : String(i + 1) }),
+  return el('li', { 'data-durum': durum },
+    el('span', { sinif: 'kurs-ders__no', 'aria-hidden': 'true', metin: durum === 'tamam' ? '✓' : String(i + 1) }),
     el('div', { sinif: 'kurs-ders__govde' },
       el('p', { sinif: 'kurs-ders__ust' },
         el('strong', { metin: tipEtiketi(ders) }),
@@ -392,16 +403,13 @@ function bugunBolumu(plan, oz) {
   if (!gun) return null;
   const kilitli = oz.bugunTamam;
   const tamam = tamamSayisi(gun);
-  const ilk = gun.dersler.find((x) => x.durum === 'bekliyor');
-  const rozet = gun.yorgun ? 'Kısa plan' : gun.kalibrasyon ? 'Kendi hızın' : gun.tur === 'olcum' ? 'Ölçüm günü' : gun.tur === 'pekistirme' ? 'Pekiştirme günü' : null;
+  const ilk = gun.dersler.find(yapilacakMi);
+  const rozet = gun.kalibrasyon ? 'Kendi hızın' : gun.tur === 'olcum' ? 'Ölçüm günü' : gun.tur === 'pekistirme' ? 'Pekiştirme günü' : null;
   const not = gunNotu(gun);
   const eylemler = [];
   if (!kilitli) {
     if (ilk) eylemler.push(dugme(tamam ? 'Sıradaki derse devam et' : 'Bugünkü derslere başla', 'btn--gunes btn--buyuk', () => dersAc(ilk.sira)));
-    if (ilk && bitirilebilir(gun)) eylemler.push(dugme('Günü şimdi bitir', 'btn--ikincil', () => gunuBitirVeGoster()));
-    const hicYapilmadi = !gun.dersler.some((x) => x.durum === 'tamam');
-    if (hicYapilmadi && !gun.yorgun) eylemler.push(dugme('Bugün yorgunum (kısa plan)', 'btn--hayalet', () => yorgunDegistir(true)));
-    if (hicYapilmadi && gun.yorgun) eylemler.push(dugme('Normal plana dön', 'btn--hayalet', () => yorgunDegistir(false)));
+    else eylemler.push(dugme('Günü tamamla', 'btn--gunes btn--buyuk', () => gunuBitirVeGoster())); // bütün dersler tamam ama gün kendiliğinden bitmediyse
   }
   return el('section', { sinif: 'kurs-kart kurs-gun', 'aria-labelledby': 'kurs-bugun-baslik' },
     el('div', { sinif: 'kurs-gun__ust' },
@@ -409,17 +417,10 @@ function bugunBolumu(plan, oz) {
       rozet && el('span', { sinif: 'rozet rozet--birincil', metin: rozet })),
     kilitli
       ? el('p', { sinif: 'bildirim bildirim--basari', metin: `Bugünkü kurs günün tamam. Gün ${gun.gun} yarın açılır; bugün dinlenebilir ya da serbest çalışabilirsin.` })
-      : el('p', { sinif: 'soluk', metin: `${gun.dersler.length} dersten ${tamam} tamamlandı. Günü bitirmek için en az ${enAzDers(gun)} ders ve anlama okuması gerekir.` }),
+      : el('p', { sinif: 'soluk', metin: `${gun.dersler.length} dersten ${tamam} tamamlandı. Bütün dersleri bitirince gün tamamlanır.` }),
     not && el('p', { sinif: 'kurs-gun__not', metin: not }),
     el('ol', { sinif: 'kurs-dersler', 'aria-label': 'Bugünün dersleri' }, gun.dersler.map((x, i) => dersSatiri(x, i, gun, kilitli))),
     eylemler.length ? el('div', { sinif: 'kurs-eylemler' }, eylemler) : null);
-}
-
-async function yorgunDegistir(acik) {
-  const s = await yorgunModu(acik);
-  if (!s.tamam) { toastGoster(s.hata, { tur: 'hata' }); return; }
-  toastGoster(acik ? 'Bugün kısa plan: 3 ders. Hedef değişmez.' : 'Normal plana döndün.', { tur: 'basari' });
-  await sayfaCiz({ odak: 'kurs-bugun-baslik' });
 }
 
 function bittiBolumu(plan) {
@@ -482,7 +483,7 @@ async function sayfaCiz({ odak } = {}) {
 
   // Pekiştirme dersi Tekrar Kartları’nda yapıldıysa dönüşte kendiliğinden işaretlenir
   const g = plan && !plan.durum.yenidenBaslatmaOnerisi ? bugunkuGun(plan) : null;
-  const tekrarDersi = g?.dersler.find((x) => x.arac && x.durum === 'bekliyor');
+  const tekrarDersi = g?.dersler.find((x) => x.arac && yapilacakMi(x));
   if (tekrarDersi && !kursOzeti(plan, gunAnahtari(), kurallar).bugunTamam) {
     let yapilan = 0;
     try { yapilan = bugununTekrari().yapilan; } catch { /* srs okunamadı */ }

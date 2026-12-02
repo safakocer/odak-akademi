@@ -1,4 +1,4 @@
-// Bugünün Görevi kartı (S37b: ikinci okuma hazırsa Kaybolan Satırlar; bağlantı ?mod=kaybolan ile modu seçili açar; S35c, ana sayfa; S20’nin “Bugün” kartı buna katıldı): günlük hedef çubuğu ve “bugünlük yeter”, XP seviyesi ve seri, veli haftalık hedefi; kurs sürüyorsa bugünkü dersler (sırada/tamam/atlandı), yoksa gün içinde değişmeyen öneri listesi (gorev-veri.js; depo gorev:<profilId>), bekleyen tekrar kartları, kurs karnesi bağlantısı; çocukta ifadeli Fener (mesajsız; ana sayfa balonuyla çakışmaz). S35c-d: kompakt düzen (tek satır başlık ve hedef, ince satırlar), Fener 60 px; S35c-d2: tek sütun, hedef listenin üstünde, seviye ve bağlantılar kurs düğmesinin sağında; S50b: seviye rozetinde numara yerine seviye ikonu (halka yine ilerlemeyi gösterir), seviye bilgisi yeni API’yle (XP + etkin gün); S57: katlanır özet: hedef çubuğunun altında tek “Sıradaki” düğmesi (öneride ilk tamamlanmamış adım, kursta sıradaki ders → kurs sayfası), liste ve not “Tüm adımlar” bölümünde (yerli details, açık/kapalı gorevAcik:<profilId>), başlığın altında seri ve son 7 günün çalışma süresi (ana sayfanın kısa özet kutuları kalktı)
+// Bugünün Görevi kartı (S58: kursta “atlandı” durumu yok, S58 öncesi atlanan ders sırada gösterilir; S37b: ikinci okuma hazırsa Kaybolan Satırlar; bağlantı ?mod=kaybolan ile modu seçili açar; S35c, ana sayfa; S20’nin “Bugün” kartı buna katıldı): günlük hedef çubuğu ve “bugünlük yeter”, XP seviyesi ve seri, veli haftalık hedefi; kurs sürüyorsa bugünkü dersler (sırada/tamam/atlandı), yoksa gün içinde değişmeyen öneri listesi (gorev-veri.js; depo gorev:<profilId>), bekleyen tekrar kartları, kurs karnesi bağlantısı; çocukta ifadeli Fener (mesajsız; ana sayfa balonuyla çakışmaz). S35c-d: kompakt düzen (tek satır başlık ve hedef, ince satırlar), Fener 60 px; S35c-d2: tek sütun, hedef listenin üstünde, seviye ve bağlantılar kurs düğmesinin sağında; S50b: seviye rozetinde numara yerine seviye ikonu (halka yine ilerlemeyi gösterir), seviye bilgisi yeni API’yle (XP + etkin gün); S57: katlanır özet: hedef çubuğunun altında tek “Sıradaki” düğmesi (öneride ilk tamamlanmamış adım, kursta sıradaki ders → kurs sayfası), liste ve not “Tüm adımlar” bölümünde (yerli details, açık/kapalı gorevAcik:<profilId>), başlığın altında seri ve son 7 günün çalışma süresi (ana sayfanın kısa özet kutuları kalktı)
 import { el, spriteIkon } from '../../core/ui.js';
 import { oku, yaz, sil } from '../../core/storage.js';
 import { kayitlariGetir, ozet as kayitOzeti } from '../../core/metrics.js';
@@ -197,7 +197,7 @@ function dersAdi(ders, tekrarKalan) {
   if (ders.arac) return (tekrarKalan > 0 ? aracBilgisi(ders.arac)?.baslik : egzersizBilgisi(ders.yedekEgzersiz)?.baslik) ?? ders.arac;
   return egzersizBilgisi(ders.egzersiz)?.baslik ?? ders.egzersiz ?? '';
 }
-const DERS_DURUMU = Object.freeze({ bekliyor: 'sirada', tamam: 'tamam', atlandi: 'atlandi' });
+const DERS_DURUMU = Object.freeze({ bekliyor: 'sirada', tamam: 'tamam', atlandi: 'sirada' }); // S58: kursta atlama yok; S58 öncesi atlanan ders de sırada
 
 // S35c-d5: seviye rozeti (çevresindeki halka bir sonraki seviyeye ilerlemeyi gösterir; süs, ekran okuyucuya gizli) + iki satır yazı.
 // S50b: rozetin ortasında numara yerine seviyenin ikonu (küçük boyda yıldız halkası çizilmez; Kaptan Yıldızı yazıda); kalan koşul XP’de yoksa etkin gün
@@ -271,9 +271,9 @@ export async function gorevKartiCiz(kap, profil) {
     const tamam = dersler.filter((x) => x.durum === 'tamam').length;
     baslik = sablon(M.kursBaslik, { gun: k.gun.gun, toplam: k.plan.gunler.length });
     satirlar = dersler.map((x, i) => satir(i, { durum: DERS_DURUMU[x.durum] ?? 'sirada', ad: dersAdi(x, t?.kalan ?? 0), dk: x.dk }));
-    const bekleyen = dersler.find((x) => x.durum === 'bekliyor');
+    const bekleyen = dersler.find((x) => x.durum !== 'tamam');
     // Kurs bugün tekrar dersi içeriyorsa ayrı tekrar satırı gösterilmez (aynı iş iki kez görünmesin)
-    if (!dersler.some((x) => x.arac === 'tekrar' && x.durum === 'bekliyor')) satirlar.push(tekrarSatiri(M, t, satirlar.length));
+    if (!dersler.some((x) => x.arac === 'tekrar' && x.durum !== 'tamam')) satirlar.push(tekrarSatiri(M, t, satirlar.length));
     // Kurs dersleri tek tek açılmaz: “Sıradaki” kurs sayfasına götürür, sıradaki dersin adını gösterir
     siradaki = bekleyen
       ? siradakiDugmesi({ etiket: M.kursDevam, ad: dersAdi(bekleyen, t?.kalan ?? 0), dk: bekleyen.dk, href: '#/kurs' })

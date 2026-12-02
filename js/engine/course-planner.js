@@ -1,5 +1,5 @@
-// Akıllı Kurs planlayıcı (S18b; S37b: pekiştirme günlerinin anlama dersi isteğe bağlı pekistirme.anlamaModu ile (ör. Kaybolan Satırlar; null ya da yoksa havuzdaki mod), değer denetlenir; S34a: 2-8. sınıf, sınıfa göre havuz ve modları kurs-veri.js kurallara uygular; S34d: sınıf bantları (sinifBantlari) planın sınıfına göre kurallara işlenir; S36a: kurallarda hız 30-500 dışına çıkamaz): kural tabanlı uyarlanabilir 21 günlük plan. Saf fonksiyonlar (girdi değişmez, yeni nesne döner); tüm değerler data/course-rules.json'dan
-// Kullanım: kurallariYukle() → (sinifKurallari(K, sinif)) → planOlustur({ sinif, profilDk, bugun, baslangicTesti, kurallar }) → her gün: atlananGunIsle → (yorgunModuUygula) → dersDurumuAyarla → gunSonuGuncelle
+// Akıllı Kurs planlayıcı (S58: aynı gün aynı egzersiz iki kez yok (pekiştirmenin yedek egzersizi dahil), havuzda dün yapılmayan önce, esnek ders yalnız günde boş egzersizi kalan tiplerden; gün ancak bütün dersler tamamlanınca biter; kısa plan (yorgun modu) kaldırıldı; S18b; S37b: pekiştirme günlerinin anlama dersi isteğe bağlı pekistirme.anlamaModu ile (ör. Kaybolan Satırlar; null ya da yoksa havuzdaki mod), değer denetlenir; S34a: 2-8. sınıf, sınıfa göre havuz ve modları kurs-veri.js kurallara uygular; S34d: sınıf bantları (sinifBantlari) planın sınıfına göre kurallara işlenir; S36a: kurallarda hız 30-500 dışına çıkamaz): kural tabanlı uyarlanabilir 21 günlük plan. Saf fonksiyonlar (girdi değişmez, yeni nesne döner); tüm değerler data/course-rules.json'dan
+// Kullanım: kurallariYukle() → (sinifKurallari(K, sinif)) → planOlustur({ sinif, profilDk, bugun, baslangicTesti, kurallar }) → her gün: atlananGunIsle → bugunuYenile → dersDurumuAyarla → gunSonuGuncelle
 
 export const PLAN_SURUMU = 1;
 const GUN_DESENI = /^\d{4}-\d{2}-\d{2}$/;
@@ -26,7 +26,7 @@ function yuvarla(n, K) {
 // ---------- Kurallar ----------
 // Planlayıcının okuduğu her değer; biri eksikse kural dosyası geçersiz sayılır
 const ZORUNLU_YOLLAR = [
-  'surum', 'kurs.gunSayisi', 'kurs.gundeDers', 'kurs.takvimGunundeEnCokKursGunu', 'kurs.gunTamamEnAzDers', 'kurs.gunTamamZorunluTip',
+  'surum', 'kurs.gunSayisi', 'kurs.gundeDers', 'kurs.takvimGunundeEnCokKursGunu', 'kurs.gunTamamZorunluTip',
   'kurs.enUzunTakvimGun', 'gunTurleri.pekistirmeAraligi', 'gunTurleri.olcumGunleri', 'gunTurleri.cakismaOnceligi', 'gunTurleri.hedefArtisiYok',
   'baslangic.sinifVarsayilanWpm', 'baslangic.testAnlamaDusukCarpani', 'baslangic.hizliGecisteTestsiz', 'kalibrasyon.okumaModu', 'kalibrasyon.anlamaDusukCarpani',
   'hedef.wpmSinir', 'hedef.artisKademeleri', 'hedef.baslangicKademe', 'hedef.ustSinirOrani', 'hedef.ustSinirOraniAralik', 'hedef.tabanOrani',
@@ -35,8 +35,7 @@ const ZORUNLU_YOLLAR = [
   'hedef.tavanda.agirlikDegisimi', 'anlama.esik', 'anlama.ileriEsik', 'anlama.dusukSeriEsigi', 'anlama.dusukSeriDusus',
   'olcum.okumaModu', 'olcum.metin', 'olcum.dersSirasi', 'olcum.hizDersiCarpani', 'olcum.yukariKalibrasyon.wpmOrani',
   'olcum.yukariKalibrasyon.enAzAnlama', 'olcum.asagiKalibrasyon.wpmOrani', 'olcum.guncellenenEksenler', 'ara.kurallar', 'ara.kaldigimYerdenEylem',
-  'yorgun.dersler', 'yorgun.sureProfili', 'yorgun.hedefArtisi', 'yorgun.anlamaSayilir', 'yorgun.kursGunuSayilir', 'yorgun.esnekKrediTuketimi',
-  'yorgun.ardArdaOneriEsigi', 'yorgun.oneri', 'olcum.finalTestiGunu', 'ara.yenidenBaslatmaSecenekleri',
+  'olcum.finalTestiGunu', 'ara.yenidenBaslatmaSecenekleri',
   'sureProfilleri.varsayilan', 'sureProfilleri.secenekler', 'slotlar', 'pekistirme.hizDersiModu', 'pekistirme.besinciDers.tip',
   'pekistirme.besinciDers.arac', 'pekistirme.zorlukFarki', 'dersTipleri', 'agirlik.temel', 'agirlik.enZayifEk', 'agirlik.ikinciZayifEk',
   'agirlik.dengeliFark', 'agirlik.enAzEksen', 'agirlik.esitlikSirasi', 'agirlik.ayniTipGunlukEnCok', 'kararOnceligi', 'korumalar',
@@ -68,7 +67,6 @@ function temelDenetle(K) {
     for (const dk of K.sureProfilleri.secenekler) if (!K.sureProfilleri[String(dk)]) eksik.push(`sureProfilleri.${dk}`);
     for (const [t, b] of Object.entries(K.dersTipleri)) if (!Array.isArray(b.havuz) || !b.havuz.length || !b.eksen) eksik.push(`dersTipleri.${t}`);
     if (!K.sureProfilleri.secenekler.includes(K.sureProfilleri.varsayilan)) eksik.push('sureProfilleri.varsayilan (seçeneklerde olmalı)');
-    if (!K.sureProfilleri[String(K.yorgun.sureProfili)]) eksik.push(`sureProfilleri.${K.yorgun.sureProfili} (yorgun.sureProfili)`);
     const [en, enCok] = Array.isArray(K.hedef.wpmSinir) ? K.hedef.wpmSinir : [];
     if (!(en > 0 && enCok > en)) eksik.push('hedef.wpmSinir ([en, enCok], en < enCok)');
     else if (!hizGecerli(en) || !hizGecerli(enCok)) eksik.push(`hedef.wpmSinir (${HIZ_SINIRI[0]}-${HIZ_SINIRI[1]} içinde olmalı)`);
@@ -195,9 +193,11 @@ export function agirlikHesapla(eksenPuanlari, K, tavanda = false) {
   return ag;
 }
 
-// Kredili dağıtım: her slotta krediye ağırlık eklenir, en yüksek seçilir (eşitlikte esitlikSirasi), seçilenden toplam ağırlık düşülür
-function esnekSec(sim, gunSayac, K) {
-  const tipler = tipListesi(K);
+// Kredili dağıtım: her slotta krediye ağırlık eklenir, en yüksek seçilir (eşitlikte esitlikSirasi), seçilenden toplam ağırlık düşülür.
+// S58: bosVar(tip) false olan tip (havuzunda bugün yapılmamış egzersiz kalmadı) bu slotta yok sayılır, kredisi de değişmez; hiç tip kalmazsa null
+function esnekSec(sim, gunSayac, K, bosVar = () => true) {
+  const tipler = tipListesi(K).filter(bosVar);
+  if (!tipler.length) return null;
   const toplam = tipler.reduce((t, x) => t + (sim.agirlik[x] ?? 0), 0);
   for (const t of tipler) sim.kredi[t] = (sim.kredi[t] ?? 0) + (sim.agirlik[t] ?? 0);
   let sec = null;
@@ -237,11 +237,29 @@ function sabitTipSayilari(plan) {
   return s;
 }
 
-function havuzdan(tip, sim, K) {
+// S58: havuzdan sıradaki egzersiz; bugün yapılan (gunde) atlanır, dün yapılan (dun) mümkünse atlanır. Sayaç seçilenin bir sonrasına geçer (havuz döner, aynı şey art arda gelmez)
+function havuzdan(tip, sim, K, gunde = new Set(), dun = new Set()) {
   const b = K.dersTipleri[tip];
   const i = sim.tipSayaci[tip] ?? 0;
-  sim.tipSayaci[tip] = i + 1;
-  return { egzersiz: b.havuz[i % b.havuz.length], mod: b.modlar?.length ? b.modlar[i % b.modlar.length] : undefined };
+  const n = b.havuz.length;
+  const uygun = (j, dunSayilir) => !gunde.has(b.havuz[j % n]) && (dunSayilir || !dun.has(b.havuz[j % n]));
+  let secilen = i;
+  for (const dunSayilir of [false, true]) {
+    const j = Array.from({ length: n }, (_, k) => i + k).find((x) => uygun(x, dunSayilir));
+    if (j !== undefined) { secilen = j; break; }
+  }
+  sim.tipSayaci[tip] = secilen + 1;
+  const egzersiz = b.havuz[secilen % n];
+  gunde.add(egzersiz);
+  return { egzersiz, mod: b.modlar?.length ? b.modlar[i % b.modlar.length] : undefined };
+}
+
+// S58: pekiştirme gününün yedek egzersizi (tekrar kartı yoksa): bugün başka derste yoksa kural dosyasındaki, varsa aynı tipin havuzundan bugün olmayan ilk egzersiz
+function yedekSec(b, K, gunde) {
+  const havuz = K.dersTipleri[b.tip]?.havuz ?? [];
+  const ad = !gunde.has(b.yedekEgzersiz) ? b.yedekEgzersiz : havuz.find((x) => !gunde.has(x)) ?? b.yedekEgzersiz;
+  gunde.add(ad);
+  return ad;
 }
 
 function hizCarpani(tur, d, K) {
@@ -249,23 +267,26 @@ function hizCarpani(tur, d, K) {
   return d.dusukSeri > 0 ? K.hedef.hizDersiCarpaniDondurulmus : K.hedef.hizDersiCarpani;
 }
 
-// Tek günü üretir; sim (kredi, tipSayaci, agirlik) yerinde ilerler
-function gunUret(n, sim, { K, d, profilDk, hedefWpm, kalibrasyon }) {
+// Tek günü üretir; sim (kredi, tipSayaci, agirlik) yerinde ilerler. S58: dun = önceki günün egzersizleri; gün sonundaki sim simSonu’nda saklanır (gün bitince durum ona geçer)
+function gunUret(n, sim, { K, d, profilDk, hedefWpm, kalibrasyon, dun = new Set() }) {
   const tur = gunTuru(n, K);
   const profil = K.sureProfilleri[String(profilDk)];
   const plan = slotPlani(tur, K);
   const sayac = sabitTipSayilari(plan);
   const pek = tur === 'pekistirme';
   let esnekSira = 0;
+  const gunde = new Set();
+  const bosVar = (tip) => K.dersTipleri[tip].havuz.some((ad) => !gunde.has(ad));
   const dersler = plan.map((slot, i) => {
     const dk = slot.esnekYeri ? profil.esnek[esnekSira++] ?? profil.esnek.at(-1) : profil[slot.tip];
     const ders = { sira: i + 1, tip: slot.tip, dk, sabit: !slot.esnekYeri || !!slot.tekrar, ayar: {}, durum: 'bekliyor' };
     if (slot.tekrar) {
       const b = K.pekistirme.besinciDers;
-      return { ...ders, arac: b.arac, kosul: b.kosul, yedekEgzersiz: b.yedekEgzersiz };
+      return { ...ders, arac: b.arac, kosul: b.kosul, yedekEgzersiz: yedekSec(b, K, gunde) };
     }
-    if (slot.tip === 'esnek') ders.tip = esnekSec(sim, sayac, K);
-    const { egzersiz, mod } = havuzdan(ders.tip, sim, K);
+    // S58: esnek ders yalnız havuzunda bugün yapılmamış egzersiz kalan tiplerden (hiçbirinde kalmadıysa, kurallar buna izin vermemeli, eski seçim)
+    if (slot.tip === 'esnek') ders.tip = esnekSec(sim, sayac, K, bosVar) ?? esnekSec(sim, sayac, K);
+    const { egzersiz, mod } = havuzdan(ders.tip, sim, K, gunde, dun);
     ders.egzersiz = egzersiz;
     if (ders.tip === 'hiz') {
       ders.ayar.mod = d.tavanda ? K.hedef.tavanda.hizDersiModu : pek ? K.pekistirme.hizDersiModu : mod;
@@ -281,7 +302,10 @@ function gunUret(n, sim, { K, d, profilDk, hedefWpm, kalibrasyon }) {
     if (!ders.ayar.mod) delete ders.ayar.mod;
     return ders;
   });
-  return { gun: n, tur, hedefWpm: hedefWpm ?? null, yorgun: false, kalibrasyon: !!kalibrasyon, tarih: null, tamamlandi: false, dersler, sonuc: null, karar: null };
+  return {
+    gun: n, tur, hedefWpm: hedefWpm ?? null, kalibrasyon: !!kalibrasyon, tarih: null, tamamlandi: false, dersler, sonuc: null, karar: null,
+    simSonu: { kredi: { ...sim.kredi }, tipSayaci: { ...sim.tipSayaci } },
+  };
 }
 
 const korumaliHiz = (w, K) => yuvarla(sinirla(w, ...K.hedef.wpmSinir), K);
@@ -294,8 +318,9 @@ function gelecekUret(p, K) {
   const sim = { kredi: { ...d.kredi }, tipSayaci: { ...d.tipSayaci }, agirlik: { ...d.agirlik } };
   for (let n = d.gun; n <= K.kurs.gunSayisi; n++) {
     if (p.gunler[n - 1]?.tamamlandi) continue;
+    const dun = new Set((p.gunler[n - 2]?.dersler ?? []).map((x) => x.egzersiz).filter(Boolean));
     p.gunler[n - 1] = gunUret(n, sim, {
-      K, d, profilDk: p.profilDk,
+      K, d, profilDk: p.profilDk, dun,
       hedefWpm: n === d.gun ? d.hedefWpm : null,
       kalibrasyon: n === d.gun && d.kalibrasyonBekliyor,
     });
@@ -303,8 +328,13 @@ function gelecekUret(p, K) {
   return p;
 }
 
-// Tamamlanan günün kredi ve sayaç etkisi (gün üretilirken yapılanın aynısı; yorgun günde yalnız kalan esnek dersler)
+// Tamamlanan günün kredi ve sayaç etkisi (gün üretilirken yapılanın aynısı). S58: gün simSonu taşıyorsa doğrudan o; S58 öncesi günlerde eski yeniden oynatma (kısa planda yalnız kalan esnek dersler)
 function gunEtkisiniIsle(d, gun, K) {
+  if (gun.simSonu) {
+    d.kredi = { ...gun.simSonu.kredi };
+    d.tipSayaci = { ...gun.simSonu.tipSayaci };
+    return;
+  }
   const sim = { kredi: { ...d.kredi }, tipSayaci: { ...d.tipSayaci }, agirlik: d.agirlik };
   const sayac = sabitTipSayilari(slotPlani(gun.tur, K));
   const esnekSayisi = gun.dersler.filter((x) => !x.sabit).length;
@@ -360,9 +390,9 @@ export function planOlustur(girdi) {
   const s = sinirlarHesapla(wpm, K);
   const durum = {
     gun: 1, hedefWpm: wpm, baslangicWpm: wpm, ...s,
-    kademe: Math.min(K.hedef.baslangicKademe, s.enCokKademe), dusukSeri: 0, yorgunSeri: 0,
+    kademe: Math.min(K.hedef.baslangicKademe, s.enCokKademe), dusukSeri: 0,
     tavanda: false, kalibrasyonBekliyor: kalibrasyon, yenidenBaslatmaOnerisi: false, uzunAraSoruldu: false,
-    oneri: null, araIslenen: null, sayilmayanTarih: null, bitti: false, sonKarar: null, eksenPuanlari,
+    araIslenen: null, sayilmayanTarih: null, bitti: false, sonKarar: null, eksenPuanlari,
     agirlik: {}, kredi: Object.fromEntries(tipler.map((t) => [t, 0])), tipSayaci: Object.fromEntries(tipler.map((t) => [t, 0])),
   };
   durum.agirlik = agirlikHesapla(eksenPuanlari, K, false);
@@ -407,7 +437,7 @@ export function dersDurumuAyarla(plan, gun, sira, durum) {
 /**
  * gunSonucu: { gun?, tarih (YYYY-AA-GG), dersler?: { sira: durum }, wpm?, anlamaYuzde?, eoh? } (wpm/anlama: günün anlama dersinin sonucu)
  * Döner: { plan, tamamlandi, ilerledi (kurs günü arttı mı), karar: { kod, onceki, yeni } | null, neden? }
- * neden: kurs-bitti | yeniden-baslat-bekliyor | tarih-gecersiz | takvim-siniri | gun-uyusmaz | eksik-ders | anlama-eksik
+ * neden: kurs-bitti | yeniden-baslat-bekliyor | tarih-gecersiz | takvim-siniri | gun-uyusmaz | eksik-ders (S58: günün bütün dersleri tamamlanmadan gün bitmez)
  */
 export function gunSonuGuncelle(plan, gunSonucu, kurallar) {
   const K = kurallariAl(kurallar, plan?.sinif);
@@ -428,15 +458,11 @@ export function gunSonuGuncelle(plan, gunSonucu, kurallar) {
     const ders = gun.dersler.find((x) => x.sira === Number(sira));
     if (ders && DERS_DURUMLARI.includes(durum)) ders.durum = durum;
   }
-  const tamam = gun.dersler.filter((x) => x.durum === 'tamam').length;
-  if (tamam < Math.min(K.kurs.gunTamamEnAzDers, gun.dersler.length)) return red('eksik-ders');
-  const zorunlu = gun.dersler.find((x) => x.tip === K.kurs.gunTamamZorunluTip);
-  if (zorunlu && zorunlu.durum !== 'tamam') return red('anlama-eksik');
+  if (gun.dersler.some((x) => x.durum !== 'tamam')) return red('eksik-ders');
 
   const wpm = sayi(gs.wpm);
   const anlama = sayi(gs.anlamaYuzde);
-  const anlamaSayilmaz = gun.yorgun && !K.yorgun.anlamaSayilir;
-  const veri = !anlamaSayilmaz && wpm !== undefined && anlama !== undefined;
+  const veri = wpm !== undefined && anlama !== undefined;
   const hedef = gun.hedefWpm ?? d.hedefWpm;
   const tuttu = veri && wpm >= hedef * K.hedef.tutmaToleransi;
   const yarinTur = d.gun < K.kurs.gunSayisi ? gunTuru(d.gun + 1, K) : null;
@@ -445,7 +471,7 @@ export function gunSonuGuncelle(plan, gunSonucu, kurallar) {
   const aday = [];
   let seri = d.dusukSeri;
   if (!veri) {
-    aday.push({ tur: 'sabit', kod: anlamaSayilmaz ? 'sabit-yorgun' : 'sabit-veri-yok', yeni: hedef });
+    aday.push({ tur: 'sabit', kod: 'sabit-veri-yok', yeni: hedef });
   } else {
     if (gun.kalibrasyon) {
       // Not: anlama düşükken kalibrasyon hedefi yükseltmez (önceki hedeften büyük olamaz)
@@ -468,7 +494,6 @@ export function gunSonuGuncelle(plan, gunSonucu, kurallar) {
     if (anlama >= K.anlama.esik) {
       const engel = (kod) => aday.push({ tur: 'sabit', katman: 'artir', kod, yeni: hedef });
       if (!tuttu) engel('sabit-tutmadi');
-      else if (gun.yorgun && !K.yorgun.hedefArtisi) engel('sabit-yorgun');
       else if (K.gunTurleri.hedefArtisiYok.includes(gun.tur) || K.gunTurleri.hedefArtisiYok.includes(yarinTur)) engel('sabit-gun-turu');
       else if (d.tavanda || d.artisKapali) engel('tavan');
       else {
@@ -519,19 +544,7 @@ export function gunSonuGuncelle(plan, gunSonucu, kurallar) {
   gunEtkisiniIsle(d, gun, K);
   agirlikYenile(d, K);
 
-  d.yorgunSeri = gun.yorgun ? d.yorgunSeri + 1 : 0;
-  d.oneri = d.yorgunSeri >= K.yorgun.ardArdaOneriEsigi ? K.yorgun.oneri : null;
-
   const karar = { kod, onceki: hedef, yeni: yeniHedef };
-  // Yorgun gün kurs gününe sayılmıyorsa: takvim günü dolar, kurs günü ilerlemez; gün yarın normal planla yeniden gelir
-  if (gun.yorgun && !K.yorgun.kursGunuSayilir) {
-    p.sonAktif = gs.tarih;
-    d.sayilmayanTarih = gs.tarih;
-    d.araIslenen = null;
-    d.sonKarar = { ...karar, gun: gun.gun, tarih: gs.tarih };
-    gelecekUret(p, K);
-    return { plan: p, tamamlandi: true, ilerledi: false, karar };
-  }
   Object.assign(gun, {
     tamamlandi: true, tarih: gs.tarih, karar,
     sonuc: veri ? { wpm, anlamaYuzde: anlama, eoh: sayi(gs.eoh) ?? yuvarla((wpm * anlama) / 100, K), tuttu } : null,
@@ -612,38 +625,17 @@ export function yenidenBaslat(plan, secim, { bugun, kurallar, girdi } = {}) {
   return gelecekUret(p, K);
 }
 
-// ---------- Yorgun modu ----------
-/** Bugünkü kurs gününü kısa plana çevirir (göz + anlama + 1 esnek, yorgun.sureProfili süreleri: 5-8 15 dk, ilkokul 10 dk). Döner: { plan, degisti, neden? } */
-export function yorgunModuUygula(plan, gun, kurallar) {
+// ---------- S58: eski günün yenilenmesi ----------
+/**
+ * S58 öncesi hazırlanmış (simSonu yok) ya da kısa plana çevrilmiş bugünkü gün, henüz hiç ders tamamlanmadıysa yeni kurallarla yeniden hazırlanır
+ * (aynı gün tekrar yok, kısa plan yok). Ders yapılmışsa gün olduğu gibi biter; sonraki günler zaten yeni kurallarla gelir. Döner: { plan, degisti }
+ */
+export function bugunuYenile(plan, kurallar) {
   const K = kurallariAl(kurallar, plan?.sinif);
   const p = kopya(plan);
   const d = p.durum;
-  const g = p.gunler[gun - 1];
-  if (d.bitti || gun !== d.gun || !g || g.tamamlandi) return { plan: p, degisti: false, neden: 'gun-uygun-degil' };
-  if (g.yorgun) return { plan: p, degisti: false, neden: 'zaten-yorgun' };
-  const profil = K.sureProfilleri[String(K.yorgun.sureProfili)];
-  const kalan = [...g.dersler];
-  const secilen = [];
-  let esnekSira = 0;
-  for (const tip of K.yorgun.dersler) {
-    if (tip === 'esnek' && esnekSira >= K.yorgun.esnekKrediTuketimi) continue;
-    const i = kalan.findIndex((x) => (tip === 'esnek' ? !x.sabit : x.tip === tip && x.sabit));
-    if (i < 0) continue;
-    const ders = kalan.splice(i, 1)[0];
-    ders.dk = tip === 'esnek' ? profil.esnek[esnekSira++] ?? profil.esnek.at(-1) : profil[tip] ?? ders.dk;
-    secilen.push(ders);
-  }
-  g.dersler = secilen.sort((a, b) => a.sira - b.sira);
-  g.yorgun = true;
-  return { plan: p, degisti: true };
-}
-
-/** Yorgun modunu geri alır (henüz ders tamamlanmadıysa): gün normal plana döner */
-export function yorgunModuKaldir(plan, gun, kurallar) {
-  const K = kurallariAl(kurallar, plan?.sinif);
-  const p = kopya(plan);
-  const g = p.gunler[gun - 1];
-  if (!g?.yorgun || g.tamamlandi || gun !== p.durum.gun || g.dersler.some((x) => x.durum === 'tamam')) return { plan: p, degisti: false };
+  const g = p.gunler[d.gun - 1];
+  if (d.bitti || d.yenidenBaslatmaOnerisi || !g || g.tamamlandi || (g.simSonu && !g.yorgun) || g.dersler.some((x) => x.durum === 'tamam')) return { plan: p, degisti: false };
   return { plan: gelecekUret(p, K), degisti: true };
 }
 

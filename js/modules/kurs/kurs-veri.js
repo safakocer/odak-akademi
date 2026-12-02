@@ -1,14 +1,14 @@
-// Kurs verisi (S18b; S37b: pekiştirme günündeki anlama modu da sınıfın izinli okuma modlarına göre süzülür; S19: geliştirici denemesi için tarih kaydırma; S34a: kurallar profilin sınıfına uyarlanır, sınıf değişince uyarı ve seçenek; S34d: önce kural dosyasındaki sınıf bantları işlenir, okuma hızı ölçeği testten ya da sınıf bandından; S35b: kurs karnesi satırları, kurs başındaki kayıt, bitirme denetimi): planı kurs:<profilId> anahtarında saklar; planlayıcıyı başlangıç testi, metrics kayıtları ve bugünün tarihiyle bağlar (ekran yok)
+// Kurs verisi (S58: ilk kursta seviye testi zorunlu (testZorunluMu; kursBaslat da denetler), kısa plan kaldırıldı, açılışta S58 öncesi hazırlanmış bugünkü gün yenilenir; S18b; S37b: pekiştirme günündeki anlama modu da sınıfın izinli okuma modlarına göre süzülür; S19: geliştirici denemesi için tarih kaydırma; S34a: kurallar profilin sınıfına uyarlanır, sınıf değişince uyarı ve seçenek; S34d: önce kural dosyasındaki sınıf bantları işlenir, okuma hızı ölçeği testten ya da sınıf bandından; S35b: kurs karnesi satırları, kurs başındaki kayıt, bitirme denetimi): planı kurs:<profilId> anahtarında saklar; planlayıcıyı başlangıç testi, metrics kayıtları ve bugünün tarihiyle bağlar (ekran yok)
 import { oku, yaz, sil } from '../../core/storage.js';
 import { etkinProfil } from '../../core/store.js';
 import { gunAnahtari, sayi } from '../../core/utils.js';
 import { modulKayitlari, rekorAlani, kayitKademesi, ayniKademe } from '../../core/metrics.js';
 import { testVerisi, sinifOlcegi, sonucOlcegi } from '../testler/test-veri.js';
-import { egzersizBilgisi, aracBilgisi, kartUygunMu } from '../katalog.js';
+import { egzersizBilgisi, aracBilgisi, kartUygunMu, sinifaUygunMu } from '../katalog.js';
 import { bantlariYukle, okumaBandi, kademe } from '../../core/siniflar.js';
 import {
   kurallariYukle, sinifKurallari, planOlustur, planDenetle, gunSonuGuncelle, atlananGunIsle, dersDurumuAyarla,
-  yorgunModuUygula, yorgunModuKaldir, yenidenBaslat, gecmisOzeti,
+  bugunuYenile, yenidenBaslat, gecmisOzeti,
 } from '../../engine/course-planner.js';
 
 const ONEK = 'kurs:';
@@ -108,10 +108,22 @@ export function sinifDegisimi(plan, profil = etkinProfil()) {
   return { eski, yeni, kademeDegisti: kademe(eski) !== kademe(yeni) };
 }
 
+/**
+ * S58 (kullanıcı kararı): ilk kurs seviye testiyle başlar. Zorunlu: profilin hiç kursu yok (kayıtlı plan yok) ve hiç seviye testi yapmamış
+ * (açık dönemde başlangıç yok, kapanmış dönem de yok) ve seviye testi profilin sınıfına uygun. Sonraki kurslarda test isteğe bağlı.
+ */
+export function testZorunluMu(profil = etkinProfil()) {
+  if (!profil || !sinifaUygunMu('testler', profil.sinif) || kursVerisi(profil.id)) return false;
+  const v = testVerisi(profil.id);
+  return !v.baslangic && !v.gecmis.length;
+}
+export const TEST_ZORUNLU_METNI = 'İlk kursuna başlamadan önce kısa seviye testini yapman gerekiyor; plan, testteki gelişim alanlarına göre hazırlanır.';
+
 /** Yeni kurs başlatır (varsa eskisi geçmişe özetlenir). secenekler: { profilDk }. Döner: { tamam, plan, kurallar } | { tamam: false, hata } */
 export async function kursBaslat({ profilDk } = {}) {
   const profil = etkinProfil();
   if (!profil) return { tamam: false, hata: 'Önce bir profil seç.' };
+  if (testZorunluMu(profil)) return { tamam: false, hata: TEST_ZORUNLU_METNI };
   const { kurallar, hata } = await kurallarVeyaHata(profil.sinif);
   if (hata) return { tamam: false, hata };
   const bugun = gunAnahtari();
@@ -126,7 +138,7 @@ export async function kursBaslat({ profilDk } = {}) {
   return k.tamam ? { tamam: true, plan, kurallar } : k;
 }
 
-/** Kurs sayfası açılırken: ara kuralını uygular ve kaydeder. Döner: { tamam, plan | null, kurallar, karar } | { tamam: false, hata } */
+/** Kurs sayfası açılırken: ara kuralını uygular, S58: S58 öncesi hazırlanmış bugünkü günü (hiç ders yapılmadıysa) yeniler ve kaydeder. Döner: { tamam, plan | null, kurallar, karar } | { tamam: false, hata } */
 export async function kursAc() {
   const pid = profilKimligi();
   const { kurallar, hata } = await kurallarVeyaHata();
@@ -134,9 +146,12 @@ export async function kursAc() {
   const plan = kursVerisi(pid);
   if (!plan) return { tamam: true, plan: null, kurallar, karar: null };
   const s = atlananGunIsle(plan, gunAnahtari(), kurallar);
-  if (!s.degisti) return { tamam: true, plan, kurallar, karar: null };
-  const k = kursuKaydet(s.plan, pid);
-  return k.tamam ? { tamam: true, plan: s.plan, kurallar, karar: s.karar } : k;
+  // Sınıf değiştiyse gün öğrencinin seçimiyle yeniden hazırlanır (sinifaGoreDevam); burada dokunulmaz
+  const sinifAyni = Number(s.plan.sinif) === Number(etkinProfil()?.sinif);
+  const y = sinifAyni ? bugunuYenile(s.plan, kurallar) : { plan: s.plan, degisti: false };
+  if (!s.degisti && !y.degisti) return { tamam: true, plan, kurallar, karar: null };
+  const k = kursuKaydet(y.plan, pid);
+  return k.tamam ? { tamam: true, plan: y.plan, kurallar, karar: s.karar } : k;
 }
 
 // Kayıtlı planı alıp fn(plan, kurallar) → plan uygular ve kaydeder
@@ -160,9 +175,6 @@ export const gunuBitir = () => planiDegistir((p, K) => {
   const sonuc = kursAnlamaSonucu(p, gun) ?? {};
   return gunSonuGuncelle(p, { gun, tarih: gunAnahtari(), ...sonuc }, K);
 });
-
-/** “Bugün yorgunum” aç/kapat */
-export const yorgunModu = (acik = true) => planiDegistir((p, K) => (acik ? yorgunModuUygula : yorgunModuKaldir)(p, p.durum.gun, K));
 
 /**
  * S34a: Sınıf değişti, öğrenci bu planla devam etmeyi seçti: planın sınıfı güncellenir, kaldığı günden kalibrasyonla sürer

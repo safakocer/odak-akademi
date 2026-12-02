@@ -1,12 +1,11 @@
 {
-  "surum": 5,
+  "surum": 6,
   "ad": "akilli-kurs",
   "yontemAdi": "Kural tabanlı uyarlanabilir plan",
   "kurs": {
     "gunSayisi": 21,
     "gundeDers": 5,
     "takvimGunundeEnCokKursGunu": 1,
-    "gunTamamEnAzDers": 3,
     "gunTamamZorunluTip": "anlama",
     "enUzunTakvimGun": 42,
     "yuvarlama": "yarim-yukari"
@@ -154,20 +153,6 @@
     ],
     "kaldigimYerdenEylem": "kalibrasyon"
   },
-  "yorgun": {
-    "dersler": [
-      "goz",
-      "anlama",
-      "esnek"
-    ],
-    "sureProfili": 15,
-    "hedefArtisi": false,
-    "anlamaSayilir": true,
-    "kursGunuSayilir": true,
-    "esnekKrediTuketimi": 1,
-    "ardArdaOneriEsigi": 3,
-    "oneri": "sure-profili-15"
-  },
   "sureProfilleri": {
     "15": {
       "goz": 2,
@@ -189,21 +174,10 @@
       ],
       "metinUzunlugu": "kisa"
     },
-    "30": {
-      "goz": 4,
-      "hiz": 6,
-      "anlama": 10,
-      "esnek": [
-        5,
-        5
-      ],
-      "metinUzunlugu": "orta"
-    },
     "varsayilan": 20,
     "secenekler": [
       15,
-      20,
-      30
+      20
     ]
   },
   "slotlar": [
@@ -245,9 +219,13 @@
       "eksen": "gorme",
       "havuz": [
         "schulte",
+        "kac-tane",
         "satir-ritmi",
+        "say-bakalim",
         "kelime-piramidi",
+        "fener-gozu",
         "periferik-flas",
+        "gorsel-arama",
         "grup-flasi"
       ]
     },
@@ -279,8 +257,10 @@
       "eksen": "dikkat",
       "havuz": [
         "hizli-dokun",
+        "kelime-avi",
         "git-dur",
         "stroop",
+        "resimli-sudoku",
         "iptal-testi",
         "surekli-dikkat"
       ]
@@ -290,8 +270,10 @@
       "eksen": "hafiza",
       "havuz": [
         "rakam-dizisi",
+        "hece-yapbozu",
         "corsi-bloklari",
         "kelime-listesi",
+        "mini-cengel",
         "eslestirme",
         "n-geri"
       ]
@@ -329,7 +311,7 @@
         3,
         4
       ],
-      "aciklama": "S34d: 2-4. sınıf. Günde 4 kısa ders (göz, hız, anlama, 1 esnek), 10 ya da 15 dakikalık plan, daha küçük hız artışları, ilkokula uygun havuzlar (kurs-veri.js havuzları ayrıca katalogdaki sınıf aralığına göre süzer). S37b: pekiştirme günlerinin anlama dersi Kaybolan Satırlar ile yapılmaz (anlamaModu null; ortaokulda kaybolan).",
+      "aciklama": "S34d: 2-4. sınıf. Günde 4 kısa ders (göz, hız, anlama, 1 esnek), 10 ya da 15 dakikalık plan, daha küçük hız artışları, ilkokula uygun havuzlar (kurs-veri.js havuzları ayrıca katalogdaki sınıf aralığına göre süzer). S37b: pekiştirme günlerinin anlama dersi Kaybolan Satırlar ile yapılmaz (anlamaModu null; ortaokulda kaybolan). S58: kısa plan kaldırıldı; göz, dikkat ve hafıza havuzlarına yeni göz oyunları ve bulmacalar eklendi.",
       "kurallar": {
         "kurs": {
           "gundeDers": 4
@@ -371,10 +353,6 @@
           ],
           "ustSinirOrani": 0.4
         },
-        "yorgun": {
-          "sureProfili": 10,
-          "oneri": "sure-profili-10"
-        },
         "sureProfilleri": {
           "10": {
             "goz": 2,
@@ -404,8 +382,11 @@
           "goz": {
             "havuz": [
               "schulte",
+              "kac-tane",
               "satir-ritmi",
+              "say-bakalim",
               "gorsel-arama",
+              "fener-gozu",
               "kelime-piramidi"
             ]
           },
@@ -418,16 +399,20 @@
           "dikkat": {
             "havuz": [
               "hizli-dokun",
+              "kelime-avi",
               "git-dur",
               "iptal-testi",
+              "resimli-sudoku",
               "stroop"
             ]
           },
           "hafiza": {
             "havuz": [
               "rakam-dizisi",
+              "hece-yapbozu",
               "corsi-bloklari",
               "eslestirme",
+              "mini-cengel",
               "kelime-listesi"
             ]
           }
@@ -435,7 +420,8 @@
         "aciklamalar": [
           "Kurs her gün senin sonuçlarına bakar ve planı sana göre ayarlar.",
           "Önce anlamak gelir: anlama %{esik} altındaysa hız hedefi aynı kalır.",
-          "Her gün 4 kısa ders var; yorgun olduğun gün kısa planı seçebilirsin.",
+          "Her gün 4 kısa ders var; dördünü de bitirince gün tamamlanır.",
+          "Daha çok çalışman gereken alanlar plana sık girer; aynı gün aynı oyun iki kez gelmez.",
           "Her {pekistirmeAraligi}. gün tekrar günü, {olcumGunleri} günler kısa ölçüm günüdür.",
           "Bir günü kaçırırsan sorun değil; kaldığın yerden devam edersin."
         ]
@@ -506,7 +492,6 @@
     "sabit-tutmadi": "Bugünkü hız hedefine henüz ulaşmadın; hedef aynı kalıyor, yarın yeniden deneyebilirsin.",
     "sabit-veri-yok": "Bugün anlama sonucu bulunamadı; hedef aynı kalıyor.",
     "sabit-gun-turu": "Pekiştirme ve ölçüm günlerinin çevresinde hedef değişmiyor; bugünkü çalışman yine sayıldı.",
-    "sabit-yorgun": "Bugün kısa planı seçtin; hedef aynı kalıyor. Dinlenmek de çalışmanın parçası.",
     "dusur-seri": "Hedefin biraz düştü, çünkü anlama oranın {dusukSeriEsigi} gün üst üste %{esik} eşiğinin altında kaldı. Rahat bir hızla anlamayı güçlendireceğiz.",
     "dusur-ara": "Bir süre ara verdin; rahat bir hızla yeniden başlıyoruz.",
     "kalibrasyon": "Kendi hızında okudun; hedefini bu okumaya göre ayarladık.",
@@ -519,7 +504,8 @@
     "Bu kurs yapay zekâ kullanmaz; herkesin görebileceği basit kurallarla çalışır.",
     "Kurs seni değil, planı senin gelişimine göre uyarlar: her gün sonunda kendi sonuçların okunur.",
     "Anlama %{esik} eşiğinin altındaysa hız hedefi yükselmez; önce anlamak gelir.",
-    "Her {pekistirmeAraligi}. gün pekiştirme, {olcumGunleri} günler kısa ölçüm günüdür; yorgun günlerde kısa plan seçebilirsin.",
+    "Seviye testindeki gelişim alanların plana daha sık girer; aynı gün aynı çalışma iki kez gelmez.",
+    "Her {pekistirmeAraligi}. gün pekiştirme, {olcumGunleri} günler kısa ölçüm günüdür. Günün bütün derslerini bitirince gün tamamlanır.",
     "Bir günü kaçırırsan plan kaybolmaz; kaldığın günden, gerekirse daha rahat bir hızla devam edersin."
   ]
 }

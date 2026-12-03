@@ -18,7 +18,7 @@ import { bugununTekrari } from '../../engine/srs.js';
 import { bugunkuGun, kursOzeti, kararAciklamasi, kurallarAciklamasi, kurallariYukle, gunFarki } from '../../engine/course-planner.js';
 import { egzersizYukle, egzersizBilgisi, aracBilgisi, sinifaUygunMu } from '../katalog.js';
 import { testVerisi, testDurumu, testDurumOzeti, EKSENLER, karsilastir, hamMetin } from '../testler/test-veri.js';
-import { kursVerisi, kursBaslat, kursAc, dersiIsaretle, gunuBitir, yenidenBaslatSec, sinifDegisimi, sinifaGoreDevam, kursBitirildiMi, testZorunluMu, TEST_ZORUNLU_METNI } from './kurs-veri.js';
+import { kursVerisi, kursBaslat, kursAc, dersiIsaretle, gunuBitir, yenidenBaslatSec, sinifDegisimi, sinifaGoreDevam, kursBitirildiMi, testZorunluMu, TEST_ZORUNLU_METNI, dersAcilabilirMi } from './kurs-veri.js';
 import { gunDurumlari, kursKimligi, yolculukKarari } from './ada-veri.js';
 import { haritaBolumu, haritaKaydi, haritaKaydiniYaz } from './kurs-haritasi.js';
 import { limanKutlamasi } from './liman-kutlamasi.js';
@@ -146,6 +146,8 @@ async function dersAc(sira, { akis = true } = {}) {
   const i = gun?.dersler.findIndex((x) => x.sira === sira) ?? -1;
   if (!gun || i < 0) return;
   const ders = gun.dersler[i];
+  // S59-d3: dersler sırayla; sırası gelmemiş ders açılmaz
+  if (!dersAcilabilirMi(gun, sira)) { toastGoster('Dersler sırayla açılır. Önce sıradaki dersi bitir.', { tur: 'bilgi' }); return; }
   const hedef = dersHedefi(ders);
   if (hedef.arac) { git(aracBilgisi(hedef.arac)?.adres?.replace(/^#/, '') ?? '/tekrar'); return; }
   const tanim = await egzersizYukle(hedef.egzersiz);
@@ -225,7 +227,7 @@ async function gunuBitirVeGoster() {
     const r = rozetVer(KURS_ROZETI);
     if (cocukGorunumuMu()) {
       // S59: çocuk görünümünde rapora atlanmaz; harita limanda kutlar, kart raporu açar (rozet artık yeni olmadığı için rapor kutlamayı tekrarlamaz)
-      limanKutlamasiBekliyor = { rozet: r?.rozet ?? null };
+      limanKutlamasiBekliyor = { rozet: r?.rozet ?? null, yeni: !!r?.yeni, kurs: kursKimligi(s.plan) };
       await sayfaCiz();
       return;
     }
@@ -393,7 +395,9 @@ function dersSatiri(ders, i, gun, kilitli) {
   const eylemler = [];
   if (!kilitli) {
     const etiket = `Ders ${i + 1}, ${tipEtiketi(ders)}`;
-    if (durum === 'bekliyor') eylemler.push(dugme('Başla', 'btn--birincil btn--kucuk', () => dersAc(ders.sira), { 'aria-label': `Başla: ${etiket}` }));
+    // S59-d3: yalnız sıradaki ders başlatılır; sonrakiler önceki ders bitince açılır
+    if (durum === 'bekliyor' && dersAcilabilirMi(gun, ders.sira)) eylemler.push(dugme('Başla', 'btn--birincil btn--kucuk', () => dersAc(ders.sira), { 'aria-label': `Başla: ${etiket}` }));
+    else if (durum === 'bekliyor') eylemler.push(el('p', { sinif: 'kurs-ders__kilit', metin: '🔒 Önceki ders bitince açılır' }));
     else eylemler.push(dugme('Yeniden yap', 'btn--hayalet btn--kucuk', () => dersAc(ders.sira, { akis: false }), { 'aria-label': `Yeniden yap: ${etiket}` }));
   }
   return el('li', { 'data-durum': durum },
@@ -464,6 +468,7 @@ function haritaParcalari(plan, oz, profil) {
     dersPaneli: () => dersPaneli(plan),
     sonucPaneli: (g) => (oz.bitti && g === plan.gunler.length ? [el('a', { sinif: 'btn btn--gunes btn--blok', href: '#/kurs/rapor', metin: 'Raporu gör' })] : []),
     oncekiGun: karar.oynat ? karar.nereden : null,
+    yenidenCiz: () => sayfaCiz(),
   });
   bolum.yolculukBekliyor = karar.oynat ? karar.nereden : null;
   bolum.yolculukKaydi = karar.oynat ? () => haritaKaydiniYaz(profil.id, kayit) : null;
@@ -481,11 +486,13 @@ function haritaParcalari(plan, oz, profil) {
 async function haritaSonrasi(bolum, plan) {
   // Yolculuk yarıda kalırsa (sayfa değişti) kayıt yazılmaz; bir sonraki açılışta yeniden oynar
   if (bolum.yolculukBekliyor != null && await bolum.adaHarita.yolculuk(bolum.yolculukBekliyor)) bolum.yolculukKaydi?.();
+  // Bekleyen kutlama yalnız kendi kursunda oynar (başka kurs başladıysa bırakılır)
+  if (limanKutlamasiBekliyor && limanKutlamasiBekliyor.kurs !== kursKimligi(plan)) limanKutlamasiBekliyor = null;
   if (limanKutlamasiBekliyor && plan.durum.bitti && bolum.isConnected) {
     const bekleyen = limanKutlamasiBekliyor;
     limanKutlamasiBekliyor = null;
     // Kart açılmadan harita ayrıldıysa kutlama bir sonraki harita açılışına kalır
-    if (!(await limanKutlamasi(bolum, { gunSayisi: plan.gunler.length, rozet: bekleyen.rozet })) && !limanKutlamasiBekliyor) limanKutlamasiBekliyor = bekleyen;
+    if (!(await limanKutlamasi(bolum, { gunSayisi: plan.gunler.length, rozet: bekleyen.rozet, yeni: bekleyen.yeni })) && !limanKutlamasiBekliyor) limanKutlamasiBekliyor = bekleyen;
   }
 }
 

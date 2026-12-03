@@ -167,6 +167,14 @@ async function planiDegistir(fn) {
 }
 
 /** Ders bitince ya da atlanınca. durum: 'tamam' | 'atlandi' | 'bekliyor' */
+/** S59-d3: kurs dersleri sırayla açılır: bitmiş ders yeniden yapılabilir; bitmemişlerden yalnız sıradaki (ilk bitmemiş) açılır */
+export function dersAcilabilirMi(gun, sira) {
+  const ders = gun?.dersler?.find((x) => x.sira === sira);
+  if (!ders) return false;
+  if (ders.durum === 'tamam') return true;
+  return gun.dersler.find((x) => x.durum !== 'tamam') === ders;
+}
+
 export const dersiIsaretle = (gun, sira, durum) => planiDegistir((p) => ({ plan: dersDurumuAyarla(p, gun, sira, durum) }));
 
 /** Günü bitirir: anlama sonucu metrics’ten okunur. Döner: { tamam, plan, tamamlandi, karar, neden? } */

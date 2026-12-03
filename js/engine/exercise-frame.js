@@ -415,9 +415,10 @@ export async function egzersizAc(tanim, { zorluk, kapaninca, kurs } = {}) {
     const sureNotuEl = el('p', { sinif: 'egz-aciklama__not', metin: sureNotuMetni(seviye) });
     // S34-son: kısa yönergeli (ilkokul) egzersizin hiç kaydı yoksa alıştırma öne çıkar; asıl tur yine bir dokunuşla başlar
     const ilkGiris = kisaYonerge && !!alistirmaAyari && !modulKayitlari(tanim.modul, { egzersiz: tanim.egzersiz }).length;
+    // S59-d3 (kullanıcı kararı): alıştırma düğmesi Başla’dan küçük, ikincil; Başla her zaman ana düğme. İlk girişte alıştırma yine önerilir (yazıyla).
     const alistirmaDugme = alistirmaAyari && el('button', { type: 'button',
-      sinif: `btn ${ilkGiris ? 'btn--birincil btn--buyuk' : 'btn--ikincil'} btn--blok egz-aciklama__alistirma`, onclick: () => basla(true) },
-    'Önce alıştırma yap', el('small', { metin: 'Kısa sürer, kaydedilmez' }));
+      sinif: 'btn btn--ikincil btn--kucuk egz-aciklama__alistirma', onclick: () => basla(true) },
+    ilkGiris ? 'İlk kez mi? Önce alıştırma yap' : 'Önce alıştırma yap', el('small', { metin: ' · kaydedilmez' }));
     // S35b: eski seviyeni dene (yalnız kurs başındaki seviye şimdikinden düşükse)
     const eskiAd = eskiSeviye && seviyeler[eskiSeviye.seviye - 1]?.ad;
     const eskiKutu = eskiSeviye && eskiSeviye.seviye < seviye && el('div', { sinif: 'egz-eski-seviye', role: 'group', 'aria-labelledby': 'egz-eski-baslik' },
@@ -462,8 +463,8 @@ export async function egzersizAc(tanim, { zorluk, kapaninca, kurs } = {}) {
       eskiKutu,
       hataEl,
       sureNotuEl,
+      el('button', { type: 'submit', sinif: 'btn btn--birincil btn--buyuk btn--blok', metin: 'Başla' }),
       alistirmaDugme,
-      el('button', { type: 'submit', sinif: ilkGiris ? 'btn btn--ikincil btn--blok' : 'btn btn--birincil btn--buyuk btn--blok', metin: ilkGiris ? 'Alıştırmasız başla' : 'Başla' }),
     ];
     // S41-d4: yan sütun varsa iki bölüm (dar ekranda alt alta; geniş ekranda yan yana, sağdaki yapışkan)
     const form = hazirlikYan

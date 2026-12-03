@@ -1350,7 +1350,8 @@
    sistem tercihi ya da bölümün data-hareket="yok" özniteliği) hepsini durdurur. Gece: data-gok="gece" ya da data-tema="koyu". */
 :root[data-gorunum="cocuk"] .ada-harita-bolumu { position: relative; }
 :root[data-gorunum="cocuk"] .ada-harita-kap {
-  position: relative; height: min(78vh, 780px); border-radius: var(--kose-xl); overflow: hidden;
+  /* S59-d2: harita alanın bütün genişliğini kullanır; çizimin genişliği alana göre seçildiği için (kurs-haritasi.js) yakınlaşmış görünmez */
+  position: relative; width: 100%; height: min(80vh, 860px); border-radius: var(--kose-xl); overflow: hidden;
   background: var(--ada-deniz-ust); box-shadow: var(--golge-2);
 }
 :root[data-gorunum="cocuk"] .ada-harita { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
@@ -1364,7 +1365,11 @@
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-rota { fill: none; stroke: var(--ada-beyaz); stroke-linecap: round; stroke-width: 3.2; stroke-dasharray: 1 12; opacity: 0.5; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-rota[data-gecildi] { stroke-width: 4; stroke-dasharray: 1 11; opacity: 0.95; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-sis { transition: opacity 1.1s ease; }
-:root[data-gorunum="cocuk"] .ada-harita-svg .ada--durgun .canli { animation-play-state: paused; }
+/* S59-d3: ada penceresi ya da bitiş kartı açıkken arkadaki harita ve sayfa tekerlekle kaymaz */
+:root[data-gorunum="cocuk"]:has(.ada-harita-bolumu dialog[open]) { overflow: hidden; }
+:root[data-gorunum="cocuk"] .ada-harita-bolumu:has(dialog[open]) .ada-harita { overflow: hidden; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-sis-ic { stop-color: var(--ada-sis); stop-opacity: 0.97; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-sis-dis { stop-color: var(--ada-sis); stop-opacity: 0; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-yildizlar { display: none; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-tekne { transition: opacity 0.4s; }
 
@@ -1376,12 +1381,13 @@
 }
 :root[data-gorunum="cocuk"] .ada-harita__bugune[hidden] { display: none; }
 :root[data-gorunum="cocuk"] .ada-pusula {
-  position: absolute; right: var(--b-3); bottom: var(--b-3); width: 96px; height: 96px; z-index: 4; pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
+  /* S59-d3: eski tip, daha küçük pusula */
+  position: absolute; right: var(--b-3); bottom: var(--b-3); width: 80px; height: 80px; z-index: 4; pointer-events: none;
+  border-radius: 50%; box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
 }
 :root[data-gorunum="cocuk"] .ada-pusula svg { display: block; width: 100%; height: 100%; }
 :root[data-gorunum="cocuk"] .ada-pusula .ada-ibre { transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
-:root[data-gorunum="cocuk"] .ada-pusula text { font-size: 13px; font-weight: 800; }
+:root[data-gorunum="cocuk"] .ada-pusula text { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 700; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .fener__huzme path { fill: var(--ada-huzme); opacity: 0.75; }
 :root[data-gorunum="cocuk"] .ada-duyuru {
   position: absolute; left: 50%; top: var(--b-4, 1rem); z-index: 6; width: max-content; max-width: 90%; padding: var(--b-2, 0.5rem) var(--b-4, 1rem);
@@ -1396,6 +1402,14 @@
 }
 :root[data-gorunum="cocuk"] .liman-afis.gor { opacity: 1; transform: translate(-50%, 0); }
 :root[data-gorunum="cocuk"] .liman-tuval { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+/* S59-d2: ada ders penceresi geniş; tek kaydırma (yalnız gövde kayar), geniş ekranda dersler yan yana */
+:root[data-gorunum="cocuk"] .modal.ada-panel { overflow: hidden; }
+:root[data-gorunum="cocuk"] .modal.ada-panel .modal__ic { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); }
+:root[data-gorunum="cocuk"] .modal.ada-panel .modal__govde { flex: 1 1 auto; min-height: 0; }
+@media (min-width: 600px) {
+  :root[data-gorunum="cocuk"] .modal.ada-panel { width: min(64rem, calc(100% - 2rem)); }
+  :root[data-gorunum="cocuk"] .modal.ada-panel .kurs-dersler { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); align-items: stretch; }
+}
 :root[data-gorunum="cocuk"] .liman-kart .rozet-kutu { display: flex; gap: var(--b-3); align-items: center; padding: var(--b-3); border-radius: 16px; background: var(--renk-gunes-zemin, #fff8e1); }
 :root[data-gorunum="cocuk"] .liman-kart .rozet-kutu .ikon { width: 56px; height: 56px; flex: none; }
 
@@ -1404,14 +1418,12 @@
 :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-deniz-ust { stop-color: var(--ada-deniz-gece-ust); }
 :root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-deniz-alt,
 :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-deniz-alt { stop-color: var(--ada-deniz-gece-alt); }
-:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .adalar,
-:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .adalar { filter: brightness(0.82) saturate(0.85); }
 :root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-yildizlar,
 :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-yildizlar { display: inline; }
 :root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-dalga,
 :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-dalga { stroke: var(--ada-dalga-gece); }
-:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-sis ellipse,
-:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-sis ellipse { fill: var(--ada-sis-gece); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-sis-ic, :root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-sis-dis,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-sis-ic, :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-sis-dis { stop-color: var(--ada-sis-gece); }
 :root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-kap,
 :root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-kap { background: var(--ada-deniz-gece-ust); }
 
@@ -1435,6 +1447,10 @@
 :root[data-gorunum="cocuk"] .ada-harita-svg .sis-kay { animation: ada-siskay 14s ease-in-out infinite alternate; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .balon-gir { transform-box: fill-box; transform-origin: 50% 100%; animation: ada-balon 0.6s ease-out both; }
 :root[data-gorunum="cocuk"] .ada-harita-svg .metin-pop { transform-box: fill-box; transform-origin: center; animation: ada-metin 0.35s ease-out; }
+/* S59-d: ekran dışındaki (IntersectionObserver .ada--durgun) ve kaydırma sırasındaki (.ada-kayiyor) canlı parçalar duraklar.
+   Yukarıdaki animation kısaltmaları play-state’i sıfırladığı için bu kural onlardan sonra ve daha belirgin seçiciyle gelir. */
+:root[data-gorunum="cocuk"] .ada-harita .ada-harita-svg .ada--durgun .canli,
+:root[data-gorunum="cocuk"] .ada-harita.ada-kayiyor .ada-harita-svg .canli { animation-play-state: paused; }
 :root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .canli,
 :root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .metin-pop,
 :root[data-gorunum="cocuk"][data-hareket="azalt"] .ada-harita-svg .canli { animation: none !important; }
@@ -1537,6 +1553,11 @@
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-2 { fill: var(--ada-pusula-2); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-2 { stroke: var(--ada-pusula-2); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-3 { fill: var(--ada-pusula-3); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-3 { stroke: var(--ada-pusula-3); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-4 { fill: var(--ada-pusula-4); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-4 { stroke: var(--ada-pusula-4); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-parsomen { fill: var(--ada-pusula-parsomen); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-parsomen { stroke: var(--ada-pusula-parsomen); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-murekkep { fill: var(--ada-pusula-murekkep); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-murekkep { stroke: var(--ada-pusula-murekkep); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-pirinc { fill: var(--ada-pusula-pirinc); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-pirinc { stroke: var(--ada-pusula-pirinc); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-pirinc-koyu { fill: var(--ada-pusula-pirinc-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-pirinc-koyu { stroke: var(--ada-pusula-pirinc-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-kirmizi { fill: var(--ada-pusula-kirmizi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-kirmizi { stroke: var(--ada-pusula-kirmizi); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan-derin { fill: var(--ada-mercan-derin); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan-derin { stroke: var(--ada-mercan-derin); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-kule { fill: var(--ada-kule); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kule { stroke: var(--ada-kule); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .af-kaplumbaga { fill: var(--ada-kaplumbaga); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaplumbaga { stroke: var(--ada-kaplumbaga); }

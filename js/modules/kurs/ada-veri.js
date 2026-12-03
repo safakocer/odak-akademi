@@ -24,8 +24,20 @@ export const ADA_TURLERI = Object.freeze({
 export const DERS_SIRASI = Object.freeze(['palmiye', 'kale', 'mercan', 'marti', 'orman', 'kaplumbaga', 'kaya', 'selale', 'balina', 'degirmen']);
 const OLCUM_SIRASI = Object.freeze(['pusula', 'gozcu']);
 
-/** Harita ölçüleri (SVG birimi) */
-export const HARITA = Object.freeze({ genislik: 420, aralik: 178, ust: 300, alt: 130, genlik: 104, kenar: 100, olcek: 0.95, limanOlcek: 1.1 });
+/**
+ * Harita ölçüleri (SVG birimi). S59-d2: genişlik haritanın sayfadaki alanına göre (420-1000 birim; alan / 1,1), böylece adalar her
+ * ekranda aşağı yukarı aynı boyda kalır (yaklaşık 1-1,1 kat), geniş ekranda harita genişler ve adalar iki yana daha çok açılır.
+ * HARITA en dar (telefon) ölçüdür.
+ */
+export function haritaOlcusu(alanGenisligi) {
+  const genislik = Math.round(Math.min(1000, Math.max(420, (alanGenisligi || 0) / 1.1)) / 10) * 10;
+  const t = (genislik - 420) / 580;
+  return Object.freeze({
+    genislik, aralik: Math.round(210 + 40 * t), ust: 300, alt: 130,
+    kenar: Math.round(108 + 32 * t), genlik: Math.round(100 + 220 * t), olcek: 0.95, limanOlcek: 1.1,
+  });
+}
+export const HARITA = haritaOlcusu(0);
 
 /** Plan günlerinden ada türü dizisi: son gün liman; ölçüm günleri (son gün hariç) pusula/gözcü dönüşümlü; pekiştirme hamak; ders günleri DERS_SIRASI */
 export function adaSirasi(gunler) {
@@ -51,30 +63,38 @@ export function tohumluRastgele(tohum) {
 }
 
 /** Haritanın toplam yüksekliği */
-export const haritaYuksekligi = (toplam) => HARITA.ust + HARITA.alt + (toplam - 1) * HARITA.aralik;
+export const haritaYuksekligi = (toplam, o = HARITA) => o.ust + o.alt + (toplam - 1) * o.aralik;
 
-/** Adanın merkezi: 1. gün en altta, son gün en üstte; x bir sinüs dalgası üstünde, günün tohumuyla biraz kayık */
-export function adaKonumu(gun, toplam) {
-  const { genislik, aralik, alt, genlik, kenar } = HARITA;
+/** Adanın merkezi: 1. gün en altta, son gün en üstte; adalar sırayla sola ve sağa geçer (zikzak), günün tohumuyla biraz kayık */
+export function adaKonumu(gun, toplam, o = HARITA) {
+  const { genislik, aralik, alt, genlik, kenar } = o;
   const i = gun - 1;
-  const y = haritaYuksekligi(toplam) - alt - i * aralik;
-  const x = genislik / 2 + genlik * Math.sin(i * 1.22 + 0.5) + (tohumluRastgele(gun)() - 0.5) * 24;
+  const y = haritaYuksekligi(toplam, o) - alt - i * aralik;
+  const yon = i % 2 === 0 ? -1 : 1;
+  const x = genislik / 2 + yon * genlik * (0.82 + 0.18 * tohumluRastgele(gun)());
   return { x: Math.round(Math.min(genislik - kenar, Math.max(kenar, x))), y };
 }
 
 /** Kayığın yanaştığı nokta: limanda iskelenin ucu, öbür adalarda haritanın ortasına bakan kıyı */
-export function iskeleNoktasi(gun, toplam) {
-  const { x, y } = adaKonumu(gun, toplam);
-  if (gun === toplam) return { x: x + 64, y: y + 22 };
-  return { x: x + (x > HARITA.genislik / 2 ? -46 : 46), y: y - 6 };
+export function iskeleNoktasi(gun, toplam, o = HARITA) {
+  const { x, y } = adaKonumu(gun, toplam, o);
+  if (gun === toplam) return { x: x + (x > o.genislik / 2 ? -64 : 64), y: y + 22 };
+  return { x: x + (x > o.genislik / 2 ? -46 : 46), y: y - 6 };
 }
 
-/** Önceki günün iskelesinden bu günün iskelesine rota (SVG yol tanımı) */
-export function rotaYolu(gun, toplam) {
-  const a = iskeleNoktasi(gun - 1, toplam);
-  const b = iskeleNoktasi(gun, toplam);
-  const k = HARITA.aralik * 0.6;
-  return `M${a.x} ${a.y} C${a.x} ${a.y - k} ${b.x} ${b.y + k} ${b.x} ${b.y}`;
+/**
+ * Önceki günün iskelesinden bu günün iskelesine rota (SVG yol tanımı). S59-d3: düz çizgi yerine doğal kıvrım: iki kübik parça,
+ * yolun ortasında hafif S; kıvrım yönü ve genliği günün tohumundan (her rota biraz farklı, her açılışta aynı).
+ */
+export function rotaYolu(gun, toplam, o = HARITA) {
+  const a = iskeleNoktasi(gun - 1, toplam, o);
+  const b = iskeleNoktasi(gun, toplam, o);
+  const r = tohumluRastgele(gun * 977 + 3);
+  const dx = b.x - a.x; const dy = b.y - a.y; const L = Math.hypot(dx, dy) || 1;
+  const nx = -dy / L; const ny = dx / L; // yola dik birim yön
+  const w = (r() < 0.5 ? -1 : 1) * L * (0.1 + 0.06 * r()); // kıvrım genliği: yolun %10-16’sı
+  const p = (t, k) => `${Math.round(a.x + dx * t + nx * k)} ${Math.round(a.y + dy * t + ny * k)}`;
+  return `M${a.x} ${a.y} C${p(0.18, w * 0.9)} ${p(0.34, w)} ${p(0.5, w * 0.15)} S${p(0.82, -w * 0.8)} ${b.x} ${b.y}`;
 }
 
 /**
@@ -141,8 +161,9 @@ export function yonelme(ad) {
 /** Limana varış (son gün açılınca) balonu */
 export const LIMAN_VARIS_SOZU = Object.freeze(['Limana vardın!', 'Son derslerini yap, birlikte kutlayalım.']);
 
-/** Kurs bitişi kutlamasında balonun sırayla gösterdiği sözler */
-export function kutlamaSozleri(gunSayisi) {
+/** Kurs bitişi kutlamasında balonun sırayla gösterdiği sözler. yeni: rozet bu kursta mı kazanıldı (ikinci kursta false) */
+export function kutlamaSozleri(gunSayisi, { rozetAdi = 'Limana Varış', yeni = true } = {}) {
   const ilk = ['Limana hoş geldin!', `${gunSayisi} günlük yolculuğu tamamladın.`];
-  return [ilk, [`${gunSayisi} gün, ${gunSayisi} ada!`, 'Hepsini tek tek gezdin.'], ['Tebrikler, kaptan!', '“Limana Varış” rozeti senin.'], ilk];
+  const tebrik = ['Tebrikler, kaptan!', yeni ? `“${rozetAdi}” rozeti senin.` : 'Bir yolculuğu daha tamamladın.'];
+  return [ilk, [`${gunSayisi} gün, ${gunSayisi} ada!`, 'Hepsini tek tek gezdin.'], tebrik, ilk];
 }

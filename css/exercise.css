@@ -999,7 +999,8 @@ html.egz-acik { overflow: hidden; }
 .egz-ornek__ikili { display: inline-flex; align-items: center; gap: 0.25rem; }
 .egz-ornek__cizim .egz-ornek__ikili > svg { inline-size: 2.25rem; block-size: 2.25rem; }
 .test-adim .egz-ornek { margin-block: var(--b-3); }
-.egz-aciklama__alistirma { display: grid; justify-items: center; gap: 2px; min-block-size: 2.75rem; }
+/* S59-d3: alıştırma düğmesi Başla’nın altında, küçük ve ortalı (dokunma alanı yine ≥44 px) */
+.egz-aciklama__alistirma { display: inline-flex; align-items: baseline; justify-content: center; gap: 2px; min-block-size: 2.75rem; align-self: center; justify-self: center; }
 .egz-aciklama__alistirma small { font-size: var(--fs-xs); font-weight: 400; }
 /* Alıştırma rozeti göstergenin üstünde ayrı satır (süre ve sayaçla çakışmaz) */
 .egz__alistirma { grid-column: 1 / -1; justify-self: start; }

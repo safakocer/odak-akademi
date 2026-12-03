@@ -351,6 +351,8 @@
   --ada-semsiye-koyu: #d09b1d; --ada-ev-sari: #ffd98a; --ada-ev-mavi: #a9dff0; --ada-ev-pembe: #ffc2b2;
   --ada-ev-cati: #e2843a; --ada-ip: #6b5b4b; --ada-pusula-kenar: #c9954a; --ada-pusula-cizgi: #b8843f;
   --ada-pusula-1: #f3d79a; --ada-pusula-2: #e6c27b; --ada-pusula-3: #fff3cf; --ada-pusula-4: #e9cf95;
+  /* S59-d3: eski tip pusula (parşömen, mürekkep, pirinç) */
+  --ada-pusula-parsomen: #efe0bb; --ada-pusula-murekkep: #4a3520; --ada-pusula-pirinc: #a8823c; --ada-pusula-pirinc-koyu: #6e5220; --ada-pusula-kirmizi: #8e2a1e;
   --ada-mercan-derin: #d4502f; --ada-kule: #9c6a3a; --ada-kaplumbaga: #7cc79a; --ada-kaplumbaga-koyu: #3f8f5f;
   --ada-yanak: #ffb3a0; --ada-havuz: #6fd0e0; --ada-kayalik: #a8b6aa; --ada-kayalik-koyu: #6f8174;
   --ada-selale: #8fdcf7; --ada-balina: #5d86b5; --ada-balina-koyu: #3b6290; --ada-balina-acik: #a9c6e6;

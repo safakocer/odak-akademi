@@ -335,32 +335,39 @@ export const bugunHalkasi = () => elips(0, 10, 112, 52, { sinif: 'canli nabiz', 
 export function sisBulutu(x, y, gun) {
   const r = tohumluRastgele(gun * 31);
   const c = [];
-  for (let i = 0; i < 8; i++) c.push(elips(x + ara(r, -64, 64), y + ara(r, -56, 22), ara(r, 36, 56), ara(r, 18, 30), { f: 'sis', opacity: ara(r, 0.8, 0.97) }));
-  return G({ sinif: 'ada-sis', 'data-gun': gun, filter: 'url(#ada-bulanik)' }, canli('sis-kay', { en: 14 }, c));
+  // S59-d: bulanıklık filtresi yerine kenarı yumuşak dolgu (#ada-sis-dolgu; filtre telefonda her karede yeniden çiziliyordu)
+  for (let i = 0; i < 8; i++) c.push(elips(x + ara(r, -64, 64), y + ara(r, -56, 22), ara(r, 36, 56) * 1.4, ara(r, 18, 30) * 1.4, { fill: 'url(#ada-sis-dolgu)', opacity: ara(r, 0.85, 1) }));
+  c.push(elips(x, y - 24, 132, 86, { fill: 'url(#ada-sis-dolgu)' }), elips(x, y + 22, 128, 46, { fill: 'url(#ada-sis-dolgu)' }));
+  return G({ sinif: 'ada-sis', 'data-gun': gun }, canli('sis-kay', { en: 14 }, c));
 }
 
 /**
  * Denizin süsleri: dalgalar, pırıltılar, gece yıldızları, şamandıra, yunuslar, balık sürüleri, yelkenli ve martılar.
  * konumlar: günlerin ada merkezleri (dizi; 1. gün ilk eleman). Süsler adaların üstüne düşmez; kısa planda olmayan günlerin süsleri çizilmez.
  */
+const BANT_YUKSEKLIGI = 360;
+
 export function denizSusu(genislik, yukseklik, konumlar) {
   const r = tohumluRastgele(2026);
   gecikmeR = tohumluRastgele(7);
   const uzak = (x, y, m = 105) => konumlar.every((k) => Math.hypot(k.x - x, (k.y - y) * 1.3) >= m);
+  // S59-d: süsler yüksekliğe göre bantlara (g.ada-bant) girer; harita ekranda olmayan bandın canlı parçalarını durdurur
+  const bantlar = new Map();
+  const koy = (y, oge) => { const b = Math.max(0, Math.floor(y / BANT_YUKSEKLIGI)); if (!bantlar.has(b)) bantlar.set(b, []); bantlar.get(b).push(oge); };
   const o = [];
   let n2 = 0;
-  const adet = Math.round(150 * yukseklik / 3990);
+  const adet = Math.round(150 * yukseklik / 3990 * Math.min(1.8, genislik / 420)); // geniş haritada süs yoğunluğu biraz artar
   for (let n = 0; n < adet; n++) {
     const x = ara(r, 14, genislik - 14); const y = ara(r, 60, yukseklik - 20);
     if (!uzak(x, y)) continue;
     const s = ara(r, 0.7, 1.3);
     const dalga = P(`M${r1(x - 8 * s)} ${r1(y)} q${r1(4 * s)} ${r1(-4 * s)} ${r1(8 * s)} 0 q${r1(4 * s)} ${r1(-4 * s)} ${r1(8 * s)} 0`, { sinif: 'ada-dalga', s: 'dalga', sw: 1.6, fill: 'none', opacity: ara(r, 0.35, 0.7), lc: 'round' });
-    o.push(n2++ % 2 === 0 ? canli('dalga-kay', { en: 8, style: `animation-duration:${r1(ara(r, 5, 8))}s` }, dalga) : dalga);
+    koy(y, n2++ % 2 === 0 ? canli('dalga-kay', { en: 8, style: `animation-duration:${r1(ara(r, 5, 8))}s` }, dalga) : dalga);
   }
   for (let n = 0; n < Math.round(adet * 0.27); n++) {
     const x = ara(r, 20, genislik - 20); const y = ara(r, 80, yukseklik - 30);
     if (!uzak(x, y, 95)) continue;
-    o.push(canli('pirilti', { en: 7, style: `animation-duration:${r1(ara(r, 4, 7))}s` }, parilti(r1(x), r1(y), r1(ara(r, 2.5, 4)))));
+    koy(y, canli('pirilti', { en: 7, style: `animation-duration:${r1(ara(r, 4, 7))}s` }, parilti(r1(x), r1(y), r1(ara(r, 2.5, 4)))));
   }
   const yildiz = [];
   for (let n = 0; n < Math.round(adet * 0.6); n++) yildiz.push(daire(ara(r, 0, genislik), ara(r, 0, yukseklik), ara(r, 0.6, 1.4), { f: 'beyaz', opacity: ara(r, 0.2, 0.6) }));
@@ -380,6 +387,7 @@ export function denizSusu(genislik, yukseklik, konumlar) {
     [4, (p) => martiCifti(60, p.y - 80)], [10, (p) => martiCifti(W - 110, p.y - 70)], [15, (p) => martiCifti(70, p.y - 60)], [19, (p) => martiCifti(W - 120, p.y + 60)],
   ];
   // Son ada (liman) çevresi boş kalsın: süs yalnız limandan önceki günlere
-  for (const [g, f] of sus) if (g < konumlar.length && k(g)) o.push(f(k(g)));
-  return G({ sinif: 'ada-deniz-susu', 'aria-hidden': 'true' }, o);
+  for (const [g, f] of sus) if (g < konumlar.length && k(g)) koy(k(g).y, f(k(g)));
+  const bantG = [...bantlar.keys()].sort((a, b) => a - b).map((b) => G({ sinif: 'ada-bant', 'data-bant': b }, bantlar.get(b)));
+  return G({ sinif: 'ada-deniz-susu', 'aria-hidden': 'true' }, o, bantG);
 }

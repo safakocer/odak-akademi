@@ -52,6 +52,7 @@
 .kurs-ders__ad { font-size: var(--fs-s); font-weight: 700; }
 .kurs-ders__yonerge { font-size: var(--fs-s); color: var(--renk-metin-soluk); }
 .kurs-ders__eylemler { display: flex; flex-wrap: wrap; gap: var(--b-2); margin-block-start: var(--b-1); }
+.kurs-ders__kilit { margin: 0; font-size: var(--fs-s); color: var(--renk-metin-soluk); } /* S59-d3: sırası gelmemiş ders */
 
 /* ---------- Dersler arası mola ---------- */
 .kurs-ara h2 { margin: 0; }

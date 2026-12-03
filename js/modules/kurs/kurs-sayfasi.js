@@ -1,4 +1,4 @@
-// S58: ilk kursta seviye testi zorunlu (başlangıç ekranında yalnız teste giden düğme), günün bütün dersleri tamamlanmadan gün bitmez (Atla ve “Günü şimdi bitir” yok), kısa plan (“Bugün yorgunum”) kaldırıldı, başlıkta günlük süre aralığı. S56: kurs bitişi kutlaması ödül sırasıyla (kurs kartı, sonra rozet kartı; iki görünümde). Akıllı Kurs ekranları (S19; S37b: pekiştirme gününde Kaybolan Satırlar anlama dersinin yönergesi): #/kurs (başlangıç, gün haritası, bugünün dersleri ve akışı, aralarda mola, plan bildirimi) ve #/kurs/rapor (başlangıç/final karşılaştırması, yazdırılabilir sertifika) (S34a: sınıf değişince uyarı ve iki seçenek; S34d: süre seçenekleri ve ders sayısı sınıfın kurallarından, test önerisi süresiz; S35b: kurs bitince puandan bağımsız bitirme rozeti, çocukta özel kutlama, raporda Fener ve kurs karnesi)
+// S59: çocuk görünümünde gün haritası ve bugün bölümü yerine ada haritası (kurs-haritasi.js; ertesi gün yolculuğu, ders penceresi); son gün bitince çocukta rapora atlanmaz, limanda kutlama ve rozet kartı (liman-kutlamasi.js), profesyonel görünüm aynen. S58: ilk kursta seviye testi zorunlu (başlangıç ekranında yalnız teste giden düğme), günün bütün dersleri tamamlanmadan gün bitmez (Atla ve “Günü şimdi bitir” yok), kısa plan (“Bugün yorgunum”) kaldırıldı, başlıkta günlük süre aralığı. S56: kurs bitişi kutlaması ödül sırasıyla (kurs kartı, sonra rozet kartı; iki görünümde). Akıllı Kurs ekranları (S19; S37b: pekiştirme gününde Kaybolan Satırlar anlama dersinin yönergesi): #/kurs (başlangıç, gün haritası, bugünün dersleri ve akışı, aralarda mola, plan bildirimi) ve #/kurs/rapor (başlangıç/final karşılaştırması, yazdırılabilir sertifika) (S34a: sınıf değişince uyarı ve iki seçenek; S34d: süre seçenekleri ve ders sayısı sınıfın kurallarından, test önerisi süresiz; S35b: kurs bitince puandan bağımsız bitirme rozeti, çocukta özel kutlama, raporda Fener ve kurs karnesi)
 import { el, spriteIkon, toastGoster, modalAc, modalKapat } from '../../core/ui.js';
 import { duyur, odakla, molaRehberiAcikMi } from '../../core/a11y.js';
 import { etkinProfil } from '../../core/store.js';
@@ -19,6 +19,9 @@ import { bugunkuGun, kursOzeti, kararAciklamasi, kurallarAciklamasi, kurallariYu
 import { egzersizYukle, egzersizBilgisi, aracBilgisi, sinifaUygunMu } from '../katalog.js';
 import { testVerisi, testDurumu, testDurumOzeti, EKSENLER, karsilastir, hamMetin } from '../testler/test-veri.js';
 import { kursVerisi, kursBaslat, kursAc, dersiIsaretle, gunuBitir, yenidenBaslatSec, sinifDegisimi, sinifaGoreDevam, kursBitirildiMi, testZorunluMu, TEST_ZORUNLU_METNI } from './kurs-veri.js';
+import { gunDurumlari, kursKimligi, yolculukKarari } from './ada-veri.js';
+import { haritaBolumu, haritaKaydi, haritaKaydiniYaz } from './kurs-haritasi.js';
+import { limanKutlamasi } from './liman-kutlamasi.js';
 
 const MOLA_SN = 20;        // dersler arası mola (20-20-20: uzağa bakma)
 const GECIS_SN = 5;        // mola hatırlatıcısı kapalıyken kısa geçiş
@@ -35,6 +38,7 @@ let kapEl = null;
 let kurallar = null;
 let ara = null;      // dersler arası mola: { dialog, zaman }
 let bitisKutlamasi = null; // S35b: son gün bitince rapora geçerken kutlama bekler: { rozet | null }
+let limanKutlamasiBekliyor = null; // S59: çocuk görünümünde son gün bitince harita limanda kutlar: { rozet | null }
 
 // ---------- Küçük yardımcılar ----------
 const sayfaUst = (baslik, aciklama, id) => el('div', { sinif: 'sayfa-ust', 'data-modul': 'kurs' },
@@ -219,6 +223,12 @@ async function gunuBitirVeGoster() {
   if (s.plan.durum.bitti) {
     // S35b: bitirme rozeti puandan bağımsız; kutlama rapor sayfasında (çocukta özel kutlama ekranı)
     const r = rozetVer(KURS_ROZETI);
+    if (cocukGorunumuMu()) {
+      // S59: çocuk görünümünde rapora atlanmaz; harita limanda kutlar, kart raporu açar (rozet artık yeni olmadığı için rapor kutlamayı tekrarlamaz)
+      limanKutlamasiBekliyor = { rozet: r?.rozet ?? null };
+      await sayfaCiz();
+      return;
+    }
     bitisKutlamasi = { rozet: r?.yeni ? r.rozet : null };
     toastGoster(`Tebrikler, ${s.plan.gunler.length} günü tamamladın! Raporun ve karnen hazır.${r?.yeni ? ` Yeni rozet: ${r.rozet.ad}.` : ''}`, { tur: 'basari', sure: 6000 });
     git('/kurs/rapor');
@@ -423,6 +433,62 @@ function bugunBolumu(plan, oz) {
     eylemler.length ? el('div', { sinif: 'kurs-eylemler' }, eylemler) : null);
 }
 
+// ---------- S59: Ada haritası (yalnız çocuk görünümü) ----------
+/** Bugünün adasına dokununca açılan pencerenin içeriği: günün notu, dersler ve başla düğmesi */
+function dersPaneli(plan) {
+  const gun = bugunkuGun(plan);
+  if (!gun) return [];
+  const tamam = tamamSayisi(gun);
+  const ilk = gun.dersler.find(yapilacakMi);
+  const not = gunNotu(gun);
+  const hedef = gun.hedefWpm ?? plan.durum.hedefWpm;
+  return [
+    el('p', { sinif: 'soluk', metin: `${gun.dersler.length} dersten ${tamam} tamamlandı${hedef ? ` · Hedef ${sayiBicimle(hedef)} k/dk` : ''}. Bütün dersleri bitirince gün tamamlanır.` }),
+    not && el('p', { sinif: 'kurs-gun__not', metin: not }),
+    el('ol', { sinif: 'kurs-dersler', 'aria-label': 'Bugünün dersleri' }, gun.dersler.map((x, i) => dersSatiri(x, i, gun, false))),
+    el('div', { sinif: 'kurs-eylemler' }, ilk
+      ? dugme(tamam ? 'Sıradaki derse devam et' : 'Bugünkü derslere başla', 'btn--gunes btn--buyuk btn--blok', () => dersAc(ilk.sira))
+      : dugme('Günü tamamla', 'btn--gunes btn--buyuk btn--blok', () => gunuBitirVeGoster())),
+  ];
+}
+
+/** Harita ve altındaki kısa yönlendirme. Ertesi gün girişi kaydı yolculuk yoksa burada, varsa yolculuk bitince yazılır (yolculuk bir kez oynar). */
+function haritaParcalari(plan, oz, profil) {
+  const { avatarGun } = gunDurumlari(plan, oz.bugunTamam);
+  const kimlik = kursKimligi(plan);
+  const karar = yolculukKarari(haritaKaydi(profil.id), kimlik, avatarGun);
+  const kayit = { kurs: kimlik, sonGun: avatarGun };
+  if (!karar.oynat) haritaKaydiniYaz(profil.id, kayit);
+  const bolum = haritaBolumu({
+    plan, bugunTamam: oz.bugunTamam, profil,
+    dersPaneli: () => dersPaneli(plan),
+    sonucPaneli: (g) => (oz.bitti && g === plan.gunler.length ? [el('a', { sinif: 'btn btn--gunes btn--blok', href: '#/kurs/rapor', metin: 'Raporu gör' })] : []),
+    oncekiGun: karar.oynat ? karar.nereden : null,
+  });
+  bolum.yolculukBekliyor = karar.oynat ? karar.nereden : null;
+  bolum.yolculukKaydi = karar.oynat ? () => haritaKaydiniYaz(profil.id, kayit) : null;
+  let yonlendirme = null;
+  if (!oz.bitti && oz.bugunTamam) {
+    yonlendirme = el('p', { sinif: 'bildirim bildirim--basari', metin: `Bugünkü kurs günün tamam. Gün ${oz.gun} yarın açılır; o zaman yeni adaya yelken açacaksın.` });
+  } else if (!oz.bitti) {
+    yonlendirme = el('div', { sinif: 'kurs-eylemler' },
+      dugme(`⚓ Gün ${oz.gun} derslerini aç`, 'btn--gunes btn--buyuk', () => bolum.adaHarita.adaSec(avatarGun)));
+  }
+  return { bolum, parcalar: [bolum, yonlendirme] };
+}
+
+/** Harita sayfaya eklendikten sonra: ertesi gün yolculuğu, son gün bittiyse limanda kutlama */
+async function haritaSonrasi(bolum, plan) {
+  // Yolculuk yarıda kalırsa (sayfa değişti) kayıt yazılmaz; bir sonraki açılışta yeniden oynar
+  if (bolum.yolculukBekliyor != null && await bolum.adaHarita.yolculuk(bolum.yolculukBekliyor)) bolum.yolculukKaydi?.();
+  if (limanKutlamasiBekliyor && plan.durum.bitti && bolum.isConnected) {
+    const bekleyen = limanKutlamasiBekliyor;
+    limanKutlamasiBekliyor = null;
+    // Kart açılmadan harita ayrıldıysa kutlama bir sonraki harita açılışına kalır
+    if (!(await limanKutlamasi(bolum, { gunSayisi: plan.gunler.length, rozet: bekleyen.rozet })) && !limanKutlamasiBekliyor) limanKutlamasiBekliyor = bekleyen;
+  }
+}
+
 function bittiBolumu(plan) {
   const { t, f, eski } = kursTestleri(plan);
   let testNotu;
@@ -495,23 +561,28 @@ async function sayfaCiz({ odak } = {}) {
   }
 
   let parcalar;
+  let harita = null;
   const sinifFarki = sinifDegisimi(plan, profil); // S34a
   if (!plan) parcalar = baslangicEkrani();
   else if (sinifFarki) parcalar = [sayfaUst('Akıllı Kurs', kurallar.yontemAdi, 'kurs-baslik'), sinifDegisimiEkrani(plan, sinifFarki)];
   else if (plan.durum.yenidenBaslatmaOnerisi) parcalar = [sayfaUst('Akıllı Kurs', kurallar.yontemAdi, 'kurs-baslik'), yenidenBaslatEkrani(plan)];
   else {
     const oz = kursOzeti(plan, gunAnahtari(), kurallar);
+    // S59: çocuk görünümünde gün listesi ve bugün bölümü yerine ada haritası; profesyonel görünüm aynen kalır
+    if (cocukGorunumuMu()) harita = haritaParcalari(plan, oz, profil);
     parcalar = [
       sayfaUst('Akıllı Kurs', `${kurallar.yontemAdi} · ${oz.bitti ? 'Tamamlandı' : `Gün ${oz.gun} / ${oz.toplamGun}`}`, 'kurs-baslik'),
       ozetBolumu(plan, oz),
       kararBolumu(plan),
-      oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz),
-      gunHaritasi(plan, oz),
+      ...(harita
+        ? [...harita.parcalar, oz.bitti ? bittiBolumu(plan) : null]
+        : [oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz), gunHaritasi(plan, oz)]),
       ekBolum(plan),
     ];
   }
-  kap.replaceChildren(...[...parcalar, testBolumu(profil)].filter(Boolean)); // S57-d3
+  kap.replaceChildren(...[...parcalar, testBolumu(profil)].flat().filter(Boolean)); // S57-d3
   if (odak) odakla(kap.querySelector(`#${odak}`) ?? kap.querySelector('h1'));
+  if (harita) haritaSonrasi(harita.bolum, plan);
 }
 
 /** #/kurs sayfasını çizer */

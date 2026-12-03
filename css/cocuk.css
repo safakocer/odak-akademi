@@ -1343,3 +1343,226 @@
     :root[data-gorunum="cocuk"] .gok__sicak { transition: none; }
   }
 }
+
+/* ---------- S59: Akıllı Kurs ada haritası (yalnız çocuk görünümü; js/modules/kurs/kurs-haritasi.js, ada-cizimleri.js, liman-kutlamasi.js) ----------
+   Her kurs günü bir ada; avatar bugünün adasında, ertesi gün girişte kayıkla yeni adaya geçer. Renkler tokens.css --ada-*;
+   .af-* dolgu, .as-* çizgi sınıflarıdır. Canlı parçalar yalnız transform/opacity ile oynar; Hareketi azalt (data-hareket="azalt",
+   sistem tercihi ya da bölümün data-hareket="yok" özniteliği) hepsini durdurur. Gece: data-gok="gece" ya da data-tema="koyu". */
+:root[data-gorunum="cocuk"] .ada-harita-bolumu { position: relative; }
+:root[data-gorunum="cocuk"] .ada-harita-kap {
+  position: relative; height: min(78vh, 780px); border-radius: var(--kose-xl); overflow: hidden;
+  background: var(--ada-deniz-ust); box-shadow: var(--golge-2);
+}
+:root[data-gorunum="cocuk"] .ada-harita { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
+:root[data-gorunum="cocuk"] .ada-harita-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-deniz-ust { stop-color: var(--ada-deniz-ust); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-deniz-alt { stop-color: var(--ada-deniz-alt); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada { cursor: pointer; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada:focus { outline: none; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada:focus-visible .ada-odak { stroke: var(--ada-beyaz); stroke-width: 3; stroke-dasharray: 6 5; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-odak { fill: transparent; stroke: none; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-rota { fill: none; stroke: var(--ada-beyaz); stroke-linecap: round; stroke-width: 3.2; stroke-dasharray: 1 12; opacity: 0.5; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-rota[data-gecildi] { stroke-width: 4; stroke-dasharray: 1 11; opacity: 0.95; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-sis { transition: opacity 1.1s ease; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada--durgun .canli { animation-play-state: paused; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-yildizlar { display: none; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .ada-tekne { transition: opacity 0.4s; }
+
+/* Köşe düğmesi, pusula, duyuru, afiş, kutlama tuvali */
+:root[data-gorunum="cocuk"] .ada-harita__bugune {
+  position: absolute; left: var(--b-3); bottom: var(--b-4, 1rem); z-index: 4; min-height: 44px; padding: 0 var(--b-4, 1rem);
+  border: 0; border-radius: 999px; font: inherit; font-weight: 700; background: var(--renk-gunes); color: var(--renk-gunes-uzeri);
+  box-shadow: var(--golge-2); cursor: pointer;
+}
+:root[data-gorunum="cocuk"] .ada-harita__bugune[hidden] { display: none; }
+:root[data-gorunum="cocuk"] .ada-pusula {
+  position: absolute; right: var(--b-3); bottom: var(--b-3); width: 96px; height: 96px; z-index: 4; pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
+}
+:root[data-gorunum="cocuk"] .ada-pusula svg { display: block; width: 100%; height: 100%; }
+:root[data-gorunum="cocuk"] .ada-pusula .ada-ibre { transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
+:root[data-gorunum="cocuk"] .ada-pusula text { font-size: 13px; font-weight: 800; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .fener__huzme path { fill: var(--ada-huzme); opacity: 0.75; }
+:root[data-gorunum="cocuk"] .ada-duyuru {
+  position: absolute; left: 50%; top: var(--b-4, 1rem); z-index: 6; width: max-content; max-width: 90%; padding: var(--b-2, 0.5rem) var(--b-4, 1rem);
+  border-radius: 14px; background: var(--renk-yuzey, #fff); color: var(--renk-birincil); font-weight: 700; text-align: center;
+  box-shadow: var(--golge-2); pointer-events: none; opacity: 0; transform: translate(-50%, -12px); transition: opacity 0.35s, transform 0.35s;
+}
+:root[data-gorunum="cocuk"] .ada-duyuru.gor { opacity: 1; transform: translate(-50%, 0); }
+:root[data-gorunum="cocuk"] .liman-afis {
+  position: absolute; left: 50%; bottom: 128px; z-index: 6; padding: var(--b-2, 0.5rem) var(--b-5, 1.25rem); border-radius: 999px;
+  background: var(--renk-gunes); color: var(--renk-gunes-uzeri); font-weight: 800; font-size: 1.125rem; white-space: nowrap;
+  box-shadow: var(--golge-2); pointer-events: none; opacity: 0; transform: translate(-50%, 20px); transition: opacity 0.45s, transform 0.45s;
+}
+:root[data-gorunum="cocuk"] .liman-afis.gor { opacity: 1; transform: translate(-50%, 0); }
+:root[data-gorunum="cocuk"] .liman-tuval { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+:root[data-gorunum="cocuk"] .liman-kart .rozet-kutu { display: flex; gap: var(--b-3); align-items: center; padding: var(--b-3); border-radius: 16px; background: var(--renk-gunes-zemin, #fff8e1); }
+:root[data-gorunum="cocuk"] .liman-kart .rozet-kutu .ikon { width: 56px; height: 56px; flex: none; }
+
+/* Gece */
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-deniz-ust,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-deniz-ust { stop-color: var(--ada-deniz-gece-ust); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-deniz-alt,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-deniz-alt { stop-color: var(--ada-deniz-gece-alt); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .adalar,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .adalar { filter: brightness(0.82) saturate(0.85); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-yildizlar,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-yildizlar { display: inline; }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-dalga,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-dalga { stroke: var(--ada-dalga-gece); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-svg .ada-sis ellipse,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-svg .ada-sis ellipse { fill: var(--ada-sis-gece); }
+:root[data-gorunum="cocuk"][data-gok="gece"] .ada-harita-kap,
+:root[data-gorunum="cocuk"][data-tema="koyu"] .ada-harita-kap { background: var(--ada-deniz-gece-ust); }
+
+/* Canlı ayrıntılar (yavaş; parlama yok) */
+:root[data-gorunum="cocuk"] .ada-harita-svg .nabiz { animation: ada-nabiz 2.6s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .sallan { animation: ada-sallan 3s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .pervane { transform-box: fill-box; transform-origin: center; animation: ada-don 9s linear infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .yaprak { animation: ada-yaprak 4.6s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .kafa { animation: ada-kafa 5s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .fiskiye { transform-box: fill-box; transform-origin: 50% 100%; animation: ada-fiskiye 5s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .suzul { animation: ada-suzul 8s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .kanat { transform-box: fill-box; transform-origin: 50% 100%; animation: ada-kanat 1.6s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .yuz { animation: ada-yuz 12s ease-in-out infinite alternate; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .dalga-kay { animation: ada-dalga 6s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .pirilti { opacity: 0; transform-box: fill-box; transform-origin: center; animation: ada-pirilti 4.5s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .zipla { animation: ada-zipla 12s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .dalgalan { transform-box: fill-box; transform-origin: 0% 50%; animation: ada-dalgalan 1.8s ease-in-out infinite alternate; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .yalpa { animation: ada-yalpa 3.6s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .sevin { animation: ada-sevin 2.8s ease-in-out infinite; }
+:root[data-gorunum="cocuk"] .ada-harita-svg.cosku .sevin { animation-duration: 1.1s; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .sis-kay { animation: ada-siskay 14s ease-in-out infinite alternate; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .balon-gir { transform-box: fill-box; transform-origin: 50% 100%; animation: ada-balon 0.6s ease-out both; }
+:root[data-gorunum="cocuk"] .ada-harita-svg .metin-pop { transform-box: fill-box; transform-origin: center; animation: ada-metin 0.35s ease-out; }
+:root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .canli,
+:root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .metin-pop,
+:root[data-gorunum="cocuk"][data-hareket="azalt"] .ada-harita-svg .canli { animation: none !important; }
+:root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .ada-ibre,
+:root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .ada-duyuru,
+:root[data-gorunum="cocuk"] .ada-harita-bolumu[data-hareket="yok"] .liman-afis { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-gorunum="cocuk"] .ada-harita-svg .canli, :root[data-gorunum="cocuk"] .ada-harita-svg .metin-pop { animation: none !important; }
+  :root[data-gorunum="cocuk"] .ada-pusula .ada-ibre { transition: none; }
+}
+@keyframes ada-nabiz { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes ada-sallan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ada-don { to { transform: rotate(360deg); } }
+@keyframes ada-yaprak { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes ada-kafa { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(5deg) translateX(2px); } }
+@keyframes ada-fiskiye { 0%, 50% { transform: scaleY(0.1); opacity: 0; } 66% { transform: scaleY(1); opacity: 1; } 88% { opacity: 0.8; } 100% { transform: scaleY(1.05); opacity: 0; } }
+@keyframes ada-suzul { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(10px, -5px); } 50% { transform: translate(20px, 0); } 75% { transform: translate(10px, 4px); } }
+@keyframes ada-kanat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+@keyframes ada-yuz { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+@keyframes ada-dalga { 0%, 100% { transform: translateX(0); opacity: 0.25; } 50% { transform: translateX(7px); opacity: 0.75; } }
+@keyframes ada-pirilti { 0%, 100% { opacity: 0; transform: scale(0.6); } 50% { opacity: 0.95; transform: scale(1); } }
+@keyframes ada-zipla { 0%, 68% { opacity: 0; transform: translate(-22px, 22px) rotate(-25deg); } 76% { opacity: 1; transform: translate(0, -8px) rotate(0); } 84% { opacity: 1; transform: translate(20px, 6px) rotate(28deg); } 90%, 100% { opacity: 0; transform: translate(30px, 26px) rotate(40deg); } }
+@keyframes ada-dalgalan { from { transform: scaleX(1) skewY(0); } to { transform: scaleX(0.82) skewY(4deg); } }
+@keyframes ada-yalpa { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(1px); } }
+@keyframes ada-sevin { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-4px); } 80% { transform: translateY(0); } 88% { transform: translateY(-2px); } }
+@keyframes ada-siskay { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@keyframes ada-balon { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ada-metin { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+
+/* Renk sınıfları: .af-<ad> dolgu, .as-<ad> çizgi (değerler tokens.css --ada-*) */
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kum { fill: var(--ada-kum); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kum { stroke: var(--ada-kum); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kum-koyu { fill: var(--ada-kum-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kum-koyu { stroke: var(--ada-kum-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kum-acik { fill: var(--ada-kum-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kum-acik { stroke: var(--ada-kum-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-sig { fill: var(--ada-sig); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-sig { stroke: var(--ada-sig); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-golge { fill: var(--ada-golge); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-golge { stroke: var(--ada-golge); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cim { fill: var(--ada-cim); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cim { stroke: var(--ada-cim); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cim-koyu { fill: var(--ada-cim-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cim-koyu { stroke: var(--ada-cim-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cim-acik { fill: var(--ada-cim-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cim-acik { stroke: var(--ada-cim-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kaya { fill: var(--ada-kaya); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaya { stroke: var(--ada-kaya); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kaya-koyu { fill: var(--ada-kaya-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaya-koyu { stroke: var(--ada-kaya-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kaya-acik { fill: var(--ada-kaya-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaya-acik { stroke: var(--ada-kaya-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-govde { fill: var(--ada-govde); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-govde { stroke: var(--ada-govde); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-govde-koyu { fill: var(--ada-govde-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-govde-koyu { stroke: var(--ada-govde-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yaprak { fill: var(--ada-yaprak); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yaprak { stroke: var(--ada-yaprak); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yaprak-koyu { fill: var(--ada-yaprak-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yaprak-koyu { stroke: var(--ada-yaprak-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yaprak-acik { fill: var(--ada-yaprak-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yaprak-acik { stroke: var(--ada-yaprak-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cizgi { fill: var(--ada-cizgi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cizgi { stroke: var(--ada-cizgi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-teal { fill: var(--ada-teal); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-teal { stroke: var(--ada-teal); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-koyu { fill: var(--ada-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-koyu { stroke: var(--ada-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan { fill: var(--ada-mercan); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan { stroke: var(--ada-mercan); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan-koyu { fill: var(--ada-mercan-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan-koyu { stroke: var(--ada-mercan-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-gunes { fill: var(--ada-gunes); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-gunes { stroke: var(--ada-gunes); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-gunes-koyu { fill: var(--ada-gunes-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-gunes-koyu { stroke: var(--ada-gunes-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ahsap { fill: var(--ada-ahsap); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ahsap { stroke: var(--ada-ahsap); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ahsap-koyu { fill: var(--ada-ahsap-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ahsap-koyu { stroke: var(--ada-ahsap-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ahsap-acik { fill: var(--ada-ahsap-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ahsap-acik { stroke: var(--ada-ahsap-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-beyaz { fill: var(--ada-beyaz); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-beyaz { stroke: var(--ada-beyaz); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-goz { fill: var(--ada-goz); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-goz { stroke: var(--ada-goz); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-siyah { fill: var(--ada-siyah); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-siyah { stroke: var(--ada-siyah); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-hindistan { fill: var(--ada-hindistan); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-hindistan { stroke: var(--ada-hindistan); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-hindistan-acik { fill: var(--ada-hindistan-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-hindistan-acik { stroke: var(--ada-hindistan-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cam-1 { fill: var(--ada-cam-1); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cam-1 { stroke: var(--ada-cam-1); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cam-2 { fill: var(--ada-cam-2); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cam-2 { stroke: var(--ada-cam-2); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cam-3 { fill: var(--ada-cam-3); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cam-3 { stroke: var(--ada-cam-3); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pembe { fill: var(--ada-pembe); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pembe { stroke: var(--ada-pembe); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pembe-koyu { fill: var(--ada-pembe-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pembe-koyu { stroke: var(--ada-pembe-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-seftali { fill: var(--ada-seftali); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-seftali { stroke: var(--ada-seftali); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-turuncu { fill: var(--ada-turuncu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-turuncu { stroke: var(--ada-turuncu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-turuncu-koyu { fill: var(--ada-turuncu-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-turuncu-koyu { stroke: var(--ada-turuncu-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kale { fill: var(--ada-kale); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kale { stroke: var(--ada-kale); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kale-acik { fill: var(--ada-kale-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kale-acik { stroke: var(--ada-kale-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kale-koyu { fill: var(--ada-kale-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kale-koyu { stroke: var(--ada-kale-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kapi { fill: var(--ada-kapi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kapi { stroke: var(--ada-kapi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mavi { fill: var(--ada-mavi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mavi { stroke: var(--ada-mavi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mavi-koyu { fill: var(--ada-mavi-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mavi-koyu { stroke: var(--ada-mavi-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yengec-koyu { fill: var(--ada-yengec-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yengec-koyu { stroke: var(--ada-yengec-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan-pembe { fill: var(--ada-mercan-pembe); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan-pembe { stroke: var(--ada-mercan-pembe); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan-turuncu { fill: var(--ada-mercan-turuncu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan-turuncu { stroke: var(--ada-mercan-turuncu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mor { fill: var(--ada-mor); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mor { stroke: var(--ada-mor); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-balik-koyu { fill: var(--ada-balik-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-balik-koyu { stroke: var(--ada-balik-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-marti { fill: var(--ada-marti); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-marti { stroke: var(--ada-marti); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-gri { fill: var(--ada-gri); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-gri { stroke: var(--ada-gri); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-gri-acik { fill: var(--ada-gri-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-gri-acik { stroke: var(--ada-gri-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cit { fill: var(--ada-cit); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cit { stroke: var(--ada-cit); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kanat { fill: var(--ada-kanat); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kanat { stroke: var(--ada-kanat); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-bez { fill: var(--ada-bez); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-bez { stroke: var(--ada-bez); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-bez-cizgi { fill: var(--ada-bez-cizgi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-bez-cizgi { stroke: var(--ada-bez-cizgi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-duvar { fill: var(--ada-duvar); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-duvar { stroke: var(--ada-duvar); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-cam-gok { fill: var(--ada-cam-gok); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-cam-gok { stroke: var(--ada-cam-gok); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-sap { fill: var(--ada-sap); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-sap { stroke: var(--ada-sap); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-semsiye-koyu { fill: var(--ada-semsiye-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-semsiye-koyu { stroke: var(--ada-semsiye-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ev-sari { fill: var(--ada-ev-sari); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ev-sari { stroke: var(--ada-ev-sari); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ev-mavi { fill: var(--ada-ev-mavi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ev-mavi { stroke: var(--ada-ev-mavi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ev-pembe { fill: var(--ada-ev-pembe); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ev-pembe { stroke: var(--ada-ev-pembe); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ev-cati { fill: var(--ada-ev-cati); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ev-cati { stroke: var(--ada-ev-cati); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-ip { fill: var(--ada-ip); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-ip { stroke: var(--ada-ip); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-kenar { fill: var(--ada-pusula-kenar); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-kenar { stroke: var(--ada-pusula-kenar); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-cizgi { fill: var(--ada-pusula-cizgi); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-cizgi { stroke: var(--ada-pusula-cizgi); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-1 { fill: var(--ada-pusula-1); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-1 { stroke: var(--ada-pusula-1); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-2 { fill: var(--ada-pusula-2); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-2 { stroke: var(--ada-pusula-2); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-3 { fill: var(--ada-pusula-3); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-3 { stroke: var(--ada-pusula-3); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-pusula-4 { fill: var(--ada-pusula-4); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-pusula-4 { stroke: var(--ada-pusula-4); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-mercan-derin { fill: var(--ada-mercan-derin); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-mercan-derin { stroke: var(--ada-mercan-derin); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kule { fill: var(--ada-kule); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kule { stroke: var(--ada-kule); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kaplumbaga { fill: var(--ada-kaplumbaga); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaplumbaga { stroke: var(--ada-kaplumbaga); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kaplumbaga-koyu { fill: var(--ada-kaplumbaga-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kaplumbaga-koyu { stroke: var(--ada-kaplumbaga-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yanak { fill: var(--ada-yanak); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yanak { stroke: var(--ada-yanak); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-havuz { fill: var(--ada-havuz); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-havuz { stroke: var(--ada-havuz); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kayalik { fill: var(--ada-kayalik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kayalik { stroke: var(--ada-kayalik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-kayalik-koyu { fill: var(--ada-kayalik-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-kayalik-koyu { stroke: var(--ada-kayalik-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-selale { fill: var(--ada-selale); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-selale { stroke: var(--ada-selale); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-balina { fill: var(--ada-balina); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-balina { stroke: var(--ada-balina); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-balina-koyu { fill: var(--ada-balina-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-balina-koyu { stroke: var(--ada-balina-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-balina-acik { fill: var(--ada-balina-acik); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-balina-acik { stroke: var(--ada-balina-acik); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-fiskiye { fill: var(--ada-fiskiye); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-fiskiye { stroke: var(--ada-fiskiye); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yunus { fill: var(--ada-yunus); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yunus { stroke: var(--ada-yunus); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-yunus-koyu { fill: var(--ada-yunus-koyu); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-yunus-koyu { stroke: var(--ada-yunus-koyu); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-suru { fill: var(--ada-suru); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-suru { stroke: var(--ada-suru); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-dalga { fill: var(--ada-dalga); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-dalga { stroke: var(--ada-dalga); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-direk { fill: var(--ada-direk); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-direk { stroke: var(--ada-direk); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-sis { fill: var(--ada-sis); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-sis { stroke: var(--ada-sis); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-etiket { fill: var(--ada-etiket); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-etiket { stroke: var(--ada-etiket); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-etiket-tamam { fill: var(--ada-etiket-tamam); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-etiket-tamam { stroke: var(--ada-etiket-tamam); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-etiket-soluk { fill: var(--ada-etiket-soluk); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-etiket-soluk { stroke: var(--ada-etiket-soluk); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-etiket-hedef { fill: var(--ada-etiket-hedef); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-etiket-hedef { stroke: var(--ada-etiket-hedef); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-deniz-ust { fill: var(--ada-deniz-ust); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-deniz-ust { stroke: var(--ada-deniz-ust); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-deniz-alt { fill: var(--ada-deniz-alt); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-deniz-alt { stroke: var(--ada-deniz-alt); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-deniz-gece-ust { fill: var(--ada-deniz-gece-ust); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-deniz-gece-ust { stroke: var(--ada-deniz-gece-ust); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-deniz-gece-alt { fill: var(--ada-deniz-gece-alt); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-deniz-gece-alt { stroke: var(--ada-deniz-gece-alt); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-sis-gece { fill: var(--ada-sis-gece); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-sis-gece { stroke: var(--ada-sis-gece); }
+:root[data-gorunum="cocuk"] .ada-harita-svg .af-dalga-gece { fill: var(--ada-dalga-gece); } :root[data-gorunum="cocuk"] .ada-harita-svg .as-dalga-gece { stroke: var(--ada-dalga-gece); }

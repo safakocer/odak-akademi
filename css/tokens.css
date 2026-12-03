@@ -331,6 +331,36 @@
   }
 }
 
+/* S59: Ada haritası renkleri (Akıllı Kurs, çocuk görünümü). Çizimler bu belirteçleri cocuk.css’teki .af-* (dolgu) ve .as-* (çizgi) sınıflarıyla kullanır; marka renkleri var olan belirteçlerden gelir. */
+:root {
+  --ada-kum: #f7dfa4; --ada-kum-koyu: #e0b46a; --ada-kum-acik: #fbe9bd; --ada-sig: #9be8d8;
+  --ada-golge: #0b4f5a; --ada-cim: #7fcb6d; --ada-cim-koyu: #4f9a4d; --ada-cim-acik: #9fdc8f;
+  --ada-kaya: #b3bfc2; --ada-kaya-koyu: #7b8b90; --ada-kaya-acik: #d5dee0; --ada-govde: #b07643;
+  --ada-govde-koyu: #7d4f28; --ada-yaprak: #52b75e; --ada-yaprak-koyu: #2e8540; --ada-yaprak-acik: #94d982;
+  --ada-cizgi: #24524d; --ada-teal: var(--renk-birincil); --ada-koyu: #08443f; --ada-mercan: var(--renk-vurgu);
+  --ada-mercan-koyu: #c94a30; --ada-gunes: var(--renk-gunes); --ada-gunes-koyu: #c99a1c; --ada-ahsap: #c08a55;
+  --ada-ahsap-koyu: #7a5230; --ada-ahsap-acik: #d9a46b; --ada-beyaz: #ffffff; --ada-goz: #222222;
+  --ada-siyah: #000000; --ada-hindistan: #7a4a21; --ada-hindistan-acik: #8a5a2b; --ada-cam-1: #3c8f5c;
+  --ada-cam-2: #46a066; --ada-cam-3: #55b072; --ada-pembe: #ffb3c1; --ada-pembe-koyu: #d47689;
+  --ada-seftali: #ffd6a0; --ada-turuncu: #ff9a5c; --ada-turuncu-koyu: #d9672f; --ada-kale: #efc77f;
+  --ada-kale-acik: #f3cf8b; --ada-kale-koyu: #c48d45; --ada-kapi: #8c6232; --ada-mavi: #4fc3e8;
+  --ada-mavi-koyu: #2c8fb5; --ada-yengec-koyu: #c4472b; --ada-mercan-pembe: #ff8fb0; --ada-mercan-turuncu: #ffb347;
+  --ada-mor: #c792ea; --ada-balik-koyu: #c98a12; --ada-marti: #4d5e60; --ada-gri: #8a989a;
+  --ada-gri-acik: #c9d3d5; --ada-cit: #8d5c31; --ada-kanat: #c9a77d; --ada-bez: #fffaf0;
+  --ada-bez-cizgi: #b9a283; --ada-duvar: #fff7e6; --ada-cam-gok: #bfe6f2; --ada-sap: #7a4b24;
+  --ada-semsiye-koyu: #d09b1d; --ada-ev-sari: #ffd98a; --ada-ev-mavi: #a9dff0; --ada-ev-pembe: #ffc2b2;
+  --ada-ev-cati: #e2843a; --ada-ip: #6b5b4b; --ada-pusula-kenar: #c9954a; --ada-pusula-cizgi: #b8843f;
+  --ada-pusula-1: #f3d79a; --ada-pusula-2: #e6c27b; --ada-pusula-3: #fff3cf; --ada-pusula-4: #e9cf95;
+  --ada-mercan-derin: #d4502f; --ada-kule: #9c6a3a; --ada-kaplumbaga: #7cc79a; --ada-kaplumbaga-koyu: #3f8f5f;
+  --ada-yanak: #ffb3a0; --ada-havuz: #6fd0e0; --ada-kayalik: #a8b6aa; --ada-kayalik-koyu: #6f8174;
+  --ada-selale: #8fdcf7; --ada-balina: #5d86b5; --ada-balina-koyu: #3b6290; --ada-balina-acik: #a9c6e6;
+  --ada-fiskiye: #bfe9ff; --ada-yunus: #7fa9cf; --ada-yunus-koyu: #4f7aa3; --ada-suru: #ffd36b;
+  --ada-dalga: #d8f6fb; --ada-direk: #6b4626; --ada-sis: #f2fbfb; --ada-etiket: rgba(6, 46, 52, 0.82);
+  --ada-etiket-tamam: #ffe28f; --ada-etiket-soluk: #cde9e5; --ada-etiket-hedef: #7a5600; --ada-deniz-ust: #1d8fae;
+  --ada-deniz-alt: #3cc0c9; --ada-deniz-gece-ust: #0f2f4d; --ada-deniz-gece-alt: #0a1f36; --ada-sis-gece: #6f8ea8;
+  --ada-dalga-gece: #8fb7d6; --ada-huzme: #ffe9a3;
+}
+
 /* S33-d3: Açılış perdesi. Sayfa yüklenirken (app.js görünümü ve temayı uygulayıp data-uygulama="hazir" yazana kadar)
    yanlış görünüm/tema bir an görünmesin: ekran siyah, içerik gizli. Bu dosya ilk yüklenen stil olduğu için ilk çizimde geçerlidir.
    Güvence: uygulama 3 sn’de hazır olmazsa ya da hata ekranı açılırsa (hata-yakala.js, .hata-ekrani) içerik yine görünür.

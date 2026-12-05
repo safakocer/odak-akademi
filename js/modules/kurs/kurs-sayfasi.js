@@ -231,6 +231,13 @@ async function gunuBitirVeGoster() {
       await sayfaCiz();
       return;
     }
+    // S60-d10: final testi yapılmadıysa rapora değil kurs sayfasındaki “Kursu tamamladın!” bölümüne (final testi düğmesi); kutlama burada oynar
+    if (!raporDurumu(s.plan).acik) {
+      kursBitisKutlamasi(s.plan, r?.yeni ? r.rozet : null);
+      toastGoster(`Tebrikler, ${s.plan.gunler.length} günü tamamladın!${r?.yeni ? ` Yeni rozet: ${r.rozet.ad}.` : ''} Son adım final testi; raporun ondan sonra açılır.`, { tur: 'basari', sure: 6000 });
+      await sayfaCiz({ odak: 'kurs-bitti-baslik' });
+      return;
+    }
     bitisKutlamasi = { rozet: r?.yeni ? r.rozet : null };
     toastGoster(`Tebrikler, ${s.plan.gunler.length} günü tamamladın! Raporun ve karnen hazır.${r?.yeni ? ` Yeni rozet: ${r.rozet.ad}.` : ''}`, { tur: 'basari', sure: 6000 });
     git('/kurs/rapor');
@@ -467,7 +474,12 @@ function haritaParcalari(plan, oz, profil, alanGenisligi) {
   const bolum = haritaBolumu({
     plan, bugunTamam: oz.bugunTamam, profil,
     dersPaneli: () => dersPaneli(plan),
-    sonucPaneli: (g) => (oz.bitti && g === plan.gunler.length ? [el('a', { sinif: 'btn btn--gunes btn--blok', href: '#/kurs/rapor', metin: 'Raporu gör' })] : []),
+    // S60-d10: son adada rapor yerine (final yapılmadıysa) final testi düğmesi ya da bekleme notu
+    sonucPaneli: (g) => {
+      if (!(oz.bitti && g === plan.gunler.length)) return [];
+      const r = raporDurumu(plan);
+      return [r.not && !r.acik ? el('p', { sinif: 'bildirim', metin: r.not }) : null, raporDugmesi(r, 'btn--blok')].filter(Boolean);
+    },
     oncekiGun: karar.oynat ? karar.nereden : null,
     yenidenCiz: () => sayfaCiz(),
     ...(alanGenisligi ? { alanGenisligi } : {}),
@@ -494,37 +506,49 @@ async function haritaSonrasi(bolum, plan) {
     const bekleyen = limanKutlamasiBekliyor;
     limanKutlamasiBekliyor = null;
     // Kart açılmadan harita ayrıldıysa kutlama bir sonraki harita açılışına kalır
-    if (!(await limanKutlamasi(bolum, { gunSayisi: plan.gunler.length, rozet: bekleyen.rozet, yeni: bekleyen.yeni })) && !limanKutlamasiBekliyor) limanKutlamasiBekliyor = bekleyen;
+    const r = raporDurumu(plan); // S60-d10: kartın düğmesi final testi ya da rapor
+    if (!(await limanKutlamasi(bolum, { gunSayisi: plan.gunler.length, rozet: bekleyen.rozet, yeni: bekleyen.yeni, eylem: r.eylem, not: r.acik ? null : r.not })) && !limanKutlamasiBekliyor) limanKutlamasiBekliyor = bekleyen;
   }
 }
 
 function bittiBolumu(plan) {
-  const { t, f, eski } = kursTestleri(plan);
-  let testNotu;
-  if (f) testNotu = el('p', { metin: 'Final testini yaptın; karşılaştırma raporunda.' });
-  else if (eski) testNotu = el('p', { metin: ESKI_DONEM_METNI });
-  else if (t.asama === 'hazir') testNotu = el('a', { sinif: 'btn btn--ikincil', href: '#/testler', metin: 'Final testini yap' });
-  else if (t.asama === 'bekliyor') testNotu = el('p', { metin: `Final testi ${t.kalan} gün sonra açılır.` });
+  const { f, eski } = kursTestleri(plan);
+  const r = raporDurumu(plan);
+  let testNotu = r.not;
+  if (f) testNotu = 'Final testini yaptın; karşılaştırma raporunda.';
+  else if (eski) testNotu = ESKI_DONEM_METNI;
   return bolum('kurs-bitti-baslik', 'Kursu tamamladın!',
-    el('p', { metin: 'Düzenli çalışman için tebrikler. Raporunda başlangıç ve son ölçümlerini, kurs karneni (ilk gün ve son gün) görebilir, sertifikanı yazdırabilirsin. Bu kurs için “Limana Varış” rozetini kazandın.' }),
-    el('div', { sinif: 'kurs-eylemler' }, el('a', { sinif: 'btn btn--gunes btn--buyuk', href: '#/kurs/rapor', metin: 'Raporu gör' }), testNotu));
+    el('p', { metin: r.acik
+      ? 'Düzenli çalışman için tebrikler. Raporunda başlangıç ve son ölçümlerini, kurs karneni (ilk gün ve son gün) görebilir, sertifikanı yazdırabilirsin. Bu kurs için “Limana Varış” rozetini kazandın.'
+      : 'Düzenli çalışman için tebrikler. Bu kurs için “Limana Varış” rozetini kazandın. Son adım final testi: bitince raporunda başlangıç ve final ölçümlerini, kurs karneni ve sertifikanı görürsün.' }),
+    testNotu ? el('p', { sinif: r.acik ? 'soluk' : 'bildirim', metin: testNotu }) : null,
+    r.eylem ? el('div', { sinif: 'kurs-eylemler' }, raporDugmesi(r, 'btn--buyuk')) : null);
 }
 
 function ekBolum(plan) {
-  const yeni = dugme('Yeni kurs başlat', 'btn--hayalet btn--kucuk tehlike-metin', async () => {
-    const mesaj = plan.durum.bitti
-      ? 'Yeni bir 21 günlük kurs başlatılsın mı? Bu kursun özeti saklanır.'
-      : 'Şimdiki kurs bırakılıp yeni bir 21 gün başlatılsın mı? Bu kursun özeti saklanır, ama kaldığın gün sıfırlanır.';
+  // S60-d6: kurs sürerken düğme kırmızı tonda; kurs bittiyse olağan düğme. S60-d7: uyarı yazısı düğmenin altında değil, basınca onay penceresinde
+  const yarida = !plan.durum.bitti;
+  const yeni = dugme('Yeni kurs başlat!', yarida ? 'btn--ikincil kurs-yeni--uyarili' : 'btn--ikincil', async () => {
+    const mesaj = yarida
+      ? 'Yeni kurs başlatırsan bu kurs yarıda kalır ve 1. günden başlarsın. En iyisi kaldığın günden devam etmek.\n\nYine de yeni bir 21 günlük kurs başlatılsın mı? Bu kursun özeti saklanır.'
+      : 'Yeni bir 21 günlük kurs başlatılsın mı? Bu kursun özeti saklanır.';
     if (!confirm(mesaj)) return;
     const s = await kursBaslat({ profilDk: plan.profilDk });
     if (!s.tamam) { toastGoster(s.hata, { tur: 'hata' }); return; }
     await sayfaCiz({ odak: 'kurs-bugun-baslik' });
   });
-  return el('details', { sinif: 'kurs-detay' },
-    el('summary', { metin: `Kurs nasıl çalışır? (${kurallar.yontemAdi})` }),
+  // S60-d5: iki düğme yan yana (seviye testi kartının altında); “Kurs nasıl çalışır?” açıklamayı düğmelerin altında açıp kapar
+  const panel = el('div', { id: 'kurs-nasil-panel', sinif: 'kurs-nasil-panel', hidden: true },
+    el('h2', { metin: `Kurs nasıl çalışır? (${kurallar.yontemAdi})` }),
     el('ul', { sinif: 'kurs-kurallar' }, kurallarAciklamasi(kurallar).map((m) => el('li', { metin: m }))),
-    plan.gecmis?.length ? el('p', { sinif: 'soluk', metin: `Önceki kurs sayısı: ${plan.gecmis.length}` }) : null,
-    el('div', { sinif: 'kurs-eylemler' }, yeni));
+    plan.gecmis?.length ? el('p', { sinif: 'soluk', metin: `Önceki kurs sayısı: ${plan.gecmis.length}` }) : null);
+  const nasil = dugme('Kurs nasıl çalışır?', 'btn--ikincil', () => {
+    const ac = panel.hidden;
+    panel.hidden = !ac;
+    nasil.setAttribute('aria-expanded', String(ac));
+  }, { 'aria-expanded': 'false', 'aria-controls': 'kurs-nasil-panel' });
+  return el('div', { sinif: 'yigin kurs-ek', style: '--yigin-bosluk: var(--b-3)' },
+    el('div', { sinif: 'kurs-eylemler' }, nasil, yeni), panel);
 }
 
 // ---------- Sayfa ----------
@@ -589,12 +613,15 @@ async function sayfaCiz({ odak } = {}) {
       const adaAc = () => haritaBolumuOge?.adaHarita.adaSec(haritaBolumuOge.adaHarita.avatarGun);
       parcalar = [el('div', { sinif: 'kurs-ada-duzen' }, ust, ozetBolumu(plan, oz), haritaYeri,
         el('div', { sinif: 'kurs-ada-duzen__yan' },
-          ...[kararBolumu(plan), haritaYonlendirmesi(oz, adaAc), oz.bitti ? bittiBolumu(plan) : null, ekBolum(plan), testBolumu(profil)].filter(Boolean)))];
+          ...[kararBolumu(plan), haritaYonlendirmesi(oz, adaAc), oz.bitti ? bittiBolumu(plan) : null, testBolumu(profil), ekBolum(plan)].filter(Boolean)))];
     } else {
-      parcalar = [ust, ozetBolumu(plan, oz), kararBolumu(plan), oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz), gunHaritasi(plan, oz), ekBolum(plan)];
+      parcalar = [ust, ozetBolumu(plan, oz), kararBolumu(plan), oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz), gunHaritasi(plan, oz), testBolumu(profil), ekBolum(plan)];
     }
   }
-  kap.replaceChildren(...[...parcalar, haritaYeri ? null : testBolumu(profil)].flat().filter(Boolean)); // S57-d3
+  // S57-d3: seviye testi kartı sayfanın sonunda; S60-d5: kurs sürerken “Kurs nasıl çalışır?” / “Yeni kurs başlat” onun altında
+  // S60-d8: kurs yokken (başlangıç ekranı kendi test bağlantısını gösterir) kart çizilmez; kurs başlayınca görünür
+  const testSonda = plan && (sinifFarki || plan.durum.yenidenBaslatmaOnerisi);
+  kap.replaceChildren(...[...parcalar, testSonda ? testBolumu(profil) : null].flat().filter(Boolean));
   if (haritaYeri) {
     // Sütun genişliği sayfaya eklendikten sonra ölçülür (telefonda sütun yok: display contents, 0 → main)
     haritaBolumuOge = haritaParcalari(plan, haritaOz, profil, haritaYeri.clientWidth || undefined);
@@ -643,7 +670,19 @@ function kursTestleri(plan) {
   const f = final && fGun >= plan.baslangic ? final : null;
   return { t, b, f, eski: !!final && !f };
 }
-const ESKI_DONEM_METNI = 'Seviye testi dönemin bu kurstan önce kapanmış, bu yüzden final karşılaştırması yok. Bir sonraki karşılaştırma için Testler sayfasında “Yeni dönem başlat”a basıp başlangıç testini yap.';
+/**
+ * S60-d10 (kullanıcı kararı): kurs bitince önce final testi, rapor ondan sonra açılır.
+ * Döner: { acik, eylem } — acik: final yapıldı ya da bu kurs için final yapılamaz (başlangıç testi yok / dönem kurstan önce kapanmış).
+ * eylem: kurstaki ana düğme { href, metin } | null (final bekliyorsa null) ve not (düğmenin yanındaki açıklama).
+ */
+function raporDurumu(plan) {
+  const { t, b, f, eski } = kursTestleri(plan);
+  if (f || !b || eski) return { acik: true, eylem: { href: '#/kurs/rapor', metin: 'Raporu gör' }, not: null };
+  if (t.asama === 'hazir') return { acik: false, eylem: { href: '#/testler?basla=final', metin: 'Final testine başla' }, not: 'Raporun final testinden sonra açılır; başlangıçla karşılaştırma da orada.' };
+  return { acik: false, eylem: null, not: `Final testi ${t.kalan ?? 0} gün sonra açılır. Raporun final testinden sonra açılır.` };
+}
+const raporDugmesi = (r, sinif) => (r.eylem ? el('a', { sinif: `btn btn--gunes ${sinif}`, href: r.eylem.href, metin: r.eylem.metin }) : null);
+const ESKI_DONEM_METNI ='Seviye testi dönemin bu kurstan önce kapanmış, bu yüzden final karşılaştırması yok. Bir sonraki karşılaştırma için Testler sayfasında “Yeni dönem başlat”a basıp başlangıç testini yap.';
 
 function olcumTablosu(plan) {
   const sonuclu = plan.gunler.filter((g) => g.tamamlandi && g.sonuc);
@@ -717,6 +756,15 @@ export async function kursRaporuCiz(kap) {
   if (!plan || !k.tamam || !plan.durum.bitti) {
     const metin = !plan ? 'Henüz bir kurs başlatmadın.' : !k.tamam ? k.hata : `Rapor kurs bitince açılır. Şu an Gün ${plan.durum.gun} / ${plan.gunler.length}.`;
     kap.replaceChildren(geri, sayfaUst('Kurs raporu', metin, 'kurs-rapor-baslik'));
+    return;
+  }
+  // S60-d10: rapor final testinden sonra açılır (final yapılamayan kurs hariç)
+  const rd = raporDurumu(plan);
+  if (!rd.acik) {
+    kap.replaceChildren(geri, sayfaUst('Kurs raporu', 'Raporun final testinden sonra açılır.', 'kurs-rapor-baslik'),
+      el('div', { sinif: 'yigin', style: '--yigin-bosluk: var(--b-3)' },
+        el('p', { sinif: 'bildirim', metin: rd.not }),
+        rd.eylem ? el('div', { sinif: 'kurs-eylemler' }, raporDugmesi(rd, 'btn--buyuk')) : null));
     return;
   }
   kurallar = k.kurallar;

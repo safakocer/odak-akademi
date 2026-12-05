@@ -158,7 +158,7 @@ rotaEkle('/tekrar/:deste', { baslik: 'Deste', goster: tekrarCiz, gizle: tekrarKa
 // S17: Seviye Belirleme Testi (#/testler): S57-d3: Akıllı Kurs ve İlerleme sayfalarındaki Seviye testi bölümünden açılır; sayfa dosyası ilk açılışta yüklenir
 const testModulu = () => import('./modules/testler/seviye-testi.js');
 const testCiz = () => (sinifDisiysaYonlendir('testler') ? Promise.resolve() : testModulu() // S34a: ilkokul testi S34d'de
-  .then((m) => { if (etkinRota()?.yol === '/testler') m.testlerSayfasiCiz($('#testler-sayfasi')); }))
+  .then((m) => { if (etkinRota()?.yol === '/testler') m.testlerSayfasiCiz($('#testler-sayfasi'), etkinRota()?.sorgu); })) // S60-d11: ?basla=final testi doğrudan başlatır
   .catch((h) => { console.error('[testler]', h); toastGoster('Seviye testi açılamadı. Sayfayı yenileyip yeniden dene.', { tur: 'hata' }); });
 rotaEkle('/testler', {
   baslik: 'Seviye Testi',

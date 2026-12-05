@@ -17,6 +17,7 @@ import { radarOlustur } from '../../engine/radar.js';
 import { egzersizYukle, egzersizBilgisi, aracBilgisi, kartUygunMu } from '../katalog.js';
 import { bantlariYukle, egzersizBandi, seviyeleriUyarla } from '../../core/siniflar.js';
 import { cocukGorunumuMu } from '../../core/hesap.js';
+import { kursVerisi } from '../kurs/kurs-veri.js';
 import { fenerBalonu } from '../../engine/fener.js';
 import { karsilastirmaMesaji } from '../../engine/fener-mesajlari.js';
 import {
@@ -50,7 +51,7 @@ const ADIMLAR = Object.freeze([
 const AKIS_METINLERI = Object.freeze({
   sure: 'yaklaşık 10 dakika',
   giris: 'Kısa adımlarla okuma, anlama, dikkat, hafıza ve görme alanındaki bugünkü noktanı görürsün. {gun} gün sonra testi eşdeğer bir metinle yeniden yapıp yalnızca kendi sonuçlarınla karşılaştırırsın.',
-  hazirlik: 'Sessiz bir yer seç, bildirimleri kapat. Her adımdan önce hazır olduğunda “Başla”ya basarsın; zorlandığın bir adımı atlayabilirsin.',
+  hazirlik: 'Sessiz bir yer seç, bildirimleri kapat. Her adımdan önce hazır olduğunda “Başla”ya basarsın. Adımların hepsi yapılır; aralarda istediğin kadar dinlenebilirsin.',
   adimNotu: 'Hazır olduğunda başla. Adımlar arasında istediğin kadar dinlenebilirsin.',
 });
 // Akış dosyasının bir adımda değiştirebileceği alanlar ve türleri (egzersiz adı değiştirilemez). S34-son: ornek, alistirma, bantli
@@ -227,7 +228,7 @@ function adimBaglami({ alan, seviye, zorluk, olcum, bant = null }) {
 
 // ---------- Adım ekranları ----------
 // S34-son: adimOrnegi: egzersizin görsel örneği (Node | null); adim.alistirma varsa “Önce alıştırma yap” → 'alistirma'
-function adimGirisi(govde, adim, calisma, onceki, adimNotu, adimOrnegi = null) {
+function adimGirisi(govde, adim, calisma, onceki, adimNotu, adimOrnegi = null, atlanabilir = false) {
   return new Promise((coz) => {
     const bitir = (secim) => { calisma.durdur = null; coz(secim); };
     calisma.durdur = () => bitir('iptal');
@@ -243,7 +244,8 @@ function adimGirisi(govde, adim, calisma, onceki, adimNotu, adimOrnegi = null) {
         el('button', { type: 'button', sinif: 'btn btn--birincil btn--buyuk', metin: 'Başla', onclick: () => bitir('basla') }),
         adim.alistirma ? el('button', { type: 'button', sinif: 'btn btn--ikincil', onclick: () => bitir('alistirma') },
           'Önce alıştırma yap', el('small', { metin: ' (kaydedilmez)' })) : null,
-        el('button', { type: 'button', sinif: 'btn btn--hayalet', metin: 'Bu adımı atla', onclick: () => bitir('atla') }))));
+        // S60-d9 (kullanıcı kararı): başlangıç ve final adımları zorunlu, “Bu adımı atla” yok; yalnız finalden sonraki isteğe bağlı ek adım geçilebilir
+        atlanabilir ? el('button', { type: 'button', sinif: 'btn btn--hayalet', metin: 'Bu adımı geç', onclick: () => bitir('atla') }) : null)));
     odakla(baslik);
   });
 }
@@ -396,7 +398,7 @@ const TEKRAR_ADIMI = Object.freeze({
   ]),
 });
 async function tekrarOkumaAdimi(govde, metin, calisma, onceki, adimNotu, secenek = {}) {
-  const secim = await adimGirisi(govde, TEKRAR_ADIMI, calisma, onceki, adimNotu);
+  const secim = await adimGirisi(govde, TEKRAR_ADIMI, calisma, onceki, adimNotu, null, true);
   if (calisma.bitti || secim === 'iptal') return null;
   if (secim === 'atla') return { atlandi: true };
   const ust = el('p', { sinif: 'rozet rozet--gunes', metin: 'Aynı metni yeniden okuyorsun · puanlara girmez' });
@@ -595,7 +597,7 @@ function ozetListesi(s) {
   const o = guclulukOzeti(s.puanlar);
   const ogeler = [];
   if (!o.guclu) {
-    ogeler.push(el('li', {}, el('p', { metin: 'Radar için en az iki alanın ölçülmesi gerekiyor. Atladığın adımları bir sonraki testte deneyebilirsin.' })));
+    ogeler.push(el('li', {}, el('p', { metin: 'Radar için en az iki alanın ölçülmesi gerekiyor. Bu testte açılamayan adımlar bir sonraki testte ölçülür.' })));
   } else if (o.dengeli) {
     ogeler.push(el('li', { 'data-tur': 'guclu' }, el('h3', { metin: 'Dengeli bir başlangıç' }),
       el('p', { metin: 'Alanların birbirine yakın. Her gün kısa ve çeşitli çalışmalar bu dengeyi korur.' })));
@@ -770,13 +772,17 @@ function durumKarti(kap, d, yeniTur = null) {
       el('p', { metin: 'Final testi hazır: aynı adımlar ve ayarlar, eşdeğer bir metin (aynı türde, benzer uzunlukta, aynı soru tiplerinde). Sonunda istersen ilk metnini de yeniden okuyabilirsin.' }),
       el('div', { sinif: 'test-eylemler' }, el('button', { type: 'button', sinif: 'btn btn--gunes btn--buyuk', metin: 'Final testine başla', onclick: () => testiCalistir(kap, 'final') })));
   } else {
-    kart.append(
+    // S60-d10: kurs bittiyse ve final yeni yapıldıysa kurs raporuna düğme (rapor final testinden sonra açılır)
+    const raporaGit = yeniTur === 'final' && kursVerisi()?.durum?.bitti;
+    kart.append(...[
       el('h2', { id: 'test-durum-baslik', metin: 'Bu dönem tamamlandı' }),
+      raporaGit ? el('p', { metin: 'Final testin kaydedildi. Kurs raporun artık açık: başlangıç ve final karşılaştırması, kurs karnen ve sertifikan orada.' }) : null,
+      raporaGit ? el('div', { sinif: 'test-eylemler' }, el('a', { sinif: 'btn btn--gunes btn--buyuk', href: '#/kurs/rapor', metin: 'Kurs raporunu gör' })) : null,
       el('p', { metin: `İstersen yeni bir ${FINAL_GUN} günlük dönem başlatabilirsin. Bu sonuçlar geçmişe kaydedilir, yeni başlangıç testi açılır.` }),
       el('div', { sinif: 'test-eylemler' }, el('button', { type: 'button', sinif: 'btn btn--ikincil', metin: 'Yeni dönem başlat', onclick: () => {
         if (!confirm('Yeni dönem başlatılsın mı? Şimdiki başlangıç ve final sonuçların geçmişe kaydedilir.')) return;
         if (yeniDonem()) sayfaCiz(kap);
-      } })));
+      } }))].filter(Boolean));
   }
   if (d.veri.gecmis.length) kart.append(el('p', { sinif: 'test-not', metin: `Tamamlanan önceki dönem: ${d.veri.gecmis.length}` }));
   return kart;
@@ -828,11 +834,18 @@ async function sayfaCiz(kap, { yeniTur = null, hata = null } = {}) {
 }
 
 /** Sayfayı çizer. Süren test varsa (aynı profil) dokunmaz; profil değiştiyse test bırakılır */
-export function testlerSayfasiCiz(kap) {
+export function testlerSayfasiCiz(kap, sorgu = {}) {
   if (!kap) return;
   stilYukle('css/exercise.css'); // soru ve okuma stilleri sonuç ekranından önce de hazır olsun
   if (oturum && oturum.profilId === etkinProfil()?.id) return;
   testiDurdur();
+  // S60-d11: kurstaki “Final testine başla” (#/testler?basla=final) tanıtım sayfasını geçip finali doğrudan başlatır (final hazırsa).
+  // Adres sorgusuz hâle getirilir (yenileyince ya da geri gelince test kendiliğinden yeniden başlamasın).
+  if (sorgu?.basla === 'final') {
+    history.replaceState(history.state, '', '#/testler');
+    const p = etkinProfil();
+    if (p && testDurumu(p.id).asama === 'hazir') { testiCalistir(kap, 'final'); return; }
+  }
   sayfaCiz(kap);
 }
 

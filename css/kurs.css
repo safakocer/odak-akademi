@@ -11,8 +11,14 @@
 .kurs-secenekler { display: grid; gap: var(--b-3); margin: 0; padding: 0; list-style: none; }
 .kurs-secenekler li { display: grid; gap: var(--b-2); }
 .kurs-secenekler p { font-size: var(--fs-s); color: var(--renk-metin-soluk); }
-.kurs-detay > summary { display: flex; align-items: center; min-block-size: var(--dokunma-min); cursor: pointer; font-weight: 700; }
-.kurs-detay[open] { display: grid; gap: var(--b-3); }
+/* S60-d5: seviye testi kartının altında “Kurs nasıl çalışır?” ve “Yeni kurs başlat” düğmeleri; açıklama düğmelerin altında kart olarak açılır */
+.kurs-nasil-panel { display: grid; gap: var(--b-3); padding: var(--b-4) var(--b-5); border: 1px solid var(--renk-kenar); border-radius: var(--kose-l); background: var(--renk-yuzey); }
+.kurs-nasil-panel h2 { margin: 0; font-size: var(--fs-m); }
+.kurs-nasil-panel p { margin: 0; }
+.kurs-ek .btn[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--renk-birincil); }
+/* S60-d6: kurs sürerken “Yeni kurs başlat” kırmızı tonda; S60-d7: uyarı yazısı basınca onay penceresinde (yalnız renkle değil) */
+.kurs-ek .btn.kurs-yeni--uyarili { color: var(--renk-hata); border-color: var(--renk-hata); background: var(--renk-hata-zemin); }
+.kurs-ek .btn.kurs-yeni--uyarili:hover { background: var(--renk-hata-zemin); filter: brightness(0.96); }
 
 /* Plan notu (hedef değişikliği ve nedeni) */
 .kurs-karar { display: grid; gap: var(--b-2); padding: var(--b-4) var(--b-5); border-radius: var(--kose-l); background: var(--renk-birincil-zemin); border-inline-start: 6px solid var(--renk-birincil); }

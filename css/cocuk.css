@@ -396,6 +396,7 @@
 :root[data-gorunum="cocuk"] .btn--birincil { box-shadow: 0 4px 0 var(--renk-birincil-golge); }
 :root[data-gorunum="cocuk"] .btn--gunes { box-shadow: 0 4px 0 var(--renk-gunes-golge); }
 :root[data-gorunum="cocuk"] .btn--ikincil { box-shadow: 0 3px 0 var(--renk-birincil-zemin); }
+:root[data-gorunum="cocuk"] .kurs-ek .btn--ikincil.kurs-yeni--uyarili { box-shadow: 0 3px 0 color-mix(in srgb, var(--renk-hata) 35%, transparent); } /* S60-d6 */
 :root[data-gorunum="cocuk"] .btn--birincil:not(:disabled, [aria-disabled="true"]):hover,
 :root[data-gorunum="cocuk"] .btn--gunes:not(:disabled, [aria-disabled="true"]):hover,
 :root[data-gorunum="cocuk"] .btn--ikincil:not(:disabled, [aria-disabled="true"]):hover { transform: translateY(-2px); }
@@ -1425,6 +1426,10 @@
   /* S59-d3: eski tip, daha küçük pusula */
   position: absolute; right: var(--b-3); bottom: var(--b-3); width: 80px; height: 80px; z-index: 4; pointer-events: none;
   border-radius: 50%; box-shadow: 0 3px 8px rgb(6 46 52 / 0.35);
+}
+/* S60-d4: dar ekranda pusula küçülür (haritayı kapatmasın) */
+@media (max-width: 599px) {
+  :root[data-gorunum="cocuk"] .ada-pusula { width: 52px; height: 52px; right: var(--b-2, 0.5rem); bottom: var(--b-2, 0.5rem); box-shadow: 0 2px 5px rgb(6 46 52 / 0.35); }
 }
 :root[data-gorunum="cocuk"] .ada-pusula svg { display: block; width: 100%; height: 100%; }
 :root[data-gorunum="cocuk"] .ada-pusula .ada-ibre { transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }

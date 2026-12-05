@@ -61,10 +61,10 @@ function kutlamaOynat(tuval, kap) {
   });
 }
 
-/** Bitiş kartı: rozet ve rapor bağlantısı */
-function bitisKarti(bolum, gunSayisi, rozet, yeni) {
+/** Bitiş kartı: rozet ve eylem bağlantısı (S60-d10: final testi yapılmadıysa “Final testine başla”, bekleniyorsa yalnız not) */
+function bitisKarti(bolum, gunSayisi, rozet, yeni, eylem = { href: '#/kurs/rapor', metin: 'Raporu gör' }, not = null) {
   const kapat = el('button', { type: 'button', sinif: 'btn btn--hayalet btn--ikon', 'data-kapat': '', 'aria-label': 'Kapat' }, spriteIkon('kapat', 'ikon'));
-  const rapor = el('a', { sinif: 'btn btn--gunes btn--buyuk btn--blok', href: '#/kurs/rapor', metin: 'Raporu gör' });
+  const rapor = eylem ? el('a', { sinif: 'btn btn--gunes btn--buyuk btn--blok', href: eylem.href, metin: eylem.metin }) : null;
   const dialog = el('dialog', { sinif: 'modal liman-kart', 'aria-labelledby': 'liman-kart-baslik' },
     el('div', { sinif: 'modal__ic' },
       el('div', { sinif: 'modal__ust' }, el('h2', { id: 'liman-kart-baslik', metin: 'Yolculuk tamamlandı!' }), kapat),
@@ -72,9 +72,10 @@ function bitisKarti(bolum, gunSayisi, rozet, yeni) {
         el('p', { metin: `${gunSayisi} gün, ${gunSayisi} ada. Düzenli çalıştın ve limana vardın.` }),
         el('div', { sinif: 'rozet-kutu' }, spriteIkon(rozet?.ikon ?? 'takvim', 'ikon'),
           el('div', {}, el('strong', { metin: `“${rozet?.ad ?? 'Limana Varış'}” rozeti` }), el('p', { sinif: 'soluk', metin: yeni ? 'Kurs raporunda ve rozetlerinde.' : 'Bu rozet zaten rozetlerinde; yeni yolculuğun kurs raporunda.' }))),
+        not ? el('p', { metin: not }) : null,
         rapor)));
   modalBagla(null, dialog);
-  rapor.addEventListener('click', () => modalKapat(dialog));
+  rapor?.addEventListener('click', () => modalKapat(dialog));
   dialog.addEventListener('close', () => {
     dialog.remove();
     // Rapora gidilmediyse odak limana döner
@@ -82,7 +83,7 @@ function bitisKarti(bolum, gunSayisi, rozet, yeni) {
   });
   bolum.append(dialog);
   modalAc(dialog);
-  rapor.focus();
+  (rapor ?? kapat).focus();
 }
 
 /**
@@ -90,20 +91,20 @@ function bitisKarti(bolum, gunSayisi, rozet, yeni) {
  * yeni: rozet bu kursta mı kazanıldı (ikinci kursta false; sözler “kazandın” demez). Kutlama sürerken ada penceresi açılmaz (h.mesgul).
  * Döner: kart açıldıysa true, harita sayfadan ayrıldıysa false (kutlama bekletilir).
  */
-export async function limanKutlamasi(bolum, { gunSayisi, rozet = null, yeni = true }) {
+export async function limanKutlamasi(bolum, { gunSayisi, rozet = null, yeni = true, eylem, not = null }) {
   const h = bolum?.adaHarita;
   if (!h || !bolum.isConnected) return false;
   const rozetAdi = rozet?.ad ?? 'Limana Varış';
   const sozler = kutlamaSozleri(gunSayisi, { rozetAdi, yeni });
   h.mesgul?.(true);
   try {
-    return await kutla(bolum, h, sozler, { gunSayisi, rozet, yeni, rozetAdi });
+    return await kutla(bolum, h, sozler, { gunSayisi, rozet, yeni, rozetAdi, eylem, not });
   } finally {
     h.mesgul?.(false);
   }
 }
 
-async function kutla(bolum, h, sozler, { gunSayisi, rozet, yeni, rozetAdi }) {
+async function kutla(bolum, h, sozler, { gunSayisi, rozet, yeni, rozetAdi, eylem, not }) {
   h.bugunuGoster();
   sesCal('rozet');
   duyur(yeni ? `Yolculuk tamamlandı! ${rozetAdi} rozetini kazandın.` : 'Yolculuk tamamlandı!');
@@ -127,6 +128,6 @@ async function kutla(bolum, h, sozler, { gunSayisi, rozet, yeni, rozetAdi }) {
     afis.remove(); tuval.remove();
   }
   if (!bolum.isConnected) return false;
-  bitisKarti(bolum, gunSayisi, rozet, yeni);
+  bitisKarti(bolum, gunSayisi, rozet, yeni, eylem, not);
   return true;
 }

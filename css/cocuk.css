@@ -1356,6 +1356,47 @@
 }
 :root[data-gorunum="cocuk"] .ada-harita { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain; }
 :root[data-gorunum="cocuk"] .ada-harita-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+
+/* S59-d4: Kurs sayfası düzeni (kurs-sayfasi.js .kurs-ada-duzen). Telefonda sıra eskisi gibi tek sütun.
+   Geniş ekranda sayfa kaymaz: üstte başlık ve ilerleme, solda harita (yalnız harita kendi içinde kayar), sağda öbür bilgiler
+   (sığmazsa yalnız o sütun kendi içinde kayar). */
+:root[data-gorunum="cocuk"] .kurs-ada-duzen { display: flex; flex-direction: column; gap: var(--b-5); }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen__harita,
+:root[data-gorunum="cocuk"] .kurs-ada-duzen__yan { display: contents; }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen > .sayfa-ust { order: 1; }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen > .kurs-ozet { order: 2; }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen__yan > .kurs-karar { order: 3; }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen__harita > * { order: 4; }
+:root[data-gorunum="cocuk"] .kurs-ada-duzen__yan > * { order: 5; }
+@media (min-width: 900px) and (min-height: 600px) {
+  :root[data-gorunum="cocuk"]:has(#kurs-sayfasi:not([hidden]) .kurs-ada-duzen) { overflow: hidden; }
+  :root[data-gorunum="cocuk"] .ana:has(#kurs-sayfasi:not([hidden]) .kurs-ada-duzen) { padding-top: var(--b-4); padding-bottom: var(--b-4); }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 22rem); grid-template-rows: auto auto minmax(0, 1fr);
+    gap: var(--b-4) var(--b-5);
+    height: calc(100vh - var(--ust-cubuk-y) - env(safe-area-inset-top, 0px) - 2 * var(--b-4));
+    height: calc(100dvh - var(--ust-cubuk-y) - env(safe-area-inset-top, 0px) - 2 * var(--b-4));
+  }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen > .sayfa-ust { grid-column: 1; grid-row: 1; align-self: center; margin: 0; }
+  /* Özet kartı açılır: ilerleme çubuğu üst satırda, sayılar sağ sütunun başında */
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen > .kurs-ozet { display: contents; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen > .kurs-ozet > div {
+    grid-column: 2 / 4; grid-row: 1; align-self: center; padding: var(--b-3) var(--b-4);
+    border-radius: var(--kose-xl); background: var(--renk-yuzey); box-shadow: var(--golge-1);
+  }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen > .kurs-ozet > .mini-istatistik { grid-column: 3; grid-row: 2; margin: 0; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__harita { display: block; grid-column: 1 / 3; grid-row: 2 / 4; min-height: 0; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__harita > .ada-harita-bolumu { height: 100%; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__harita .ada-harita-kap { height: 100%; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__yan {
+    display: flex; flex-direction: column; gap: var(--b-4); grid-column: 3; grid-row: 3; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    /* S59-d4: kartın üzerine gelince hafif dönme ve kalkma yatay kaydırma açmasın; gölgeye yer kalsın */
+    overflow-x: hidden; padding: var(--b-2) var(--b-2) var(--b-3); margin: calc(var(--b-2) * -1) calc(var(--b-2) * -1) 0;
+  }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__yan > * { margin: 0; flex-shrink: 0; }
+  :root[data-gorunum="cocuk"] .kurs-ada-duzen__yan .izgara { grid-template-columns: minmax(0, 1fr); }
+}
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-deniz-ust { stop-color: var(--ada-deniz-ust); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada-deniz-alt { stop-color: var(--ada-deniz-alt); }
 :root[data-gorunum="cocuk"] .ada-harita-svg .ada { cursor: pointer; }
@@ -1383,7 +1424,7 @@
 :root[data-gorunum="cocuk"] .ada-pusula {
   /* S59-d3: eski tip, daha küçük pusula */
   position: absolute; right: var(--b-3); bottom: var(--b-3); width: 80px; height: 80px; z-index: 4; pointer-events: none;
-  border-radius: 50%; box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+  border-radius: 50%; box-shadow: 0 3px 8px rgb(6 46 52 / 0.35);
 }
 :root[data-gorunum="cocuk"] .ada-pusula svg { display: block; width: 100%; height: 100%; }
 :root[data-gorunum="cocuk"] .ada-pusula .ada-ibre { transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }

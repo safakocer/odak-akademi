@@ -457,7 +457,8 @@ function dersPaneli(plan) {
 }
 
 /** Harita ve altındaki kısa yönlendirme. Ertesi gün girişi kaydı yolculuk yoksa burada, varsa yolculuk bitince yazılır (yolculuk bir kez oynar). */
-function haritaParcalari(plan, oz, profil) {
+// S59-d4: alanGenisligi haritanın sütununun genişliği (masaüstünde harita solda, bilgiler sağda); yoksa main
+function haritaParcalari(plan, oz, profil, alanGenisligi) {
   const { avatarGun } = gunDurumlari(plan, oz.bugunTamam);
   const kimlik = kursKimligi(plan);
   const karar = yolculukKarari(haritaKaydi(profil.id), kimlik, avatarGun);
@@ -469,17 +470,18 @@ function haritaParcalari(plan, oz, profil) {
     sonucPaneli: (g) => (oz.bitti && g === plan.gunler.length ? [el('a', { sinif: 'btn btn--gunes btn--blok', href: '#/kurs/rapor', metin: 'Raporu gör' })] : []),
     oncekiGun: karar.oynat ? karar.nereden : null,
     yenidenCiz: () => sayfaCiz(),
+    ...(alanGenisligi ? { alanGenisligi } : {}),
   });
   bolum.yolculukBekliyor = karar.oynat ? karar.nereden : null;
   bolum.yolculukKaydi = karar.oynat ? () => haritaKaydiniYaz(profil.id, kayit) : null;
-  let yonlendirme = null;
-  if (!oz.bitti && oz.bugunTamam) {
-    yonlendirme = el('p', { sinif: 'bildirim bildirim--basari', metin: `Bugünkü kurs günün tamam. Gün ${oz.gun} yarın açılır; o zaman yeni adaya yelken açacaksın.` });
-  } else if (!oz.bitti) {
-    yonlendirme = el('div', { sinif: 'kurs-eylemler' },
-      dugme(`⚓ Gün ${oz.gun} derslerini aç`, 'btn--gunes btn--buyuk', () => bolum.adaHarita.adaSec(avatarGun)));
-  }
-  return { bolum, parcalar: [bolum, yonlendirme] };
+  return bolum;
+}
+
+/** Harita altındaki (masaüstünde sağ sütundaki) yönlendirme: bugünün derslerini açan düğme ya da “gün tamam” notu */
+function haritaYonlendirmesi(oz, adaAc) {
+  if (oz.bitti) return null;
+  if (oz.bugunTamam) return el('p', { sinif: 'bildirim bildirim--basari', metin: `Bugünkü kurs günün tamam. Gün ${oz.gun} yarın açılır; o zaman yeni adaya yelken açacaksın.` });
+  return el('div', { sinif: 'kurs-eylemler' }, dugme(`⚓ Gün ${oz.gun} derslerini aç`, 'btn--gunes btn--buyuk', adaAc));
 }
 
 /** Harita sayfaya eklendikten sonra: ertesi gün yolculuğu, son gün bittiyse limanda kutlama */
@@ -568,28 +570,38 @@ async function sayfaCiz({ odak } = {}) {
   }
 
   let parcalar;
-  let harita = null;
+  let haritaYeri = null;
+  let haritaBolumuOge = null;
+  let haritaOz = null;
   const sinifFarki = sinifDegisimi(plan, profil); // S34a
   if (!plan) parcalar = baslangicEkrani();
   else if (sinifFarki) parcalar = [sayfaUst('Akıllı Kurs', kurallar.yontemAdi, 'kurs-baslik'), sinifDegisimiEkrani(plan, sinifFarki)];
   else if (plan.durum.yenidenBaslatmaOnerisi) parcalar = [sayfaUst('Akıllı Kurs', kurallar.yontemAdi, 'kurs-baslik'), yenidenBaslatEkrani(plan)];
   else {
     const oz = kursOzeti(plan, gunAnahtari(), kurallar);
-    // S59: çocuk görünümünde gün listesi ve bugün bölümü yerine ada haritası; profesyonel görünüm aynen kalır
-    if (cocukGorunumuMu()) harita = haritaParcalari(plan, oz, profil);
-    parcalar = [
-      sayfaUst('Akıllı Kurs', `${kurallar.yontemAdi} · ${oz.bitti ? 'Tamamlandı' : `Gün ${oz.gun} / ${oz.toplamGun}`}`, 'kurs-baslik'),
-      ozetBolumu(plan, oz),
-      kararBolumu(plan),
-      ...(harita
-        ? [...harita.parcalar, oz.bitti ? bittiBolumu(plan) : null]
-        : [oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz), gunHaritasi(plan, oz)]),
-      ekBolum(plan),
-    ];
+    const ust = sayfaUst('Akıllı Kurs', `${kurallar.yontemAdi} · ${oz.bitti ? 'Tamamlandı' : `Gün ${oz.gun} / ${oz.toplamGun}`}`, 'kurs-baslik');
+    if (cocukGorunumuMu()) {
+      // S59: çocuk görünümünde gün listesi ve bugün bölümü yerine ada haritası; profesyonel görünüm aynen kalır.
+      // S59-d4: .kurs-ada-duzen: geniş ekranda sayfa kaymaz; üstte başlık ve ilerleme, solda harita, sağda öbür bilgiler (cocuk.css).
+      // Telefonda sıra eskisi gibi: başlık, özet, plan notu, harita, yönlendirme, bitiş, ek bilgi, seviye testi.
+      haritaOz = oz;
+      haritaYeri = el('div', { sinif: 'kurs-ada-duzen__harita' });
+      const adaAc = () => haritaBolumuOge?.adaHarita.adaSec(haritaBolumuOge.adaHarita.avatarGun);
+      parcalar = [el('div', { sinif: 'kurs-ada-duzen' }, ust, ozetBolumu(plan, oz), haritaYeri,
+        el('div', { sinif: 'kurs-ada-duzen__yan' },
+          ...[kararBolumu(plan), haritaYonlendirmesi(oz, adaAc), oz.bitti ? bittiBolumu(plan) : null, ekBolum(plan), testBolumu(profil)].filter(Boolean)))];
+    } else {
+      parcalar = [ust, ozetBolumu(plan, oz), kararBolumu(plan), oz.bitti ? bittiBolumu(plan) : bugunBolumu(plan, oz), gunHaritasi(plan, oz), ekBolum(plan)];
+    }
   }
-  kap.replaceChildren(...[...parcalar, testBolumu(profil)].flat().filter(Boolean)); // S57-d3
+  kap.replaceChildren(...[...parcalar, haritaYeri ? null : testBolumu(profil)].flat().filter(Boolean)); // S57-d3
+  if (haritaYeri) {
+    // Sütun genişliği sayfaya eklendikten sonra ölçülür (telefonda sütun yok: display contents, 0 → main)
+    haritaBolumuOge = haritaParcalari(plan, haritaOz, profil, haritaYeri.clientWidth || undefined);
+    haritaYeri.append(haritaBolumuOge);
+  }
   if (odak) odakla(kap.querySelector(`#${odak}`) ?? kap.querySelector('h1'));
-  if (harita) haritaSonrasi(harita.bolum, plan);
+  if (haritaBolumuOge) haritaSonrasi(haritaBolumuOge, plan);
 }
 
 /** #/kurs sayfasını çizer */

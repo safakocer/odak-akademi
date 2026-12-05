@@ -1,4 +1,4 @@
-// Sağlıklı oyunlaştırma (S20; S56: kazanımda onceki seviye ve rozet ölçütü, ödül sırası için; S50b: geliştirici denemesi seviyeDenemesi: yalnız ekrandaki seviye bilgisi, kayıt değişmez): esnek seri (dinlenme hakkı), puan (XP) ve seviye (S49: 20 seviye / 4 deniz, puan + etkin gün, seviye düşmez, Kaptan Yıldızı; hesap seviye-hesap.js’te, eşikler data/seviyeler.json’da), 21 rozet (S35b: puandan bağımsız kurs bitirme rozeti, olayla verilir: rozetVer), günlük hedef ve “bugünlük yeter”; veri ilerleme:<profilId>
+// Sağlıklı oyunlaştırma (S20; S60: 28 rozet, 4 kademe (ROZET_KADEMELERI), kademe ve doruk rozetDurumu’nda; S56: kazanımda onceki seviye ve rozet ölçütü, ödül sırası için; S50b: geliştirici denemesi seviyeDenemesi: yalnız ekrandaki seviye bilgisi, kayıt değişmez): esnek seri (dinlenme hakkı), puan (XP) ve seviye (S49: 20 seviye / 4 deniz, puan + aktif gün, seviye düşmez, Kaptan Yıldızı; hesap seviye-hesap.js’te, eşikler data/seviyeler.json’da), 21 rozet (S35b: puandan bağımsız kurs bitirme rozeti, olayla verilir: rozetVer), günlük hedef ve “bugünlük yeter”; veri ilerleme:<profilId>
 import { oku, yaz } from '../core/storage.js';
 import { dinle, OLAYLAR, etkinProfil } from '../core/store.js';
 import { kayitlariGetir } from '../core/metrics.js';
@@ -15,7 +15,7 @@ export const VARSAYILAN_HEDEF_DK = 15;
 // Seri: başta 1 dinlenme hakkı; her 7 çalışma gününde +1, en çok 2. Hak yokken çalışılmayan gün seriyi sıfırlar
 export const SERI = Object.freeze({ baslangicHak: 1, enCokHak: 2, hakIcinGun: 7 });
 // XP (S49: puan formülü seviye-hesap.js PUAN’da; bu nesne eski adlarla aynı değerleri verir): tur 5 (20 sn altı 1), dakika başına 2 (tur başına en çok 10 dk), anlama %70+ ise +5;
-// günün yumuşak sınırı (25 dk tam, 40 dk sonra %10) ve aynı egzersizin tekrarı (azalan); ek: günün ilk çalışması +10, günlük hedef bir kez +20, haftanın 5. etkin günü +30
+// günün yumuşak sınırı (25 dk tam, 40 dk sonra %10) ve aynı egzersizin tekrarı (azalan); ek: günün ilk çalışması +10, günlük hedef bir kez +20, haftanın 5. aktif günü +30
 export const XP = Object.freeze({
   tur: PUAN.tur, kisaTur: PUAN.kisaTur, kisaTurSn: PUAN.kisaTurSn, dakika: PUAN.dakika, enCokDakika: PUAN.enCokDakika, anlama: PUAN.anlama, anlamaEsigi: PUAN.anlamaEsigi,
   hedefBonusu: PUAN.hedefBonusu, ilkCalisma: PUAN.ilkCalisma, haftaBonusu: PUAN.haftaBonusu, haftaGun: PUAN.haftaGun,
@@ -111,7 +111,7 @@ export function xpHesapla(kayit) {
 /** n. seviyenin puan eşiği (S49: tablodan; tablo dışı n → null) */
 export function seviyeEsigi(n) { return tablo.seviyeler[n - 1]?.puan ?? null; }
 
-/** Profilin ilerleme verisinden toplam etkin gün (budanan eski günler dahil) */
+/** Profilin ilerleme verisinden toplam aktif gün (budanan eski günler dahil) */
 export function etkinGunToplami(veri) { return etkinGunSayisi(veri?.gunler, tablo, veri?.eskiEtkinGun ?? 0); }
 
 function seviyeOzeti(veri) {
@@ -131,7 +131,7 @@ export function seviyeDenemesi(no, kaptan = 0) {
   deneme = Number.isInteger(n) && n >= 1 && n <= SEVIYE_SAYISI ? { no: n, kaptan: n === SEVIYE_SAYISI ? Math.max(0, Math.floor(Number(kaptan)) || 0) : 0 } : null;
   return deneme ? { ...deneme } : null;
 }
-// Denemedeki seviye: eşikleri tam karşılanmış gibi (20. seviyede yıldız sayısı kadar etkin gün eklenir); deneme: true
+// Denemedeki seviye: eşikleri tam karşılanmış gibi (20. seviyede yıldız sayısı kadar aktif gün eklenir); deneme: true
 function denemeOzeti(veri) {
   const t = tablo.seviyeler[deneme.no - 1];
   const kaptanGun = tablo.kaptanYildizi.gun;
@@ -154,41 +154,59 @@ export function seviyeBilgisi(arg, profilId) {
   return ozet(xp === undefined ? veri : { ...veri, xp });
 }
 
-// ---------- Rozetler (21) ----------
+// ---------- Rozetler (S60: 28 rozet, 4 kademe × 7; yaygından nadire; dizideki sıra sayfadaki sıradır) ----------
 /** S35b: Akıllı Kurs bitirme rozeti: kayıtlardan denetlenmez, kurs bitince rozetVer() ile verilir (puan, hız ya da anlama şartı yok) */
 export const KURS_ROZETI = 'limana-varis';
+/** S60: rozet kademeleri (1 yaygın … 4 çok nadir); çerçeve rengi tokens.css --rz-*; son seviyenin rozeti doruk: true (gradyan çerçeve) */
+export const ROZET_KADEMELERI = Object.freeze([
+  { no: 1, ad: 'Yaygın' }, { no: 2, ad: 'Az bulunur' }, { no: 3, ad: 'Nadir' }, { no: 4, ad: 'Çok nadir' },
+]);
 const okumaAnlamalari = (b) => b.kayitlar.filter((k) => k.modul === 'oku' && sayi(k.anlamaYuzde) !== undefined);
 const ort = (dizi) => dizi.reduce((t, v) => t + v, 0) / dizi.length;
+const ulasilan = (b) => b.veri.seviye ?? 1; // S49: ulaşılan seviye (düşmez)
+const denizBasi = (sira) => tablo.denizler[sira - 1]?.seviyeler[0] ?? Infinity; // S60: seviye tablosundan (panel değiştirebilir)
+const rakamGunleri = (b, uzunluk) => new Set(b.kayitlar.filter((k) => k.egzersiz === 'rakam-dizisi' && (hafizaDuzey(k) ?? 0) >= uzunluk).map((k) => gunAnahtari(k.tarih))).size;
 
 export const ROZETLER = Object.freeze([
-  { id: 'ilk-isik', ad: 'İlk Işık', ikon: 'isik', olcut: 'İlk çalışmanı tamamla.', kontrol: (b) => b.toplamOturum >= 1 },
-  { id: 'kivilcim', ad: 'Kıvılcım', ikon: 'alev', olcut: 'Serin 3 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 3 },
-  { id: 'haftanin-feneri', ad: 'Haftanın Feneri', ikon: 'yildiz', olcut: 'Serin 7 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 7 },
-  { id: 'sabirli-dalga', ad: 'Sabırlı Dalga', ikon: 'yenile', olcut: 'Serin 14 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 14 },
-  { id: 'uzun-yol', ad: 'Uzun Yol', ikon: 'harita', olcut: 'Serin 30 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 30 },
-  { id: 'dinlenmeyi-bilen', ad: 'Dinlenmeyi Bilen', ikon: 'ay', olcut: 'Bir dinlenme gününden sonra çalışmaya dön; serin sürsün.', kontrol: (b) => b.seri.dinlenmeSonrasiDevam >= 1 },
-  { id: 'gunun-hedefi', ad: 'Günün Hedefi', ikon: 'saat', olcut: 'Günlük hedefini ilk kez tamamla.', kontrol: (b) => b.hedefGun >= 1 },
-  { id: 'duzenli-rota', ad: 'Düzenli Rota', ikon: 'onay', olcut: 'Günlük hedefini 10 farklı günde tamamla.', kontrol: (b) => b.hedefGun >= 10 },
-  { id: 'kasif', ad: 'Kâşif', ikon: 'arama', olcut: '5 farklı egzersiz dene.', kontrol: (b) => b.egzersizler.size >= 5 },
-  { id: 'dort-yon', ad: 'Dört Yön', ikon: 'pusula', olcut: 'Okuma, Göz ve Algı, Dikkat ve Hafıza alanlarının her birinde çalış.', kontrol: (b) => ANA_ALANLAR.every((m) => b.moduller.has(m)) },
-  { id: 'dikkatli-okur', ad: 'Dikkatli Okur', ikon: 'kitap', olcut: 'Bir okumada anlama sorularında %70 ya da üstü al.', kontrol: (b) => okumaAnlamalari(b).some((k) => k.anlamaYuzde >= 70) },
-  { id: 'tam-anlama', ad: 'Tam Anlama', ikon: 'test', olcut: 'Bir okumada soruların hepsini doğru yanıtla.', kontrol: (b) => okumaAnlamalari(b).some((k) => k.anlamaYuzde >= 100) },
-  { id: 'akici-adim', ad: 'Akıcı Adım', ikon: 'satirlar', olcut: 'Son 3 okumanın etkin okuma hızı ortalaması ilk 3 okumanınkinden en az %10 yüksek olsun.',
+  // 1. kademe: yaygın (gri)
+  { id: 'ilk-isik', kademe: 1, ad: 'İlk Işık', ikon: 'rz-mum', olcut: 'İlk çalışmanı tamamla.', kontrol: (b) => b.toplamOturum >= 1 },
+  { id: 'kivilcim', kademe: 1, ad: 'Kıvılcım', ikon: 'rz-kibrit', olcut: 'Serin 3 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 3 },
+  { id: 'gunun-hedefi', kademe: 1, ad: 'Günün Hedefi', ikon: 'rz-bayrak', olcut: 'Günlük hedefini ilk kez tamamla.', kontrol: (b) => b.hedefGun >= 1 },
+  { id: 'kasif', kademe: 1, ad: 'Kâşif', ikon: 'rz-canta', olcut: '5 farklı egzersiz dene.', kontrol: (b) => b.egzersizler.size >= 5 },
+  { id: 'dort-yon', kademe: 1, ad: 'Dört Yön', ikon: 'rz-tabela', olcut: 'Okuma, Göz ve Algı, Dikkat ve Hafıza alanlarının her birinde çalış.', kontrol: (b) => ANA_ALANLAR.every((m) => b.moduller.has(m)) },
+  { id: 'dikkatli-okur', kademe: 1, ad: 'Dikkatli Okur', ikon: 'rz-gozluk', olcut: 'Bir okumada anlama sorularında %70 ya da üstü al.', kontrol: (b) => okumaAnlamalari(b).some((k) => k.anlamaYuzde >= 70) },
+  { id: 'teknik-ciragi', kademe: 1, ad: 'Teknik Çırağı', ikon: 'rz-cekic', olcut: 'Bir Hafıza Teknikleri dersini tamamla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz.startsWith('teknik-')) },
+  // 2. kademe: az bulunur (mavi)
+  { id: 'haftanin-feneri', kademe: 2, ad: 'Haftanın Feneri', ikon: 'rz-gokkusagi', olcut: 'Serin 7 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 7 },
+  { id: 'dinlenmeyi-bilen', kademe: 2, ad: 'Dinlenmeyi Bilen', ikon: 'rz-yastik', olcut: 'Bir dinlenme gününden sonra çalışmaya dön; serin sürsün.', kontrol: (b) => b.seri.dinlenmeSonrasiDevam >= 1 },
+  { id: 'odak-bekcisi', kademe: 2, ad: 'Odak Bekçisi', ikon: 'rz-kalkan', olcut: '5 dikkat oyununun hepsini en az bir kez oyna.', kontrol: (b) => DIKKAT_OYUNLARI.every((e) => b.egzersizler.has(e)) },
+  { id: 'tarama-ustasi', kademe: 2, ad: 'Tarama Ustası', ikon: 'rz-periskop', olcut: 'Sayı tablosunu (Schulte) 5×5 ya da daha büyük boyutta tamamla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz === 'schulte' && (sayi(k.zorluk) ?? 0) >= 3) },
+  { id: 'tam-anlama', kademe: 2, ad: 'Tam Anlama', ikon: 'rz-yapboz', olcut: 'Bir okumada soruların hepsini doğru yanıtla.', kontrol: (b) => okumaAnlamalari(b).some((k) => k.anlamaYuzde >= 100) },
+  { id: 'isik-yolcusu', kademe: 2, ad: 'Işık Yolcusu', ikon: 'rz-lamba', olcut: '5. seviyeye ulaş.', kontrol: (b) => ulasilan(b) >= 5 },
+  { id: 'duzenli-rota', kademe: 2, ad: 'Düzenli Rota', ikon: 'rz-iz', olcut: 'Günlük hedefini 10 farklı günde tamamla.', kontrol: (b) => b.hedefGun >= 10 },
+  // 3. kademe: nadir (mor)
+  { id: 'sabirli-dalga', kademe: 3, ad: 'Sabırlı Dalga', ikon: 'rz-kaplumbaga', olcut: 'Serin 14 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 14 },
+  { id: 'keskin-dikkat', kademe: 3, ad: 'Keskin Dikkat', ikon: 'rz-elmas', olcut: 'Bir dikkat oyununda en az 15 denemede %90 ya da üstü doğruluk yakala.',
+    kontrol: (b) => b.kayitlar.some((k) => k.modul === 'dikkat' && (dikkatIsabet(k) ?? 0) >= 90
+      && (sayi(k.ekstra?.deneme) ?? (sayi(k.dogru) ?? 0) + (sayi(k.yanlis) ?? 0)) >= 15) },
+  { id: 'blok-mimari', kademe: 3, ad: 'Blok Mimarı', ikon: 'rz-kule', olcut: 'Işıklı Bloklar’da 5 ya da daha uzun bir sırayı hatırla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz === 'corsi-bloklari' && (hafizaDuzey(k) ?? 0) >= 5) },
+  { id: 'hafiza-zinciri', kademe: 3, ad: 'Hafıza Zinciri', ikon: 'rz-zincir', olcut: 'Rakam Dizisi’nde 6 ya da daha uzun bir diziyi hatırla.', kontrol: (b) => rakamGunleri(b, 6) >= 1 },
+  { id: 'akici-adim', kademe: 3, ad: 'Akıcı Adım', ikon: 'rz-tuy', olcut: 'Son 3 okumanın etkin okuma hızı ortalaması ilk 3 okumanınkinden en az %10 yüksek olsun.',
     kontrol: (b) => {
       const e = b.kayitlar.map((k) => sayi(k.eoh)).filter((v) => v !== undefined && v > 0);
       return e.length >= 6 && ort(e.slice(-3)) >= ort(e.slice(0, 3)) * 1.1;
     } },
-  { id: 'tarama-ustasi', ad: 'Tarama Ustası', ikon: 'izgara', olcut: 'Sayı tablosunu (Schulte) 5×5 ya da daha büyük boyutta tamamla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz === 'schulte' && (sayi(k.zorluk) ?? 0) >= 3) },
-  { id: 'keskin-dikkat', ad: 'Keskin Dikkat', ikon: 'hedef', olcut: 'Bir dikkat oyununda en az 15 denemede %90 ya da üstü doğruluk yakala.',
-    kontrol: (b) => b.kayitlar.some((k) => k.modul === 'dikkat' && (dikkatIsabet(k) ?? 0) >= 90
-      && (sayi(k.ekstra?.deneme) ?? (sayi(k.dogru) ?? 0) + (sayi(k.yanlis) ?? 0)) >= 15) },
-  { id: 'odak-bekcisi', ad: 'Odak Bekçisi', ikon: 'goz', olcut: '5 dikkat oyununun hepsini en az bir kez oyna.', kontrol: (b) => DIKKAT_OYUNLARI.every((e) => b.egzersizler.has(e)) },
-  { id: 'hafiza-zinciri', ad: 'Hafıza Zinciri', ikon: 'rakam-dizi', olcut: 'Rakam Dizisi’nde 6 ya da daha uzun bir diziyi hatırla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz === 'rakam-dizisi' && (hafizaDuzey(k) ?? 0) >= 6) },
-  { id: 'blok-mimari', ad: 'Blok Mimarı', ikon: 'bloklar', olcut: 'Işıklı Bloklar’da 5 ya da daha uzun bir sırayı hatırla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz === 'corsi-bloklari' && (hafizaDuzey(k) ?? 0) >= 5) },
-  { id: 'teknik-ciragi', ad: 'Teknik Çırağı', ikon: 'akademi', olcut: 'Bir Hafıza Teknikleri dersini tamamla.', kontrol: (b) => b.kayitlar.some((k) => k.egzersiz.startsWith('teknik-')) },
-  { id: 'isik-yolcusu', ad: 'Işık Yolcusu', ikon: 'gunes', olcut: '5. seviyeye ulaş.', kontrol: (b) => (b.veri.seviye ?? 1) >= 5 }, // S49: ulaşılan seviye (düşmez)
   // S35b: olaya bağlı (ozel): kontrol hep false; kurs sayfası kurs bitince verir
-  { id: KURS_ROZETI, ad: 'Limana Varış', ikon: 'takvim', olcut: 'Akıllı Kurs’un 21 gününü tamamla. Puanların ne olursa olsun kazanılır.', ozel: true, kontrol: () => false },
+  { id: KURS_ROZETI, kademe: 3, ad: 'Limana Varış', ikon: 'rz-simit', olcut: 'Akıllı Kurs’un 21 gününü tamamla. Puanların ne olursa olsun kazanılır.', ozel: true, kontrol: () => false },
+  { id: 'buyuk-kasif', kademe: 3, ad: 'Büyük Kâşif', ikon: 'rz-kure', olcut: '20 farklı egzersiz dene.', kontrol: (b) => b.egzersizler.size >= 20 },
+  // 4. kademe: çok nadir (altın); sonuncusu son seviyenin rozeti (gradyan)
+  { id: 'uzun-yol', kademe: 4, ad: 'Uzun Yol', ikon: 'rz-dag', olcut: 'Serin 30 güne ulaşsın.', kontrol: (b) => b.seri.enUzun >= 30 },
+  { id: 'acik-deniz', kademe: 4, ad: 'Açık Deniz', ikon: 'rz-balik', olcut: 'Açık Deniz’e ulaş (seviye yolunun üçüncü denizi).', kontrol: (b) => ulasilan(b) >= denizBasi(3) },
+  { id: 'hafiza-ustasi', kademe: 4, ad: 'Hafıza Ustası', ikon: 'rz-baykus', olcut: 'Rakam Dizisi’nde 6 ya da daha uzun bir diziyi 5 farklı günde hatırla.', kontrol: (b) => rakamGunleri(b, 6) >= 5 },
+  { id: 'okuma-ustasi', kademe: 4, ad: 'Okuma Ustası', ikon: 'rz-tomar', olcut: '10 okumada soruların hepsini doğru yanıtla.', kontrol: (b) => okumaAnlamalari(b).filter((k) => k.anlamaYuzde >= 100).length >= 10 },
+  { id: 'elli-isik', kademe: 4, ad: 'Elli Işık', ikon: 'rz-fisek', olcut: '50 aktif güne ulaş.', kontrol: (b) => etkinGunToplami(b.veri) >= 50 },
+  { id: 'okyanus-yolu', kademe: 4, ad: 'Okyanus Yolu', ikon: 'rz-kuyruk', olcut: 'Okyanus’a ulaş (seviye yolunun son denizi).', kontrol: (b) => ulasilan(b) >= denizBasi(4) },
+  { id: 'denizlerin-hakimi', kademe: 4, doruk: true, ad: 'Denizlerin Hâkimi', ikon: 'rz-mizrak', olcut: 'Son seviyeye ulaş.', kontrol: (b) => ulasilan(b) >= tablo.seviyeler.length },
 ]);
 const ROZET_IDLERI = new Set(ROZETLER.map((r) => r.id));
 
@@ -217,7 +235,7 @@ function veriDuzelt(v) {
       sonuc.gunler[g] = gun;
     }
   }
-  // S49: ulaşılan seviye (1-20), ulaşıldığı gün, 20. seviyeye ulaşıldığındaki etkin gün, son işlenen gün, budanan eski etkin günler
+  // S49: ulaşılan seviye (1-20), ulaşıldığı gün, 20. seviyeye ulaşıldığındaki aktif gün, son işlenen gün, budanan eski aktif günler
   const sv = sayi(v.seviye);
   sonuc.seviye = Number.isInteger(sv) ? Math.min(SEVIYE_SAYISI, Math.max(1, sv)) : 1;
   sonuc.seviyeGunu = typeof v.seviyeGunu === 'string' && GUN_DESENI.test(v.seviyeGunu) ? v.seviyeGunu : null;
@@ -232,7 +250,7 @@ function veriDuzelt(v) {
 
 function pidBul(profilId) { return profilId ?? etkinProfil()?.id ?? null; }
 
-// Budanan eski günlerin etkin olanları eskiEtkinGun’a eklenir (S49: etkin gün toplamı ve seviye bundan etkilenmez)
+// Budanan eski günlerin etkin olanları eskiEtkinGun’a eklenir (S49: aktif gün toplamı ve seviye bundan etkilenmez)
 function veriYaz(pid, veri) {
   const gunler = Object.keys(veri.gunler).sort();
   if (gunler.length > EN_COK_GUN) {
@@ -244,7 +262,7 @@ function veriYaz(pid, veri) {
   return yaz(ONEK + pid, veri);
 }
 
-// S49: ulaşılan seviye yalnız yükselir; 20. seviyeye ulaşıldığı andaki etkin gün Kaptan Yıldızı sayacının başlangıcıdır
+// S49: ulaşılan seviye yalnız yükselir; 20. seviyeye ulaşıldığı andaki aktif gün Kaptan Yıldızı sayacının başlangıcıdır
 function seviyeGuncelle(veri, gun) {
   const once = seviyeOzeti(veri);
   if (once.seviye > veri.seviye) {
@@ -326,7 +344,7 @@ function bugunHesapla(veri, bugun) {
     yuzde: Math.min(100, Math.round((g.sn * 100) / (hedefDk * 60))),
     hedefTamam: g.sn >= hedefDk * 60, uzun: g.sn >= yeterDk * 60,
     xp: g.xp, xpSinirDoldu: g.sn >= XP.azDk * 60, // S49: yumuşak sınır aşıldı (bundan sonra puan çok az)
-    etkin: etkinGunMu(g, tablo), // S49: bugün etkin gün sayıldı mı
+    etkin: etkinGunMu(g, tablo), // S49: bugün aktif gün sayıldı mı
   };
 }
 
@@ -336,9 +354,15 @@ export function bugunDurumu(profilId) { const v = ilerlemeVerisi(profilId); retu
 export function seriDurumu(profilId) { const v = ilerlemeVerisi(profilId); return seriHesapla(aktifGunler(v), veriBugunu(v)); }
 
 /** Rozet listesi: [{ ...tanım, kazanildi: 'YYYY-AA-GG' | null }] */
+// S60-d2: geliştirici denemesi (yalnız app.js odakDeneme ve geliştirici kutusundan): ekranda bütün rozetler kazanılmış görünür.
+// Bellekte durur, hiçbir şey kaydedilmez; rozet denetimi ve veri gerçek kalır; sayfa yenilenince kalkar
+let rozetDenemesiAcik = false;
+/** Denemeyi açar (true) ya da kapatır; döner: açık mı */
+export function rozetDenemesi(acik = true) { rozetDenemesiAcik = !!acik; return rozetDenemesiAcik; }
 export function rozetDurumu(profilId) {
   const veri = ilerlemeVerisi(profilId);
-  return ROZETLER.map((r) => ({ id: r.id, ad: r.ad, ikon: r.ikon, olcut: r.olcut, kazanildi: veri.rozetler[r.id] ?? null }));
+  const deneme = rozetDenemesiAcik ? bugunAnahtari() : null;
+  return ROZETLER.map((r) => ({ id: r.id, ad: r.ad, ikon: r.ikon, olcut: r.olcut, kademe: r.kademe, doruk: !!r.doruk, kazanildi: veri.rozetler[r.id] ?? deneme })); // S60: kademe ve doruk
 }
 
 /** Günlük süre mesajı: uzun çalışmada “bugünlük yeter”, hedef dolunca kutlama + yeter (kurs dersinde yalnız uzun çalışma uyarısı) */

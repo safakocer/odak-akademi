@@ -317,7 +317,8 @@ export function haritaBolumu({
       clearTimeout(boyutZ);
       boyutZ = setTimeout(() => {
         if (!bolum.isConnected || oynuyor || mesgul) return;
-        const alan = bolum.closest('main')?.clientWidth || document.documentElement.clientWidth;
+        // S59-d4: haritanın kendi sütunu (masaüstü düzeni); telefonda sütun display contents (0) → main
+        const alan = bolum.parentElement?.clientWidth || bolum.closest('main')?.clientWidth || document.documentElement.clientWidth;
         if (Math.abs(haritaOlcusu(alan).genislik - W) >= 80) yenidenCiz();
       }, 250);
     };

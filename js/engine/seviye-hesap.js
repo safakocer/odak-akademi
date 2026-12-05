@@ -1,4 +1,4 @@
-// Seviye sistemi hesabı (S49; saf: depo, DOM, saat ve ağ yok): 20 seviye / 4 deniz tablosu ve denetimi, etkin gün, kayıt XP’si (günlük yumuşak sınır, aynı egzersizin tekrarına azalan XP), günün ilk çalışması ve haftada 5 gün ek XP’si, seviye durumu (asla düşmez), Kaptan Yıldızı, “bir sonraki hedef” metni. S50: arayüzde “puan” yerine yine XP (kullanıcı kararı; dosyada alan adı puan kalır), seviyenin bir cümlelik açıklaması (aciklama), XP ve etkin gün ilerlemesi ayrı (xpYuzde, gunYuzde)
+// Seviye sistemi hesabı (S49; saf: depo, DOM, saat ve ağ yok): 20 seviye / 4 deniz tablosu ve denetimi, aktif gün, kayıt XP’si (günlük yumuşak sınır, aynı egzersizin tekrarına azalan XP), günün ilk çalışması ve haftada 5 gün ek XP’si, seviye durumu (asla düşmez), Kaptan Yıldızı, “bir sonraki hedef” metni. S50: arayüzde “puan” yerine yine XP (kullanıcı kararı; dosyada alan adı puan kalır), seviyenin bir cümlelik açıklaması (aciklama), XP ve aktif gün ilerlemesi ayrı (xpYuzde, gunYuzde)
 // Eşikler ve adlar data/seviyeler.json’dadır (motivasyon.js veri-yukle.js ile okur); dosya bozuksa VARSAYILAN_TABLO. Puan formülü bu dosyada (PUAN).
 
 export const SEVIYE_SAYISI = 20;
@@ -10,7 +10,7 @@ export const ACIKLAMA_SINIRI = Object.freeze([10, 120]); // S50: seviyenin iste�
  * Puan formülü (S20 XP’sinin devamı; kayıtta alan adı yine xp):
  * tur 5 (20 sn altı 1) + çalışılan her dakika 2 (tur başına en çok 10 dk) + anlama %70 ve üstü 5;
  * bu üçü günün yumuşak sınırıyla (25 dk’ya kadar tam, 25-40 dk arası azalır, 40 dk sonra %10) ve aynı egzersizin aynı gündeki tekrarıyla (1, 1, 0,75, 0,5, sonra 0,25) çarpılır.
- * Ek puanlar çarpılmaz: günün ilk çalışması 10 (20 sn ve üstü ilk tur), günlük hedef bir kez 20, haftanın 5. etkin günü bir kez 30 (hafta pazartesi başlar).
+ * Ek puanlar çarpılmaz: günün ilk çalışması 10 (20 sn ve üstü ilk tur), günlük hedef bir kez 20, haftanın 5. aktif günü bir kez 30 (hafta pazartesi başlar).
  * gunlukGuvenlik: hiçbir günde aşılmayan üst sınır (yumuşak sınırla pratikte ulaşılmaz).
  */
 export const PUAN = Object.freeze({
@@ -21,8 +21,8 @@ export const PUAN = Object.freeze({
   gunlukGuvenlik: 250,
 });
 
-// Kod içi varsayılan tablo (data/seviyeler.json ile aynı). Puan eşiği = 40 × etkin gün eşiği:
-// günde ~10 dk çalışan öğrenci günde 45-50, ~15-20 dk çalışan 80-100 puan alır; yani düzenli çalışanda eşiği etkin gün belirler,
+// Kod içi varsayılan tablo (data/seviyeler.json ile aynı). Puan eşiği = 40 × aktif gün eşiği:
+// günde ~10 dk çalışan öğrenci günde 45-50, ~15-20 dk çalışan 80-100 puan alır; yani düzenli çalışanda eşiği aktif gün belirler,
 // puan eşiği yalnız çok kısa geçen günlerin üst üste birikmesini yavaşlatır.
 const AD_GUN = [
   ['Kıyı Gözcüsü', 0], ['İskele Çırağı', 1], ['Düğüm Çırağı', 2], ['Sandal Kürekçisi', 4], ['Martı Dostu', 6],
@@ -55,7 +55,7 @@ export const SEVIYE_ACIKLAMALARI = Object.freeze([
 ]);
 export const VARSAYILAN_VERI = Object.freeze({
   surum: 1,
-  aciklama: 'Seviye adları, açıklamaları ve eşikleri (S49; S50: açıklama). Bir seviyeye geçmek için iki koşul birlikte gerekir: XP eşiği (puan alanı) ve etkin gün eşiği. Seviye hiç düşmez.',
+  aciklama: 'Seviye adları, açıklamaları ve eşikleri (S49; S50: açıklama). Bir seviyeye geçmek için iki koşul birlikte gerekir: XP eşiği (puan alanı) ve aktif gün eşiği. Seviye hiç düşmez.',
   etkinGun: { enAzDk: 10, enAzEtkinlik: 2 },
   kaptanYildizi: { gun: 20 },
   denizler: [
@@ -145,14 +145,14 @@ export const haftaGunleri = (g) => { const b = gunNo(haftaBasiGunu(g)); return A
 /** Geriye giden tarih sayılmaz: aday gün son işlenen günden önceyse son gün kullanılır */
 export const gunSec = (aday, son) => (!son || aday > son ? aday : son);
 
-// ---------- Etkin gün ----------
+// ---------- Aktif gün ----------
 /** Gün kaydı {sn, kayit, tam?}: en az enAzDk dakika ya da enAzEtkinlik bitmiş etkinlik (20 sn ve üstü tur; eski kayıtta tam yoksa kayit) */
 export function etkinGunMu(g, tablo = VARSAYILAN_TABLO) {
   if (!g) return false;
   const tam = Number.isFinite(g.tam) ? g.tam : (g.kayit ?? 0);
   return (g.sn ?? 0) >= tablo.etkinGun.enAzDk * 60 || tam >= tablo.etkinGun.enAzEtkinlik;
 }
-/** gunler {gün: kayıt} içindeki etkin gün sayısı + ek (budanan eski günler) */
+/** gunler {gün: kayıt} içindeki aktif gün sayısı + ek (budanan eski günler) */
 export function etkinGunSayisi(gunler, tablo = VARSAYILAN_TABLO, ek = 0) {
   return Object.values(gunler ?? {}).filter((g) => etkinGunMu(g, tablo)).length + (Number.isFinite(ek) ? ek : 0);
 }
@@ -251,7 +251,7 @@ const sinirla01 = (v) => Math.min(1, Math.max(0, v));
 
 /**
  * Seviye durumu. kayitliSeviye: öğrencinin ulaştığı en yüksek seviye (seviye hiç düşmez; eşikler sonradan yükselse de);
- * kaptanBas: 20. seviyeye ulaşıldığı andaki etkin gün sayısı (yoksa ve seviye 20 ise son seviyenin gün eşiği).
+ * kaptanBas: 20. seviyeye ulaşıldığı andaki aktif gün sayısı (yoksa ve seviye 20 ise son seviyenin gün eşiği).
  * Döner: { seviye, ad, aciklama, deniz, denizSira, puan, etkinGun, alt, ust, altGun, ustGun, sonraki {no, ad, deniz, puan, gun, kalanPuan, kalanGun}|null,
  *   yuzde (iki koşuldan geride olanın ilerlemesi), xpYuzde, gunYuzde (S50: koşullar ayrı; son seviyede Kaptan Yıldızı günü), kaptan {yildiz, kalanGun, gun}|null, hedefMetni }
  */
@@ -293,12 +293,12 @@ export function seviyeDurumu({ puan = 0, etkinGun = 0, kayitliSeviye = 1, kaptan
 export function sonrakiHedefMetni(d) {
   if (d?.kaptan) {
     const k = d.kaptan;
-    return `Bir sonraki hedef: ${k.yildiz + 1}. Kaptan Yıldızı. ${k.kalanGun} etkin gün daha.`;
+    return `Bir sonraki hedef: ${k.yildiz + 1}. Kaptan Yıldızı. ${k.kalanGun} aktif gün daha.`;
   }
   const n = d?.sonraki;
   if (!n) return '';
   const parca = [];
-  if (n.kalanGun > 0) parca.push(`${n.kalanGun} etkin gün`);
+  if (n.kalanGun > 0) parca.push(`${n.kalanGun} aktif gün`);
   if (n.kalanPuan > 0) parca.push(`${n.kalanPuan} XP`); // S50: arayüzde XP
   return `Bir sonraki hedef: ${n.ad} (${n.no}. seviye).${parca.length ? ` ${parca.join(' ve ')} daha.` : ''}`;
 }

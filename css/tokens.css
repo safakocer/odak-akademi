@@ -123,6 +123,35 @@
   --sv-altin-koyu: #8a5d00;
   --sv-isilti: #fff1b3;
 
+  /* S60: rozet kademeleri (altıgen çerçeve, ilerleme.css .rozet-altigen): 1 gri, 2 mavi, 3 mor, 4 altın; doruk (son seviyenin rozeti) ışıltılı, kendi renkleriyle.
+     Seviye ikonları gibi rozetin içi her temada aynıdır; kenar koyu tonla sayfadan ayrılır, ikon kendi zemininde ≥4,5:1 */
+  --rz-1-kenar: #4b5563;
+  --rz-1-cerceve: #9aa4b2;
+  --rz-1-zemin: #f2f4f7;
+  --rz-1-ikon: #374151;
+  --rz-2-kenar: #1c4f8a;
+  --rz-2-cerceve: #3d8fe0;
+  --rz-2-zemin: #e4f1fd;
+  --rz-2-ikon: #1c4f8a;
+  --rz-3-kenar: #4a2a9a;
+  --rz-3-cerceve: #8a5cf0;
+  --rz-3-zemin: #f0e9fe;
+  --rz-3-ikon: #4a2a9a;
+  --rz-4-kenar: var(--sv-altin-koyu);
+  --rz-4-cerceve: var(--sv-altin);
+  --rz-4-zemin: #fff6d6;
+  --rz-4-ikon: #6b4800;
+  /* S60-d3: doruk rozeti (Denizlerin Hâkimi) kendine özgü ışıltılı çerçeve: altın ve kademe renkleri yok */
+  --rz-doruk-zemin: #ffffff;
+  --rz-doruk-ikon: #2a1a5e;
+  --rz-doruk-1: #ff2e88;
+  --rz-doruk-2: #ff6b3d;
+  --rz-doruk-3: #00d9c0;
+  --rz-doruk-4: #2f9bff;
+  --rz-doruk-5: #d14dff;
+  --rz-doruk-isik-1: rgb(255 46 136 / 0.7);
+  --rz-doruk-isik-2: rgb(0 217 192 / 0.6);
+
   /* Boşluk (4 px tabanlı) */
   --b-1: 0.25rem;
   --b-2: 0.5rem;
@@ -352,7 +381,8 @@
   --ada-ev-cati: #e2843a; --ada-ip: #6b5b4b; --ada-pusula-kenar: #c9954a; --ada-pusula-cizgi: #b8843f;
   --ada-pusula-1: #f3d79a; --ada-pusula-2: #e6c27b; --ada-pusula-3: #fff3cf; --ada-pusula-4: #e9cf95;
   /* S59-d3: eski tip pusula (parşömen, mürekkep, pirinç) */
-  --ada-pusula-parsomen: #efe0bb; --ada-pusula-murekkep: #4a3520; --ada-pusula-pirinc: #a8823c; --ada-pusula-pirinc-koyu: #6e5220; --ada-pusula-kirmizi: #8e2a1e;
+  /* S59-d4: pusula harita paletinden (kum, koyu deniz yeşili, mercan) */
+  --ada-pusula-parsomen: var(--ada-kum-acik); --ada-pusula-murekkep: var(--ada-cizgi); --ada-pusula-pirinc: var(--ada-kum-koyu); --ada-pusula-pirinc-koyu: var(--ada-cizgi); --ada-pusula-kirmizi: var(--ada-mercan-koyu);
   --ada-mercan-derin: #d4502f; --ada-kule: #9c6a3a; --ada-kaplumbaga: #7cc79a; --ada-kaplumbaga-koyu: #3f8f5f;
   --ada-yanak: #ffb3a0; --ada-havuz: #6fd0e0; --ada-kayalik: #a8b6aa; --ada-kayalik-koyu: #6f8174;
   --ada-selale: #8fdcf7; --ada-balina: #5d86b5; --ada-balina-koyu: #3b6290; --ada-balina-acik: #a9c6e6;

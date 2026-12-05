@@ -1,6 +1,6 @@
 {
   "surum": 1,
-  "aciklama": "Seviye adları, açıklamaları ve eşikleri (S49; S50: açıklama). Bir seviyeye geçmek için iki koşul birlikte gerekir: XP eşiği (puan alanı) ve etkin gün eşiği. Seviye hiç düşmez.",
+  "aciklama": "Seviye adları, açıklamaları ve eşikleri (S49; S50: açıklama). Bir seviyeye geçmek için iki koşul birlikte gerekir: XP eşiği (puan alanı) ve aktif gün eşiği. Seviye hiç düşmez.",
   "etkinGun": { "enAzDk": 10, "enAzEtkinlik": 2 },
   "kaptanYildizi": { "gun": 20 },
   "denizler": [

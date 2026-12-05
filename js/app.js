@@ -21,7 +21,7 @@ import { gozMolasiEsiginiAyarla } from './engine/eye-rest.js';
 import { gokyuzuBaslat, gokyuzuDene } from './engine/gokyuzu.js';
 import { sahneBaslat } from './engine/fener-sahnesi.js';
 import { gokCisimleriBaslat, gokDeneme } from './engine/gok-cisimleri.js';
-import { seriDurumu, bugunDurumu, seviyeBilgisi, ilerlemeVerisi, ilerlemeSonuclariniSil, rozetDurumu, bugunAnahtari, seviyeDenemesi, ROZETLER } from './engine/motivasyon.js';
+import { seriDurumu, bugunDurumu, seviyeBilgisi, ilerlemeVerisi, ilerlemeSonuclariniSil, rozetDurumu, bugunAnahtari, seviyeDenemesi, ROZETLER, rozetDenemesi } from './engine/motivasyon.js';
 import { sinifModuAcikMi } from './modules/veli/veli-veri.js';
 import { fenerBalonu, balonGuncelle, anaSayfaMesaji } from './engine/fener.js';
 import { ipucuMetni, gunlukIpucuSirasi, FENER_ADRESI, fenerMetinleriDenetle, fenerMetinleriniKullan, ANA_SAYFA_IPUCU_DURUMU, ON_SOZ_DURUMLARI, balonSiniri } from './engine/fener-mesajlari.js';
@@ -345,7 +345,7 @@ async function fenerBilgisi(p) {
   const bugun = bugunAnahtari();
   const veri = ilerlemeVerisi(p.id);
   const seri = seriDurumu(p.id);
-  const seviye = seviyeBilgisi(veri); // S49: puan + etkin gün; ulaşılan seviye düşmez
+  const seviye = seviyeBilgisi(veri); // S49: puan + aktif gün; ulaşılan seviye düşmez
   const onceki = Object.keys(veri.gunler).filter((g) => g < bugun && veri.gunler[g].kayit > 0).sort().at(-1);
   const [tekrarKart, kurs, test] = await Promise.all([
     import('./engine/srs.js').then((m) => m.bugununTekrari()?.kartlar?.length ?? 0).catch(() => null),
@@ -633,6 +633,13 @@ function gelistiriciKutusu() {
     el('div', { sinif: 'yedek-eylemler' }, dugme('Çocuk görünümü', 'cocuk'), dugme('Profesyonel görünüm', 'profesyonel')),
     durum));
 }
+// S60-d2: bütün rozetleri kazanılmış gibi göster (kaydedilmez; sayfa yenilenince kalkar). S60-d3: yalnız konsoldan (odakDeneme.rozetler)
+function rozetDenemesiniAc(acik) {
+  rozetDenemesi(acik);
+  if (etkinRota()?.yol.startsWith('/ilerleme')) ilerlemeCiz();
+  toastGoster(acik ? 'Deneme: bütün rozetler açık gösteriliyor (kaydedilmez).' : 'Deneme kapandı: gerçek rozetler gösteriliyor.');
+  return acik;
+}
 
 if (GECICI_GORUNUM_SECIMI || gelistirmeAdresiMi()) gelistiriciKutusu();
 
@@ -663,6 +670,8 @@ if (gelistirmeAdresiMi()) {
     fener: (durum, kac = 1) => (durum
       ? Array.from({ length: kac }, () => (['giris', 'ipucu'].includes(durum) ? fenerTemaliSozu(durum) : fenerIfadesi(durum, { degerler: { n: 7 } })))
       : sonGosterilenler()),
+    // S60-d2: bütün rozetleri açık göster (kaydedilmez, sayfa yenilenince kalkar): odakDeneme.rozetler() · kapat: odakDeneme.rozetler(false)
+    rozetler: (acik = true) => rozetDenemesiniAc(acik),
     seviyeKutla: (rozet = 0) => import('./engine/celebrate.js').then((m) => {
       const sv = seviyeBilgisi();
       const alt = Math.max(1, sv.seviye - 1);

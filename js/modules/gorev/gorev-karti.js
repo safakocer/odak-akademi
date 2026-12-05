@@ -1,4 +1,4 @@
-// Bugünün Görevi kartı (S58: kursta “atlandı” durumu yok, S58 öncesi atlanan ders sırada gösterilir; S37b: ikinci okuma hazırsa Kaybolan Satırlar; bağlantı ?mod=kaybolan ile modu seçili açar; S35c, ana sayfa; S20’nin “Bugün” kartı buna katıldı): günlük hedef çubuğu ve “bugünlük yeter”, XP seviyesi ve seri, veli haftalık hedefi; kurs sürüyorsa bugünkü dersler (sırada/tamam/atlandı), yoksa gün içinde değişmeyen öneri listesi (gorev-veri.js; depo gorev:<profilId>), bekleyen tekrar kartları, kurs karnesi bağlantısı; çocukta ifadeli Fener (mesajsız; ana sayfa balonuyla çakışmaz). S35c-d: kompakt düzen (tek satır başlık ve hedef, ince satırlar), Fener 60 px; S35c-d2: tek sütun, hedef listenin üstünde, seviye ve bağlantılar kurs düğmesinin sağında; S50b: seviye rozetinde numara yerine seviye ikonu (halka yine ilerlemeyi gösterir), seviye bilgisi yeni API’yle (XP + etkin gün); S57: katlanır özet: hedef çubuğunun altında tek “Sıradaki” düğmesi (öneride ilk tamamlanmamış adım, kursta sıradaki ders → kurs sayfası), liste ve not “Tüm adımlar” bölümünde (yerli details, açık/kapalı gorevAcik:<profilId>), başlığın altında seri ve son 7 günün çalışma süresi (ana sayfanın kısa özet kutuları kalktı)
+// Bugünün Görevi kartı (S58: kursta “atlandı” durumu yok, S58 öncesi atlanan ders sırada gösterilir; S37b: ikinci okuma hazırsa Kaybolan Satırlar; bağlantı ?mod=kaybolan ile modu seçili açar; S35c, ana sayfa; S20’nin “Bugün” kartı buna katıldı): günlük hedef çubuğu ve “bugünlük yeter”, XP seviyesi ve seri, veli haftalık hedefi; kurs sürüyorsa bugünkü dersler (sırada/tamam/atlandı), yoksa gün içinde değişmeyen öneri listesi (gorev-veri.js; depo gorev:<profilId>), bekleyen tekrar kartları, kurs karnesi bağlantısı; çocukta ifadeli Fener (mesajsız; ana sayfa balonuyla çakışmaz). S35c-d: kompakt düzen (tek satır başlık ve hedef, ince satırlar), Fener 60 px; S35c-d2: tek sütun, hedef listenin üstünde, seviye ve bağlantılar kurs düğmesinin sağında; S50b: seviye rozetinde numara yerine seviye ikonu (halka yine ilerlemeyi gösterir), seviye bilgisi yeni API’yle (XP + aktif gün); S57: katlanır özet: hedef çubuğunun altında tek “Sıradaki” düğmesi (öneride ilk tamamlanmamış adım, kursta sıradaki ders → kurs sayfası), liste ve not “Tüm adımlar” bölümünde (yerli details, açık/kapalı gorevAcik:<profilId>), başlığın altında seri ve son 7 günün çalışma süresi (ana sayfanın kısa özet kutuları kalktı)
 import { el, spriteIkon } from '../../core/ui.js';
 import { oku, yaz, sil } from '../../core/storage.js';
 import { kayitlariGetir, ozet as kayitOzeti } from '../../core/metrics.js';
@@ -200,11 +200,11 @@ function dersAdi(ders, tekrarKalan) {
 const DERS_DURUMU = Object.freeze({ bekliyor: 'sirada', tamam: 'tamam', atlandi: 'sirada' }); // S58: kursta atlama yok; S58 öncesi atlanan ders de sırada
 
 // S35c-d5: seviye rozeti (çevresindeki halka bir sonraki seviyeye ilerlemeyi gösterir; süs, ekran okuyucuya gizli) + iki satır yazı.
-// S50b: rozetin ortasında numara yerine seviyenin ikonu (küçük boyda yıldız halkası çizilmez; Kaptan Yıldızı yazıda); kalan koşul XP’de yoksa etkin gün
+// S50b: rozetin ortasında numara yerine seviyenin ikonu (küçük boyda yıldız halkası çizilmez; Kaptan Yıldızı yazıda); kalan koşul XP’de yoksa aktif gün
 function kalanMetni(s) {
   if (s.kaptan) return `${s.kaptan.yildiz} Kaptan Yıldızı`;
   if (s.kalan > 0) return `sonrakine ${s.kalan} XP`;
-  return s.kalanGun > 0 ? `sonrakine ${s.kalanGun} etkin gün` : 'sonraki seviye yakın';
+  return s.kalanGun > 0 ? `sonrakine ${s.kalanGun} aktif gün` : 'sonraki seviye yakın';
 }
 // S57: seviye yazısı tek satır (dar ekranda kayar). S57-d2: rozet ve yazı tek bağlantı → Seviye ve rozetler sayfası
 function seviyeBolumu(s) {
@@ -250,7 +250,7 @@ export async function gorevKartiCiz(kap, profil) {
   const bugun = bugunAnahtari();
   const d = bugunDurumu(profil.id);
   const h = haftalikDurum(profil.id);
-  const s = seviyeBilgisi(ilerlemeVerisi(profil.id)); // S50b: yeni API (XP + etkin gün)
+  const s = seviyeBilgisi(ilerlemeVerisi(profil.id)); // S50b: yeni API (XP + aktif gün)
   const kayitlar = kayitlariGetir(profil.id);
   const [kv, srs, tb] = await Promise.all([kursModulu(), srsModulu(), metinModulu()]);
   if (no !== cizimNo) return;

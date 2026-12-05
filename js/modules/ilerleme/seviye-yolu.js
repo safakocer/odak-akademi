@@ -1,4 +1,4 @@
-// Seviye ve rozetler sayfası (S50, #/ilerleme/seviyeler; İlerleme’deki seviye kartından açılır): şu anki seviye (ikon, XP ve etkin gün çubukları, bir sonraki hedef), 4 denizde 20 seviyelik yol (kazanılan, şu anki, bir sonraki, gelecek; her birinin bir cümlelik açıklaması), 20. seviyeden sonra Kaptan Yıldızları, 21 rozet
+// Seviye ve rozetler sayfası (S50, #/ilerleme/seviyeler; İlerleme’deki seviye kartından açılır): şu anki seviye (ikon, XP ve aktif gün çubukları, bir sonraki hedef), 4 denizde 20 seviyelik yol (kazanılan, şu anki, bir sonraki, gelecek; her birinin bir cümlelik açıklaması), 20. seviyeden sonra Kaptan Yıldızları, 21 rozet
 // Karşılaştırma yalnız öğrencinin kendi yoluyla; gelecek seviyeler soluk ama adı ve koşulu okunur. Rozet listesi, koşul çubukları ve “nasıl işler” ilerleme-sayfasi.js’ten (tek kaynak)
 import { el, spriteIkon } from '../../core/ui.js';
 import { etkinProfil } from '../../core/store.js';
@@ -13,11 +13,11 @@ export function adimDurumu(no, ulasilan) {
   return no === ulasilan + 1 ? 'sonraki' : 'gelecek';
 }
 
-/** Kalan koşul metni: “120 XP ve 2 etkin gün” (biri sıfırsa yalnız öteki; ikisi de sıfırsa boş) (saf) */
+/** Kalan koşul metni: “120 XP ve 2 aktif gün” (biri sıfırsa yalnız öteki; ikisi de sıfırsa boş) (saf) */
 export function kosulMetni(xp, gun) {
   const p = [];
   if (xp > 0) p.push(`${xp} XP`);
-  if (gun > 0) p.push(`${gun} etkin gün`);
+  if (gun > 0) p.push(`${gun} aktif gün`);
   return p.join(' ve ');
 }
 
@@ -81,7 +81,7 @@ function yolBolumu(s) {
   const tablo = seviyeTablosu();
   return el('section', { sinif: 'yigin', 'aria-labelledby': 'sv-yol-baslik', style: '--yigin-bosluk: var(--b-3)' },
     el('div', { sinif: 'bolum-baslik' }, el('h2', { id: 'sv-yol-baslik', metin: 'Seviye yolu' })),
-    el('p', { sinif: 'soluk', metin: `${tablo.seviyeler.length} seviye, ${tablo.denizler.length} deniz. Her seviye için XP ve etkin gün birlikte gerekir; ulaştığın seviye hiç düşmez.` }),
+    el('p', { sinif: 'soluk', metin: `${tablo.seviyeler.length} seviye, ${tablo.denizler.length} deniz. Her seviye için XP ve aktif gün birlikte gerekir; ulaştığın seviye hiç düşmez.` }),
     el('div', { sinif: 'sv-denizler' }, tablo.denizler.map((d) => denizBolumu(d, s, tablo))));
 }
 

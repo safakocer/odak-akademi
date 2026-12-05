@@ -1,4 +1,4 @@
-// İlerleme paneli (S20, #/ilerleme): seviye (S49: seviyenin adı ve “bir sonraki hedef” metni; S50: seviye ikonu, XP ve etkin gün çubukları, “Seviye ve rozetler” sayfasına bağlantı; arayüzde yine XP), esnek seri, günlük hedef (S24: veli önerisi ve haftalık hedef), haftalık/aylık grafikler, S35b: kurs karnesi (ilk gün ve bugün; S35c: ?bolum=karne ile açılınca karneye kaydırır); S50: rozetler ve seviye yolu #/ilerleme/seviyeler’de (seviye-yolu.js; rozet listesi, koşul çubukları ve “nasıl işler” buradan dışa açılır); yazdırılabilir veli raporu (#/ilerleme/rapor; S24: Veli/Öğretmen alanı başka profil için de çizer)
+// İlerleme paneli (S20, #/ilerleme): seviye (S49: seviyenin adı ve “bir sonraki hedef” metni; S50: seviye ikonu, XP ve aktif gün çubukları, “Seviye ve rozetler” sayfasına bağlantı; arayüzde yine XP), esnek seri, günlük hedef (S24: veli önerisi ve haftalık hedef), haftalık/aylık grafikler, S35b: kurs karnesi (ilk gün ve bugün; S35c: ?bolum=karne ile açılınca karneye kaydırır); S50: rozetler ve seviye yolu #/ilerleme/seviyeler’de (seviye-yolu.js; rozet listesi, koşul çubukları ve “nasıl işler” buradan dışa açılır); yazdırılabilir veli raporu (#/ilerleme/rapor; S24: Veli/Öğretmen alanı başka profil için de çizer)
 import { el, spriteIkon, toastGoster } from '../../core/ui.js';
 import { duyur, hareketAzaltilmisMi } from '../../core/a11y.js';
 import { etkinProfil } from '../../core/store.js';
@@ -8,7 +8,7 @@ import { testDurumOzeti } from '../testler/test-veri.js';
 import { cizgiGrafik } from '../../engine/grafik.js';
 import {
   ilerlemeVerisi, seriDurumu, bugunDurumu, seviyeBilgisi, rozetDurumu, gunlukHedefAyarla, bugunlukMesaji,
-  bugunAnahtari, gunKaydir, HEDEF_SECENEKLERI, SERI, XP, ROZETLER, seviyeTablosu,
+  bugunAnahtari, gunKaydir, HEDEF_SECENEKLERI, SERI, XP, ROZETLER, ROZET_KADEMELERI, seviyeTablosu,
 } from '../../engine/motivasyon.js';
 import { DONEMLER, OLCULER, gunListesi, olcuSerileri, donemOzeti } from './ilerleme-veri.js';
 import { veliHedefi, haftalikDurum } from '../veli/veli-veri.js';
@@ -50,7 +50,7 @@ const serilerinAdi = (s) => s.etiket ?? egzersizBilgisi(s.egzersiz)?.baslik ?? s
 
 // ---------- Özet kartları ----------
 /**
- * S50: seviyenin iki koşulu ayrı çubukla (XP ve etkin gün; ikisi birlikte gerekir). Son seviyede Kaptan Yıldızı’na kalan etkin gün.
+ * S50: seviyenin iki koşulu ayrı çubukla (XP ve aktif gün; ikisi birlikte gerekir). Son seviyede Kaptan Yıldızı’na kalan aktif gün.
  * s: seviyeBilgisi(); onek: etiket kimliklerinin öneki (sayfada tekil olsun). seviye-yolu.js de kullanır
  */
 export function seviyeKosullari(s, onek = 'sv') {
@@ -59,21 +59,21 @@ export function seviyeKosullari(s, onek = 'sv') {
     const gecen = k.gun - k.kalanGun;
     return el('div', { sinif: 'sv-kosullar' },
       el('div', {},
-        el('div', { sinif: 'ilerleme-etiket' }, el('span', { id: `${onek}-kaptan-etiket`, metin: `${k.yildiz + 1}. Kaptan Yıldızı` }), el('span', { metin: `${gecen} / ${k.gun} etkin gün` })),
-        cubuk(s.gunYuzde, `${onek}-kaptan-etiket`, `${k.gun} etkin günün ${gecen} günü tamam`, 'gunes')));
+        el('div', { sinif: 'ilerleme-etiket' }, el('span', { id: `${onek}-kaptan-etiket`, metin: `${k.yildiz + 1}. Kaptan Yıldızı` }), el('span', { metin: `${gecen} / ${k.gun} aktif gün` })),
+        cubuk(s.gunYuzde, `${onek}-kaptan-etiket`, `${k.gun} aktif günün ${gecen} günü tamam`, 'gunes')));
   }
   const xpMetni = `${s.xp} / ${s.ust} XP`;
-  const gunMetni = `${s.etkinGun} / ${s.ustGun} etkin gün`;
+  const gunMetni = `${s.etkinGun} / ${s.ustGun} aktif gün`;
   return el('div', { sinif: 'sv-kosullar' },
     el('div', {},
       el('div', { sinif: 'ilerleme-etiket' }, el('span', { id: `${onek}-xp-etiket`, metin: 'XP' }), el('span', { metin: xpMetni })),
       cubuk(s.xpYuzde, `${onek}-xp-etiket`, `${xpMetni}; bir sonraki seviyeye ${s.kalan} XP kaldı`)),
     el('div', {},
-      el('div', { sinif: 'ilerleme-etiket' }, el('span', { id: `${onek}-gun-etiket`, metin: 'Etkin gün' }), el('span', { metin: gunMetni })),
-      cubuk(s.gunYuzde, `${onek}-gun-etiket`, `${gunMetni}; bir sonraki seviyeye ${s.kalanGun} etkin gün kaldı`, 'gunes')));
+      el('div', { sinif: 'ilerleme-etiket' }, el('span', { id: `${onek}-gun-etiket`, metin: 'Aktif gün' }), el('span', { metin: gunMetni })),
+      cubuk(s.gunYuzde, `${onek}-gun-etiket`, `${gunMetni}; bir sonraki seviyeye ${s.kalanGun} aktif gün kaldı`, 'gunes')));
 }
 
-// S50: seviye ikonu, numara ve ad, deniz, XP ve etkin gün çubukları, “bir sonraki hedef”, Seviye ve rozetler bağlantısı
+// S50: seviye ikonu, numara ve ad, deniz, XP ve aktif gün çubukları, “bir sonraki hedef”, Seviye ve rozetler bağlantısı
 function seviyeKarti(veri) {
   const s = seviyeBilgisi(veri);
   const rozetler = rozetDurumu();
@@ -227,13 +227,93 @@ function grafikBolumu(kayitlar) {
 }
 
 // ---------- Rozetler (S50: sayfası #/ilerleme/seviyeler; veli raporu da kullanır) ----------
-export function rozetListesi(rozetler, { kilitliler = true } = {}) {
-  const liste = kilitliler ? rozetler : rozetler.filter((r) => r.kazanildi);
-  return el('ul', { sinif: 'rozet-izgara' }, liste.map((r) => el('li', { sinif: `madalya rozet-karti${r.kazanildi ? '' : ' madalya--kilitli'}` },
-    el('span', { sinif: 'madalya__disk', 'aria-hidden': 'true' }, spriteIkon(r.kazanildi ? r.ikon : 'kilit', 'ikon')),
+// S60: rozet altıgen çerçevede (seviye ikonları yuvarlak; karışmasın). Çerçeve rengi kademeden (tokens.css --rz-*), son seviyenin rozeti ışıltılı (S60-d3).
+// Kilitli rozet kesik çizgili gri altıgen, kendi ikonu soluk (kazanılınca tarih yazılır; durum yalnız renkle gösterilmez)
+const SVG_NS = 'http://www.w3.org/2000/svg';
+/** Sivri tepeli düzgün altıgenin köşeleri (viewBox 0 0 100 100, merkez 50 50) (saf) */
+export function altigenNoktalari(r) {
+  return Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+}
+function svgEl(ad, oz = {}) {
+  const d = document.createElementNS(SVG_NS, ad);
+  for (const [k, v] of Object.entries(oz)) d.setAttribute(k, v);
+  return d;
+}
+// S60-d3: kazanılmış doruk rozetinde (Denizlerin Hâkimi) çerçeve SVG’de değil: arkadaki .rozet-altigen__isik (CSS conic-gradient, altıgen kırpılmış,
+// yavaş döner; hareketi azaltta durur); SVG yalnız iç altıgeni çizer. Renkleri yalnız bu rozette (tokens.css --rz-doruk-*), altın ya da kademe rengi yok
+function rozetCercevesi(r) {
+  const svg = svgEl('svg', { class: 'rozet-altigen__cerceve', viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
+  if (!(r.doruk && r.kazanildi)) {
+    svg.append(svgEl('polygon', { class: 'rozet-altigen__kenar', points: altigenNoktalari(47) }),
+      svgEl('polygon', { class: 'rozet-altigen__dis', points: altigenNoktalari(43) }));
+  }
+  svg.append(svgEl('polygon', { class: 'rozet-altigen__ic', points: altigenNoktalari(35) }));
+  return svg;
+}
+function altigen(r) {
+  return el('span', { sinif: 'rozet-altigen', 'data-kademe': r.doruk ? 'doruk' : String(r.kademe ?? 1), 'aria-hidden': 'true' },
+    r.doruk && r.kazanildi && el('span', { sinif: 'rozet-altigen__isik' }), rozetCercevesi(r), spriteIkon(r.ikon, 'ikon rozet-altigen__ikon'));
+}
+function rozetKarti(r, { kademeYaz = false } = {}) {
+  const kademe = ROZET_KADEMELERI.find((k) => k.no === r.kademe);
+  return el('li', { sinif: `madalya rozet-karti${r.kazanildi ? '' : ' madalya--kilitli'}` },
+    altigen(r),
     el('span', { sinif: 'rozet-karti__ad' }, r.kazanildi ? null : el('span', { sinif: 'ekran-okuyucu', metin: 'Henüz kazanılmadı: ' }), r.ad),
+    kademeYaz && kademe && el('span', { sinif: 'rozet-karti__kademe', metin: r.doruk ? 'En nadir' : kademe.ad }),
     el('span', { sinif: 'rozet-karti__olcut', metin: r.olcut }),
-    r.kazanildi && el('span', { sinif: 'rozet-karti__tarih', metin: tarihMetni(r.kazanildi, AY_KISA) }))));
+    r.kazanildi && el('span', { sinif: 'rozet-karti__tarih', metin: tarihMetni(r.kazanildi, AY_KISA) }));
+}
+const kademeAdi = (r) => (r.doruk ? 'En nadir' : ROZET_KADEMELERI.find((k) => k.no === r.kademe)?.ad ?? '');
+
+
+// S60-d: dar alanda (telefon) yana kaydırma yok: sırada 7 küçük altıgen yan yana (adsız), dokunulan rozetin ayrıntısı sıranın altında açılır
+function rozetDetayi(detay, r) {
+  detay.classList.toggle('madalya--kilitli', !r.kazanildi);
+  detay.replaceChildren(altigen(r),
+    el('div', { sinif: 'rozet-detay__metin' },
+      el('strong', { sinif: 'rozet-detay__ad', metin: r.ad }),
+      el('span', { sinif: 'rozet-karti__kademe', metin: kademeAdi(r) }),
+      el('span', { sinif: 'rozet-karti__olcut', metin: r.olcut }),
+      r.kazanildi ? el('span', { sinif: 'rozet-karti__tarih', metin: `Kazanıldı: ${tarihMetni(r.kazanildi, AY_KISA)}` })
+        : el('span', { sinif: 'rozet-detay__henuz', metin: 'Henüz kazanılmadı' })));
+}
+function darSira(k, sira, baslik) {
+  const detayId = `rozet-detay-${k.no}`;
+  const detay = el('div', { sinif: 'rozet-detay madalya', id: detayId, hidden: true });
+  const dugmeler = sira.map((r) => el('button', {
+    type: 'button', sinif: `rozet-petek__dugme${r.kazanildi ? '' : ' madalya--kilitli'}`, 'aria-expanded': 'false', 'aria-controls': detayId,
+    'aria-label': `${r.ad}${r.kazanildi ? '' : ', henüz kazanılmadı'}`,
+    onclick: (o) => {
+      const d = o.currentTarget;
+      const acik = d.getAttribute('aria-expanded') === 'true';
+      dugmeler.forEach((x) => x.setAttribute('aria-expanded', 'false'));
+      if (acik) { detay.hidden = true; return; }
+      d.setAttribute('aria-expanded', 'true');
+      rozetDetayi(detay, r);
+      detay.hidden = false;
+    },
+  }, altigen(r)));
+  return el('div', { sinif: 'rozet-sira', 'data-kademe': String(k.no) },
+    el('h3', { sinif: 'rozet-sira__baslik' }, ...baslik),
+    el('ul', { sinif: 'rozet-petek' }, dugmeler.map((d) => el('li', {}, d))),
+    detay);
+}
+
+/** S60: kilitliler açıkken 4 sıra (kademe başına 7 rozet). S60-d: iki düzen birlikte kurulur, CSS kap sorgusuyla biri görünür:
+ *  geniş alanda kartlar (ad, ölçüt, tarih), dar alanda altıgen peteği + dokununca ayrıntı. Veli raporunda yalnız kazanılanlar, düz liste ve kademe yazılı */
+export function rozetListesi(rozetler, { kilitliler = true } = {}) {
+  if (!kilitliler) return el('ul', { sinif: 'rozet-izgara' }, rozetler.filter((r) => r.kazanildi).map((r) => rozetKarti(r, { kademeYaz: true })));
+  const siralar = ROZET_KADEMELERI.map((k) => ({ k, sira: rozetler.filter((r) => (r.kademe ?? 1) === k.no) })).filter((x) => x.sira.length);
+  const baslik = (k, sira) => [`${k.no}. sıra · ${k.ad}`, el('span', { sinif: 'rozet-sira__sayi', metin: ` (${sira.filter((r) => r.kazanildi).length} / ${sira.length})` })];
+  return el('div', { sinif: 'rozet-siralar' },
+    el('div', { sinif: 'rozet-siralar__genis' }, siralar.map(({ k, sira }) => el('div', { sinif: 'rozet-sira', 'data-kademe': String(k.no) },
+      el('h3', { sinif: 'rozet-sira__baslik' }, ...baslik(k, sira)),
+      el('ul', { sinif: 'rozet-izgara rozet-izgara--sira' }, sira.map((r) => rozetKarti(r)))))),
+    el('div', { sinif: 'rozet-siralar__dar' }, el('p', { sinif: 'soluk rozet-siralar__ipucu', metin: 'Ölçütünü görmek için bir rozete dokun.' }),
+      siralar.map(({ k, sira }) => darSira(k, sira, baslik(k, sira)))));
 }
 
 export function rozetBolumu() {
@@ -243,7 +323,7 @@ export function rozetBolumu() {
     el('div', { sinif: 'bolum-baslik' }, el('h2', { id: 'il-rozet-baslik', metin: `Rozetler (${kazanilan} / ${rozetler.length})` })),
     el('p', { sinif: 'soluk', metin: kazanilan
       ? 'Her rozet bir alışkanlığı ya da kendi sonucundaki bir adımı gösterir.'
-      : 'Henüz rozetin yok. İlk çalışmanı bitirince ilk rozetin gelir; ölçütler her rozetin altında.' }),
+      : 'Henüz rozetin yok. İlk çalışmanı bitirince ilk rozetin gelir; her rozetin bir ölçütü var.' }),
     rozetListesi(rozetler));
 }
 
@@ -255,8 +335,8 @@ export function nasilIsler() {
       el('li', { metin: `Bitirdiğin her tur ${XP.tur} XP (${XP.kisaTurSn} saniyeden kısa turlar ${XP.kisaTur} XP), çalıştığın her dakika ${XP.dakika} XP getirir (tur başına en çok ${XP.enCokDakika} dakika). Okumada anlama %${XP.anlamaEsigi} ve üstündeyse +${XP.anlama} XP.` }),
       el('li', { metin: `Günün ilk çalışması +${XP.ilkCalisma} XP, günlük hedefini tamamladığın gün bir kez +${XP.hedefBonusu} XP, haftada ${XP.haftaGun} gün çalıştığında bir kez +${XP.haftaBonusu} XP.` }),
       el('li', { metin: `Günün ilk ${XP.tamDk} dakikası tam XP getirir; sonra azalır, ${XP.azDk} dakikadan sonra çok azdır. Aynı çalışmayı aynı gün çok kez tekrarlamak da daha az XP getirir. Kısa ve düzenli çalışmak yeterli.` }),
-      el('li', { metin: `Bir sonraki seviye için iki şey birlikte gerekir: XP ve etkin gün. Etkin gün, en az ${seviyeTablosu().etkinGun.enAzDk} dakika çalıştığın ya da en az ${seviyeTablosu().etkinGun.enAzEtkinlik} çalışmayı bitirdiğin gündür. Ulaştığın seviye hiç düşmez; ara verirsen kaldığın yerden sürer.` }),
-      el('li', { metin: `${seviyeTablosu().seviyeler.length}. seviyeden sonra her ${seviyeTablosu().kaptanYildizi.gun} etkin günde bir Kaptan Yıldızı kazanırsın.` }),
+      el('li', { metin: `Bir sonraki seviye için iki şey birlikte gerekir: XP ve aktif gün. Aktif gün, en az ${seviyeTablosu().etkinGun.enAzDk} dakika çalıştığın ya da en az ${seviyeTablosu().etkinGun.enAzEtkinlik} çalışmayı bitirdiğin gündür. Ulaştığın seviye hiç düşmez; ara verirsen kaldığın yerden sürer.` }),
+      el('li', { metin: `${seviyeTablosu().seviyeler.length}. seviyeden sonra her ${seviyeTablosu().kaptanYildizi.gun} aktif günde bir Kaptan Yıldızı kazanırsın.` }),
       el('li', { metin: `Seri, çalıştığın ardışık günleri sayar. Başta ${SERI.baslangicHak} dinlenme hakkın var; her ${SERI.hakIcinGun} çalışma gününde bir hak daha kazanırsın (en çok ${SERI.enCokHak}). Çalışmadığın bir günde hak varsa serin bozulmaz.` })));
 }
 
@@ -369,7 +449,7 @@ export function ilerlemeRaporuCiz(kap, { profil = etkinProfil(), geriAdres = '#/
       ['Çalışılan gün başına ortalama', `${ozet.ortDk} dk`],
       ['Günlük hedefin tutulduğu gün', `${ozet.hedefGun} (hedef şu an ${veri.gunlukHedefDk} dk)`],
       ['Şu anki çalışma serisi', `${seri.seri} gün (en uzun ${seri.enUzun} gün)`],
-      ['Seviye', `${sev.seviye}, ${sev.ad}, ${sev.deniz} (${veri.xp} XP, ${sev.etkinGun} etkin gün${sev.kaptan?.yildiz ? `, ${sev.kaptan.yildiz} Kaptan Yıldızı` : ''})`],
+      ['Seviye', `${sev.seviye}, ${sev.ad}, ${sev.deniz} (${veri.xp} XP, ${sev.etkinGun} aktif gün${sev.kaptan?.yildiz ? `, ${sev.kaptan.yildiz} Kaptan Yıldızı` : ''})`],
     ]));
     const alanSatirlari = Object.entries(ozet.alanlar).sort((a, b) => b[1].sn - a[1].sn)
       .map(([m, a]) => [modulBilgisi(m)?.baslik ?? m, a.oturum, `${Math.round(a.sn / 60)} dk`]);
